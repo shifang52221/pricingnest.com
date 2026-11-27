@@ -4,7 +4,7 @@ description: "A release checklist to prevent pricing and billing mistakes."
 updated: "2026-01-31"
 tags: ["pricing", "operations"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator"]
-glossary: ["pricing-page", "pricing-metric", "billing-cycle", "usage-based-pricing"]
+glossary: ["pricing-page","pricing-metric","billing-cycle","usage-based-pricing"]
 ---
 
 ## Quick checklist

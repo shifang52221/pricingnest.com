@@ -4,7 +4,7 @@ description: "Bundle features and usage limits to protect margin and upsell path
 updated: "2026-01-31"
 tags: ["packaging", "add-ons"]
 tools: ["pricing-tier-optimizer"]
-glossary: ["packaging", "add-on", "feature-gating"]
+glossary: ["packaging","add-on","feature-gating"]
 ---
 
 ## Quick checklist

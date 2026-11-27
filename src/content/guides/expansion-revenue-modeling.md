@@ -4,7 +4,8 @@ description: "Model expansion revenue alongside churn to understand how upsell o
 updated: "2026-01-31"
 tags: ["retention", "metrics"]
 tools: ["nrr-calculator", "mrr-calculator", "churn-impact-calculator"]
-glossary: ["expansion-revenue", "upsell", "cross-sell", "nrr", "grr"]
+glossary: ["expansion-revenue","upsell","cross-sell"]
+guides: ["grr-vs-nrr"]
 ---
 
 ## Quick checklist
@@ -40,5 +41,5 @@ glossary: ["expansion-revenue", "upsell", "cross-sell", "nrr", "grr"]
 - [Expansion Revenue](/glossary/expansion-revenue/)
 - [Upsell](/glossary/upsell/)
 - [Cross-Sell](/glossary/cross-sell/)
-- [NRR](/glossary/nrr/)
-- [GRR](/glossary/grr/)
+- [NRR](/guides/grr-vs-nrr/)
+- [GRR](/guides/grr-vs-nrr/)

@@ -7,19 +7,20 @@ reviewedBy: "PricingNest Editorial Team"
 reviewed: "2026-07-04"
 tags: ["retention", "pricing"]
 tools: ["churn-impact-calculator", "pricing-increase-impact-calculator", "mrr-calculator"]
-glossary: ["downgrade", "price-increase", "net-new-mrr", "mrr"]
+glossary: ["downgrade"]
 sources:
   - kind: "internal-input"
     label: "Downgrade and contraction review"
     note: "Check which plans lose value perception, which plans overlap too much, and where contraction is being hidden inside churn reporting."
   - kind: "supporting-page"
     label: "Annual Renewal Strategy"
-    href: "/guides/annual-renewal-strategy/"
+    href: "/guides/annual-prepay-discount/"
     note: "Use it when downgrade risk shows up most clearly at renewal time."
   - kind: "supporting-page"
     label: "Retention Cohort Benchmarks"
-    href: "/guides/retention-cohort-benchmarks/"
+    href: "/guides/retention-curve-analysis/"
     note: "Use it when you need to compare contraction behavior against a baseline cohort."
+guides: ["grr-vs-nrr","pricing-experiments-playbook"]
 ---
 
 ## What this page is for
@@ -74,6 +75,6 @@ downshifts.
 ## Related glossary terms
 
 - [Downgrade](/glossary/downgrade/)
-- [Price Increase](/glossary/price-increase/)
-- [Net New MRR](/glossary/net-new-mrr/)
-- [MRR](/glossary/mrr/)
+- [Price Increase](/guides/pricing-experiments-playbook/)
+- [Net New MRR](/guides/grr-vs-nrr/)
+- [MRR](/guides/grr-vs-nrr/)

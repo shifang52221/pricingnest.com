@@ -4,7 +4,7 @@ description: "Design add-ons that drive expansion revenue without confusing the 
 updated: "2026-01-31"
 tags: ["pricing", "expansion"]
 tools: ["usage-based-pricing-calculator", "pricing-tier-optimizer", "mrr-calculator"]
-glossary: ["add-on", "expansion-revenue", "upsell", "cross-sell"]
+glossary: ["add-on","expansion-revenue","upsell","cross-sell"]
 ---
 
 ## Quick checklist

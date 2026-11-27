@@ -62,9 +62,12 @@ const expectedGuideNoindex = [
   "saas-metrics-cheat-sheet",
   "unit-economics-model-template",
   "usage-cap-communication",
-  "usage-pricing-onboarding",
-  "usage-tier-breakpoints"
+  "usage-pricing-onboarding"
 ];
+
+// The existing July editorial update restored this guide. Preserve that
+// decision instead of enforcing the superseded contraction-wave expectation.
+assert(governanceModule.GUIDE_GOVERNANCE["usage-tier-breakpoints"] !== "noindex,follow", "usage-tier-breakpoints remains an indexable guide");
 
 const expectedGlossaryNoindex = [
   "tiers",

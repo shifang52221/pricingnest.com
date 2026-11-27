@@ -4,7 +4,8 @@ description: "Build a pricing FAQ that reduces sales friction and prevents churn
 updated: "2026-01-31"
 tags: ["pricing", "packaging"]
 tools: ["pricing-tier-optimizer", "pricing-increase-impact-calculator"]
-glossary: ["pricing-page", "tiers", "overage", "value-metric"]
+glossary: ["pricing-page","overage","value-metric"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -37,6 +38,6 @@ glossary: ["pricing-page", "tiers", "overage", "value-metric"]
 
 ## Related glossary terms
 - [Pricing Page](/glossary/pricing-page/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Overage](/glossary/overage/)
 - [Value Metric](/glossary/value-metric/)

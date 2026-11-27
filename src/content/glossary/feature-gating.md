@@ -1,12 +1,12 @@
 ---
 title: "Feature Gating"
 description: "Restricting features by plan; shifts value capture beyond pure usage."
-updated: "2026-07-03"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-03"
+reviewed: "2026-11-22"
 category: "pricing-models"
-guides: ["pricing-tier-design", "seat-vs-usage-pricing"]
+guides: ["pricing-tier-design","seat-vs-usage-pricing"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator"]
 glossary: ["usage-based-pricing","value-metric","pricing-metric","included-usage"]
 sources:
@@ -16,12 +16,16 @@ sources:
   - kind: "supporting-page"
     label: "Pricing Tier Optimizer"
     href: "/saas-pricing/pricing-tier-optimizer/"
-    note: "Use it to see whether the package structure still creates a coherent path from entry plan to higher-value tiers."
+    note: "Back-solve three plan prices from target ARPA, assumed plan shares, and price multipliers. It does not evaluate feature gates, conversion, or upgrade behavior."
   - kind: "supporting-page"
     label: "Pricing Tier Design"
     href: "/guides/pricing-tier-design/"
     note: "Use it when feature gating becomes part of a broader plan-architecture decision rather than a single packaging tweak."
 ---
+
+## Boundary example
+
+In this hypothetical three-plan package, Basic includes exports, Pro adds audit history, and Enterprise adds organization controls. Assume customer shares of 50%, 40%, and 10%, price multipliers of 1, 2, and 5, and target monthly ARPA $90. The Pricing Tier Optimizer uses a weighted multiplier of 0.50 + 0.40 × 2 + 0.10 × 5 = 1.80. Prices are $50, $100, and $250; implied ARPA is $25 + $40 + $25 = $90. Moving exports behind the Pro gate leaves these outputs unchanged if the inputs stay fixed. The tool has no feature or conversion input, so identical arithmetic does not establish that either gate is acceptable to buyers.
 
 ## Definition
 
@@ -55,10 +59,7 @@ It becomes weak packaging when:
 
 ## How to use it with PricingNest tools
 
-Use the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) to test whether the gated structure still
-creates a logical upgrade path. If the business is debating whether value should be captured through feature access or
-through usage, compare the logic with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/)
-and the broader [Pricing Tier Design](/guides/pricing-tier-design/) guide.
+Define feature entitlements and validate customer demand outside the calculators. The Pricing Tier Optimizer derives prices from target ARPA, assumed shares, and multipliers; it does not choose gates or predict conversion. The Usage-Based Pricing Calculator derives a cost-based unit floor. Use observed customer outcomes and the Pricing Tier Design guide to assess the gate itself.
 
 This helps keep feature gating tied to real packaging decisions instead of treating it like a random list of plan
 restrictions.

@@ -1,138 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ToolCard from "../../components/ToolCard.astro";
-import { TOOLS, getPriorityTools } from "../../lib/tools";
-
-const siteUrl = (Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? "https://pricingnest.com").replace(/\/$/, "");
-const canonical = new URL(Astro.url.pathname, siteUrl).toString();
-const featuredTools = getPriorityTools(TOOLS);
-const secondaryTools = TOOLS.filter((tool) => !featuredTools.some((featuredTool) => featuredTool.slug === tool.slug));
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  itemListElement: featuredTools.map((t, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    name: t.title,
-    url: new URL(`/saas-pricing/${t.slug}/`, siteUrl).toString()
-  })),
-  url: canonical
-};
+import { TOOLS } from "../../lib/tools";
+const groups = [
+  { title: "Compare subscription and billing options", description: "Compare annual offers, a price increase, or seat and usage billing.", slugs: ["annual-discount-calculator", "pricing-increase-impact-calculator", "seat-vs-usage-pricing-comparison", "pricing-tier-optimizer"] },
+  { title: "Set a usage price", description: "Use your costs and assumptions to model a price floor or a tiered bill.", slugs: ["usage-based-pricing-calculator", "api-pricing-calculator", "tiered-usage-pricing-calculator", "price-per-gb-month-calculator"] },
+  { title: "Model infrastructure costs", description: "Enter your own rates. These tools do not fetch live provider prices; some also calculate a selling price from a target margin.", slugs: ["api-cost-estimator", "storage-cost-calculator", "compute-cost-estimator", "bandwidth-cost-calculator", "monthly-cloud-cost-estimator"] },
+  { title: "Review revenue, retention and acquisition", description: "Check monthly revenue movement, simplified retention assumptions, and acquisition economics.", slugs: ["mrr-calculator", "nrr-calculator", "arr-calculator", "churn-impact-calculator", "cohort-retention-curve-calculator", "ltv-calculator", "cac-payback-period-calculator", "break-even-cac-calculator"] }
+];
+const siteUrl = Astro.site ?? new URL("https://pricingnest.com");
+const jsonLd = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: TOOLS.map((tool, index) => ({ "@type": "ListItem", position: index + 1, name: tool.title, url: new URL("/saas-pricing/" + tool.slug + "/", siteUrl).toString() })) };
 ---
-<BaseLayout
-  title="SaaS Pricing Calculator Toolkit - Free Cost & Margin Calculators | PricingNest"
-  description="Free SaaS pricing calculator toolkit with usage-based pricing, API pricing, storage and compute cost calculators, plus margin modeling."
->
+<BaseLayout title="SaaS Pricing Calculators: Billing, Costs and Margins | PricingNest" description="Choose a calculator for annual discounts, usage pricing, infrastructure costs, revenue, retention, or acquisition economics. Use your own inputs and inspect the formulas.">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <section class="hero">
-    <h1>SaaS Pricing Toolkit</h1>
-    <p>
-      A focused set of pricing and cost estimators. Four core paths carry most of the retained pricing decision support
-      on the site, with the rest of the toolkit available when you need a secondary check.
-    </p>
-    <div class="btn-row">
-      <a class="btn primary" href="/saas-pricing/storage-cost-calculator/">Open cost per GB calculator</a>
-      <a class="btn ghost" href="/saas-pricing/api-pricing-calculator/">Open API cost calculator</a>
-    </div>
-    <div class="pill-row" aria-label="Highlights">
-      <span class="pill">Transparent inputs</span>
-      <span class="pill">Scenario presets</span>
-      <span class="pill">Export + share</span>
-    </div>
-  </section>
-
-  <div class="grid">
-    <section class="card col8">
-      <h2>Core calculators</h2>
-      <p class="muted">These are the highest-priority workflows on the site and the best starting points for most pricing reviews.</p>
-      <div class="tools">
-        {featuredTools.map((tool) => (
-          <ToolCard tool={tool} />
-        ))}
-      </div>
-
-      <h2 style="margin-top: 1.4rem;">Secondary checks</h2>
-      <p class="muted">Use the rest of the toolkit to pressure-test a decision after the main pricing path is already clear.</p>
-      <div class="tools">
-        {secondaryTools.map((tool) => (
-          <ToolCard tool={tool} />
-        ))}
-      </div>
-    </section>
-    <aside class="card col4">
-      <h2>How to use</h2>
-      <p class="muted">
-        Pick a tool, enter your assumptions, then copy a shareable link for your team. We don't fetch live cloud pricing,
-        so you control the model.
-      </p>
-      <h2 style="margin-top: 1.1rem;">Start here first</h2>
-      <ul class="list">
-        <li><a href="/saas-pricing/usage-based-pricing-calculator/">Usage-based pricing calculator</a></li>
-        <li><a href="/saas-pricing/api-pricing-calculator/">API pricing calculator</a></li>
-        <li><a href="/saas-pricing/storage-cost-calculator/">Storage cost calculator</a></li>
-        <li><a href="/saas-pricing/compute-cost-estimator/">Compute cost estimator</a></li>
-      </ul>
-      <h2 style="margin-top: 1.1rem;">What's included</h2>
-      <ul class="list">
-        <li>Presets to start fast</li>
-        <li>Shareable URLs for collaboration</li>
-        <li>CSV export for spreadsheets</li>
-      </ul>
-      <h2 style="margin-top: 1.1rem;">Retained path starters</h2>
-      <ul class="list">
-        <li><a href="/guides/value-metric-selection/">Usage pricing path</a></li>
-        <li><a href="/guides/api-cost-estimation/">API pricing path</a></li>
-        <li><a href="/guides/storage-costs-and-pricing/">Storage pricing path</a></li>
-        <li><a href="/guides/saas-gross-margin-targets/">Compute pricing path</a></li>
-        <li><a href="/methodology/">Methodology and review</a></li>
-      </ul>
-    </aside>
-  </div>
-
-  <section class="card" style="margin-top: 1rem;">
-    <h2>Four core calculator workflows</h2>
-    <p class="muted">These four paths carry most of the retained pricing decision support on the site.</p>
-    <div class="feature-grid" style="margin-top: 0.9rem;">
-      <div class="feature col6">
-        <h3>Usage-based pricing</h3>
-        <ol class="list">
-          <li><a href="/saas-pricing/usage-based-pricing-calculator/">Set a baseline price per unit</a></li>
-          <li><a href="/guides/value-metric-selection/">Choose a value metric buyers can follow</a></li>
-          <li><a href="/guides/usage-based-pricing-examples/">Decide when one unit price needs tiers, included usage, or a floor</a></li>
-          <li><a href="/glossary/overage/">Make the escalation path visible before heavier accounts hit it</a></li>
-        </ol>
-      </div>
-      <div class="feature col6">
-        <h3>API pricing</h3>
-        <ol class="list">
-          <li><a href="/saas-pricing/api-pricing-calculator/">Estimate price per 1,000 calls</a></li>
-          <li><a href="/guides/api-cost-estimation/">Decide when cost estimation becomes a packaging problem</a></li>
-          <li><a href="/glossary/rate-limit/">Decide how throughput becomes visible packaging</a></li>
-        </ol>
-      </div>
-      <div class="feature col6">
-        <h3>Storage pricing</h3>
-        <ol class="list">
-          <li><a href="/saas-pricing/storage-cost-calculator/">Estimate cost per GB</a></li>
-          <li><a href="/guides/storage-costs-and-pricing/">Decide when request, retrieval, or base-fee structure needs to show up</a></li>
-          <li><a href="/guides/price-per-gb-month-explained/">Explain the headline GB-month rate buyers will see</a></li>
-          <li><a href="/glossary/minimum-commitment/">Use a floor only when the storage offer needs a commercial backstop</a></li>
-        </ol>
-      </div>
-      <div class="feature col6">
-        <h3>Compute pricing</h3>
-        <ol class="list">
-          <li><a href="/saas-pricing/compute-cost-estimator/">Back into a margin-safe compute price</a></li>
-          <li><a href="/guides/saas-gross-margin-targets/">Choose a gross-margin range before rollout</a></li>
-          <li><a href="/guides/minimum-commitment-model/">Protect the commercial floor for heavier accounts</a></li>
-        </ol>
-      </div>
-    </div>
-
-    <h3 style="margin-top: 1.25rem;">Secondary pricing checks</h3>
-    <ul class="list">
-      <li><a href="/saas-pricing/annual-discount-calculator/">Compare annual pricing scenarios after the main packaging path is clear</a></li>
-      <li><a href="/saas-pricing/seat-vs-usage-pricing-comparison/">Compare seat and usage packaging after you have a baseline model</a></li>
-    </ul>
-  </section>
+  <header class="page-intro compact-intro"><p class="eyebrow">Choose your task</p><h1>SaaS pricing calculators</h1><p>Start with the decision you need to make. Each calculator shows its example inputs, formulas, and limitations.</p><div class="btn-row"><a class="btn primary" href="/saas-pricing/annual-discount-calculator/">Compare monthly and annual</a><a class="text-link" href="/guides/">Read the pricing guides</a></div></header>
+  {groups.map(group => <section class="directory-group"><h2>{group.title}</h2><p class="muted">{group.description}</p><div class="directory-grid">{group.slugs.map(slug => {const tool = TOOLS.find(item => item.slug === slug); return tool ? <ToolCard tool={tool} /> : null;})}</div></section>)}
+  <p class="editorial-note">All calculations run in your browser. Check <a href="/methodology/">the methodology</a> before using results in a live pricing decision.</p>
 </BaseLayout>

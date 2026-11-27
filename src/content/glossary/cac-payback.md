@@ -1,12 +1,12 @@
 ---
 title: "CAC Payback Period"
 description: "How many months of gross profit it takes to recover CAC."
-updated: "2026-07-03"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-03"
+reviewed: "2026-11-22"
 category: "unit-economics"
-guides: ["cac-payback-scenarios", "ltv-cac-benchmarks"]
+guides: ["ltv-cac-benchmarks"]
 tools: ["cac-payback-period-calculator", "break-even-cac-calculator"]
 glossary: ["cac","gross-margin","churn"]
 sources:
@@ -23,10 +23,14 @@ sources:
     note: "Use it when the issue shifts from raw payback timing into broader ratio interpretation and capital efficiency."
 ---
 
+## Worked example
+
+This hypothetical segment has CAC $1,200, monthly ARPA $200, and gross margin 75%. Monthly gross profit is $200 × 0.75 = $150; simple payback is $1,200 / $150 = 8 months. With a six-month target, the Break Even CAC Calculator returns $150 × 6 = $900. Changing its churn input does not change $900. If onboarding produces zero gross profit for two months and then $150 monthly, recovery occurs after ten elapsed months, assuming the customer remains. That ramp schedule is outside both calculators. At positive CAC and zero monthly gross profit, there is no payback.
+
 ## Definition
 
 CAC payback period is the number of months of gross profit required to recover customer acquisition cost. It is one of
-the clearest ways to measure how quickly a pricing model and customer profile return the cash spent to win the account.
+the clearest ways to measure how quickly a pricing model and customer profile recover acquisition cost in gross-profit terms. Simple payback months = CAC / (monthly ARPA × gross margin as a decimal). It assumes a constant run rate and does not model ramp, churn, or cash timing.
 
 ## Why it matters in pricing decisions
 
@@ -50,9 +54,18 @@ If any of those inputs weaken, payback can deteriorate quickly even when the top
 
 ## How to use it with PricingNest tools
 
+### “Payback period” in this toolkit means CAC payback
+
+The standalone payback term used here is not a discounted project-investment appraisal. It means recovery of customer
+acquisition cost through gross profit. Choose the segment, acquisition-cost allocation and delivery-cost boundary
+before computing it. A contribution-margin model is a different definition if it includes costs outside COGS.
+
+Keep nonrecurring fees out of recurring ARPA unless the model explicitly allocates them. Compare gross-profit payback
+with runway and collection timing separately; a short ratio does not prove that cash has already been received.
+
 Use the [CAC Payback Period Calculator](/saas-pricing/cac-payback-period-calculator/) to model recovery timing under
 real gross-profit assumptions. Then use the [Break Even CAC Calculator](/saas-pricing/break-even-cac-calculator/) if
-the deeper question is how much acquisition spend the model can support at all.
+the question is the budget implied by monthly gross profit × target payback months. Its break-even CAC output is not survival-adjusted; churn affects only its separate LTV outputs.
 
 If payback looks weak relative to the business's growth posture, review
 [LTV:CAC Benchmarks](/guides/ltv-cac-benchmarks/) so the ratio story and cash-recovery story stay aligned.

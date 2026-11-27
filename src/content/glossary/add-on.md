@@ -3,8 +3,8 @@ title: "Add-on"
 description: "Optional feature or capacity sold separately, often used for expansion revenue."
 updated: "2026-01-30"
 category: "pricing-models"
-guides: ["addon-pricing-strategy"]
-glossary: ["expansion-revenue","pricing-metric","overage","tiers"]
+guides: ["addon-pricing-strategy","pricing-tier-design"]
+glossary: ["expansion-revenue","pricing-metric","overage"]
 ---
 ## Definition
 An add-on is a paid feature, capacity block, or service that customers can purchase on top of a base plan.
@@ -29,4 +29,4 @@ Track attach rate, usage of the add-on, and incremental gross margin by segment.
 - [Expansion Revenue](/glossary/expansion-revenue/)
 - [Pricing Metric](/glossary/pricing-metric/)
 - [Overage](/glossary/overage/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)

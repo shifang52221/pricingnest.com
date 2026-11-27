@@ -4,7 +4,7 @@ description: "Model replication overhead in storage pricing and margin targets."
 updated: "2026-01-31"
 tags: ["storage", "unit-costs"]
 tools: ["storage-cost-calculator", "price-per-gb-month-calculator"]
-glossary: ["replication", "storage-costs", "unit-cost", "cogs"]
+glossary: ["replication","storage-costs","unit-cost","cogs"]
 ---
 
 ## Quick checklist

@@ -4,7 +4,7 @@ description: "Model payback across best, base, and downside scenarios to set acq
 updated: "2026-01-31"
 tags: ["unit-economics", "growth"]
 tools: ["cac-payback-period-calculator", "break-even-cac-calculator", "ltv-calculator"]
-glossary: ["cac-payback", "cac", "payback-period", "ltv"]
+glossary: ["cac-payback","cac","ltv"]
 ---
 
 ## Quick checklist
@@ -39,5 +39,5 @@ glossary: ["cac-payback", "cac", "payback-period", "ltv"]
 ## Related glossary terms
 - [CAC Payback](/glossary/cac-payback/)
 - [CAC](/glossary/cac/)
-- [Payback Period](/glossary/payback-period/)
+- [Payback Period](/glossary/cac-payback/)
 - [LTV](/glossary/ltv/)

@@ -1,13 +1,13 @@
 ---
 title: "Usage Tier Breakpoints"
-description: "Set tier breakpoints that drive upgrades without triggering bill shock."
-updated: "2026-07-04"
+description: "Choose candidate usage boundaries from observed account evidence, then test invoices, marginal rates and rounding at U−1, U and U+1."
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-04"
+reviewed: "2026-11-22"
 tags: ["usage-based-pricing", "packaging"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator", "seat-vs-usage-pricing-comparison"]
-glossary: ["tiers", "usage-based-pricing", "included-usage", "overage"]
+glossary: ["usage-based-pricing","included-usage","overage"]
 sources:
   - kind: "internal-input"
     label: "Usage-band and upgrade-transition review"
@@ -15,19 +15,23 @@ sources:
   - kind: "supporting-page"
     label: "Tiered Usage Pricing Calculator"
     href: "/saas-pricing/tiered-usage-pricing-calculator/"
-    note: "Use it to test whether proposed thresholds create cleaner upgrade paths and more believable commercial steps."
+    note: "Calculate graduated bills from a base fee, included units, and paid band widths. Compare bills around each boundary; assess costs and upgrade behavior separately."
   - kind: "supporting-page"
     label: "Pricing Tier Design Guide"
     href: "/guides/pricing-tier-design/"
     note: "Use it when the real issue is not the threshold itself, but the broader structure and role of each plan in the ladder."
+guides: ["pricing-tier-design"]
 ---
 
 ## When breakpoint design becomes the real problem
 
-Breakpoint design becomes the real problem after the team already knows it wants usage-based tiers but still cannot
-decide where one commercial step should end and the next should begin. At that point the challenge is no longer only
-"what unit are we billing on?" or "should we have tiers?" The challenge is whether the visible thresholds create a
-believable customer progression without creating bill shock, stalled upgrades, or noisy micro-tiers.
+Use this page to record candidate boundary selection, evaluate account exposure near a threshold, and run a boundary
+acceptance matrix at U−1, U and U+1. This is a numerical review of a chosen usage tariff, not a recommendation that a
+percentile automatically deserves its own tier or a prediction of customer upgrades.
+
+The [Tiered Usage Pricing guide](/guides/tiered-usage-pricing/) defines the graduated invoice algorithm and complete
+billing example. [Pricing Tier Design](/guides/pricing-tier-design/) defines product entitlements and plan roles. The
+checks here keep those separate: entering a paid-rate band is not itself a product-plan migration.
 
 This is why breakpoint design belongs under the broader [Pricing Tier Design Guide](/guides/pricing-tier-design/)
 cluster. It is a subproblem of structure, not a standalone pricing trick. If the ladder is already directionally right,
@@ -39,13 +43,25 @@ Strong breakpoints usually protect four things:
 
 - **Upgrade clarity.** Customers should be able to see why the next tier exists and when it becomes relevant.
 - **Buyer predictability.** The threshold should be easy enough to forecast that the plan does not feel like a trap.
-- **ARPA movement.** The jump should be large enough to matter commercially, not just numerically.
+- **Revenue adequacy.** Compare each account's bill with its delivery cost; estimate company ARPA using the actual account mix separately.
 - **Bill-shock control.** Heavier accounts should see a believable escalation path instead of one sudden painful jump.
 
 If a threshold only works because the customer cannot anticipate it, it is not a strong breakpoint. It is hidden
 friction.
 
 ## Inputs to confirm before you set thresholds
+
+### Record why each candidate boundary exists
+
+For each candidate, record the observed account-volume distribution and time window, neighboring account counts,
+current and proposed invoices, matched delivery costs, customer-value milestone and the rule for changing product
+entitlements. Compare alternatives at an unchanged tariff before selecting one, including accounts just below and
+above it. Percentiles describe measured distribution; they do not by themselves optimize revenue, margin or buyer fit.
+
+The acceptance matrix should list boundary, units immediately below/at/above, expected band allocation, unrounded
+invoice, displayed invoice under the agreed rounding rule, and any separate plan action. Compare billing output with
+that matrix, then test meter precision, late events and actual migration controls outside the calculator. The $170.005
+example below deliberately exposes a half-cent result so the invoice rounding policy cannot remain implicit.
 
 Before setting breakpoints, confirm:
 
@@ -84,10 +100,12 @@ Three signals matter most:
 If multiple tiers feel viable for the same customer behavior, the thresholds are probably too compressed or the plan
 roles are too weak.
 
-### Sudden ARPA cliffs
+### Sudden customer-bill jumps
 
-If the next step moves ARPA sharply without a corresponding value milestone, the breakpoint may be forcing an upgrade
-too early.
+Distinguish a mandatory plan change from a graduated rate boundary. A plan change can impose a new base fee or
+entitlement set. A graduated boundary changes the marginal price of later units while earlier units keep their rate.
+The calculator does not simulate entitlement upgrades or recalculate company ARPA. Check any mandatory plan-change
+bill separately and compare the increase with the customer's value milestone.
 
 ### Quiet margin leakage
 
@@ -96,19 +114,44 @@ breakpoint may be too high or the structure may need overage before the next ful
 
 ## How to use the tools
 
-Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to test candidate thresholds
-and compare whether the transition between tiers looks commercially believable. Use the
-[Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) if you still need to verify that the
-underlying usage floor is healthy enough before you design tier transitions around it.
+Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to calculate a base fee plus
+graduated overage after included units. Enter `tier1Units` and `tier2Units` as paid band widths, not cumulative total
+usage thresholds. Test each boundary at U - 1, U, and U + 1: the allowance, allowance + first band width, and allowance
++ first + second band widths. Keep the tariff fixed and calculate delivery costs and margin separately.
 
-Use the [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) if the threshold debate is
-really a sign that the business may not want usage-led tiers at all.
+The [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) derives a unit-price floor from
+supplied volume, unit cost, fixed cost, and target margin. It does not test an allowance or a multi-band bill.
+The [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) compares customer payments for
+supplied seat and unit prices. It does not calculate delivery costs or determine model suitability. Assess forecastability,
+value milestones, and upgrade behavior from observed accounts outside these tools.
+
+### Hypothetical boundary check
+
+Assume a $100 monthly base fee includes 1,000 units. The next 2,000 units cost $0.02 each, the next 3,000 cost $0.01,
+and remaining units cost $0.005. Enter band widths of 2,000 and 3,000. The first paid band ends at total usage
+1,000 + 2,000 = 3,000 units; the second ends at 6,000.
+
+| Monthly usage | Bill calculation | Monthly bill |
+| --- | --- | --- |
+| 999 | $100 + $0 overage | $100.00 |
+| 1,000 | $100 + $0 overage | $100.00 |
+| 1,001 | $100 + 1 × $0.02 | $100.02 |
+| 2,999 | $100 + 1,999 × $0.02 | $139.98 |
+| 3,000 | $100 + 2,000 × $0.02 | $140.00 |
+| 3,001 | $100 + $40 + 1 × $0.01 | $140.01 |
+| 5,999 | $100 + $40 + 2,999 × $0.01 | $169.99 |
+| 6,000 | $100 + $40 + 3,000 × $0.01 | $170.00 |
+| 6,001 | $100 + $40 + $30 + 1 × $0.005 | $170.005 before cent rounding |
+
+The marginal revenue at 3,001 units is $0.01; earlier units keep their rates. There is no whole-bill repricing or
+product-plan upgrade. Set an invoice rounding rule explicitly. This example checks arithmetic and continuity, not an
+optimal breakpoint. Add account costs, usage distributions, and buyer evidence before publishing the bands.
 
 ## Next steps
 
 - Re-check whether the chosen unit is already strong enough in [Pricing Metric Validation](/guides/pricing-metric-validation/).
 - Re-run one light, typical, and heavy scenario in the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/).
-- Compare whether the threshold is protecting onboarding, ARPA movement, or margin recovery and make that role explicit.
+- Check every boundary at U - 1, U, and U + 1, add costs separately, and state whether it serves onboarding, budget predictability, or margin recovery.
 - Return to [Pricing Tier Design Guide](/guides/pricing-tier-design/) if the threshold problem is really a plan-role problem.
 
 ## Tools to use
@@ -119,7 +162,7 @@ really a sign that the business may not want usage-led tiers at all.
 
 ## Related glossary terms
 
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Usage-Based Pricing](/glossary/usage-based-pricing/)
 - [Included Usage](/glossary/included-usage/)
 - [Overage](/glossary/overage/)

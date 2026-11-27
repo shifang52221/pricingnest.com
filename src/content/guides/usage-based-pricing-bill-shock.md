@@ -4,7 +4,7 @@ description: "Guardrails that reduce churn and support load: minimums, tiers, ca
 updated: "2026-01-29"
 tags: ["usage-based-pricing"]
 tools: ["tiered-usage-pricing-calculator","usage-based-pricing-calculator"]
-glossary: ["usage-based-pricing","churn"]
+glossary: ["usage-based-pricing", "churn"]
 ---
 
 ## Quick checklist

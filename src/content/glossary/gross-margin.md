@@ -1,14 +1,14 @@
 ---
 title: "Gross Margin"
 description: "The share of revenue left after cost of goods sold, used to set floors, evaluate discounts, and protect pricing quality."
-updated: "2026-03-30"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-03-30"
+reviewed: "2026-11-22"
 category: "unit-economics"
-guides: ["annual-prepay-discount", "storage-costs-and-pricing", "compute-cost-modeling"]
+guides: ["annual-prepay-discount","storage-costs-and-pricing","compute-cost-modeling"]
 tools: ["usage-based-pricing-calculator", "annual-discount-calculator", "api-pricing-calculator"]
-glossary: ["cogs", "variable-cost", "unit-cost"]
+glossary: ["cogs","unit-cost"]
 sources:
   - kind: "internal-input"
     label: "Revenue, discount, and COGS review by segment"
@@ -20,12 +20,16 @@ sources:
   - kind: "supporting-page"
     label: "Usage-Based Pricing Calculator"
     href: "/saas-pricing/usage-based-pricing-calculator/"
-    note: "Test whether a candidate unit price still holds the target gross margin under realistic usage assumptions."
+    note: "Derive required unit price from usage, unit cost, fixed delivery cost, and a supplied margin target. Check a candidate selling price separately using (revenue − COGS) / revenue."
   - kind: "supporting-page"
     label: "Unit Cost"
     href: "/glossary/unit-cost/"
     note: "Review unit cost with margin so the team does not set pricing floors from a partial cost picture."
 ---
+
+## Worked example
+
+This hypothetical service delivers 1,000 units monthly at $0.20 variable COGS per unit plus $100 fixed delivery COGS. Total COGS is $300. At a 70% margin target, the Usage-Based Pricing Calculator derives revenue $300 / 0.30 = $1,000 and unit price $1. If an actual discount lowers revenue to $800, gross profit is $500 and actual gross margin is $500 / $800 = 62.5%, calculated outside the tool. A 70% markup on $300 cost instead gives revenue $510 and margin $210 / $510 = 41.18%. Markup uses cost as its denominator; gross margin uses revenue.
 
 ## Definition
 
@@ -45,11 +49,7 @@ renewals, high usage, or procurement pressure show up.
 
 ## How to use it with PricingNest tools
 
-Start with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to test whether expected
-revenue and usage produce an acceptable margin. If the question is about annual contract structure, the
-[Annual Discount Calculator](/saas-pricing/annual-discount-calculator/) helps show how a discount changes realized
-revenue. For API-heavy products, the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) can expose whether
-usage and cost assumptions are strong enough to support the listed price.
+Gross margin = (revenue − COGS) / revenue; it is undefined at zero revenue. The Usage-Based and API Pricing calculators derive required prices from cost and a target margin, without accepting a listed selling price. Compare actual revenue with modeled COGS separately. The Annual Discount Calculator gives discounted price and savings, not gross margin; bring matching annual COGS to that comparison. Include only delivery COGS in a gross-margin model; broader overhead produces a different planning margin.
 
 To ground those numbers in decision-making, compare the outputs with the guidance in
 [Annual Prepay Discount](/guides/annual-prepay-discount/) and [Storage Costs & Pricing](/guides/storage-costs-and-pricing/).

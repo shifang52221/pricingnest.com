@@ -4,7 +4,7 @@ description: "Design minimum commitments and drawdown rules that scale."
 updated: "2026-01-31"
 tags: ["pricing-models", "enterprise"]
 tools: ["usage-based-pricing-calculator", "api-pricing-calculator", "pricing-tier-optimizer"]
-glossary: ["minimum-commitment", "rate-card", "usage-based-pricing"]
+glossary: ["minimum-commitment","rate-card","usage-based-pricing"]
 ---
 
 ## Quick checklist

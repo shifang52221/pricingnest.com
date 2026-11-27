@@ -1,13 +1,13 @@
 ---
-title: "Tiered Usage Pricing (Tiers, Overages, Minimums)"
-description: "Decide when one usage price stops being enough and when tiers, overages, or minimums create a more honest buyer-facing structure."
-updated: "2026-05-28"
+title: "Tiered Usage Pricing (Graduated Bills, Overages, Minimums)"
+description: "Calculate graduated usage bills and distinguish paid bands, included units, additive base fees, volume pricing and creditable minimum spend."
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-05-28"
+reviewed: "2026-11-22"
 tags: ["tiers", "usage-based-pricing"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator"]
-glossary: ["usage-based-pricing", "included-usage", "overage", "minimum-commitment"]
+glossary: ["usage-based-pricing","included-usage","overage","minimum-commitment"]
 sources:
   - kind: "internal-input"
     label: "Usage distribution and tier-breakpoint review"
@@ -19,36 +19,49 @@ sources:
   - kind: "supporting-page"
     label: "Tiered Usage Pricing Calculator"
     href: "/saas-pricing/tiered-usage-pricing-calculator/"
-    note: "Use it when the real problem is no longer the floor itself but how thresholds, included usage, and overage should be shaped."
+    note: "Calculate an additive base fee plus three graduated paid bands after included usage. Band sizes are widths; the tool does not model COGS, margin, volume repricing or creditable minimum spend."
   - kind: "supporting-page"
     label: "Overage Policy Design"
     href: "/guides/overage-policy-design/"
     note: "Use it when the structure is already tiered and the remaining question is whether the overage path is predictable enough to publish."
 ---
 
-## When tiered usage pricing becomes necessary
+## When to consider tiered usage pricing
 
-Tiered usage pricing becomes necessary when one public unit price is still economically valid but no longer behaves like
-a stable buyer-facing structure. The issue is not always that the floor is wrong. Often the floor is fine. The problem
-is that one raw number is trying to do too many jobs across light, typical, and heavy usage.
+Consider graduated usage rates when different consumption levels justify different marginal prices and buyers can
+estimate their bills from a short rate table. A flat price may still be easier to understand. Adding bands does not
+cap spend or automatically prevent bill shock; forecasts, alerts and controls remain separate decisions.
 
-This usually happens when a simple unit price starts creating one of three problems at once: smaller customers struggle
-to estimate what they will pay, heavier customers create obvious bill shock, or the business starts relying on quiet
-exceptions to keep the offer usable.
+Choose the billing algorithm explicitly. Graduated pricing charges each band at its own rate. Volume pricing applies
+the rate reached to all billable units. A base fee, included allowance and minimum spend are independent contract
+choices, and each changes the invoice differently. Check both the bill and delivery economics before publication.
 
-The calculator should establish the floor first. Tier design begins after that point, when the team realizes the floor
-is not enough to make the package predictable, explainable, and commercially durable.
+## Graduated billing formula
+
+The [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) uses a base fee plus three
+graduated paid bands after included usage. Let U be total monthly usage, I included units, B the additive base fee,
+w1 and w2 the widths of the first two paid bands, and p1, p2 and p3 their rates:
+
+- Billable overage Q = max(0, U − I).
+- First paid band q1 = min(Q, w1).
+- Second paid band q2 = min(max(0, Q − w1), w2).
+- Third paid band q3 = max(0, Q − w1 − w2).
+- Monthly bill = B + q1 × p1 + q2 × p2 + q3 × p3.
+
+The `tier1Units` and `tier2Units` inputs are band widths, not cumulative thresholds. Earlier units keep their original
+rates after a customer enters a later band. The tool calculates invoices, not COGS or gross margin, and has no volume
+repricing or minimum-spend calculation.
 
 ## What tiers are actually fixing
 
 Tiers are not just a prettier way to display volume discounts. They are a way to make a usage model more honest.
 
-A well-structured tier system can fix four problems that a flat unit price often leaves exposed:
+A short rate table can help buyers understand marginal charges, provided its rules are explicit:
 
-- **Forecastability.** Buyers can understand stages of growth more easily than one fully open-ended spend curve.
-- **Bill shock control.** The pricing page can show where the experience changes before customers hit painful invoices.
-- **Commercial segmentation.** Light and heavy accounts can move through a visible structure instead of quietly distorting one blended rate.
-- **Fixed-cost recovery.** Included usage, base fees, or minimums can be attached more cleanly when the package already has clear stages.
+- **Forecastability.** Show worked bills at realistic volumes; extra bands can also make estimation harder.
+- **Bill shock control.** Publish forecasts and alerts separately, because a declining marginal rate still allows total spend to grow.
+- **Commercial segmentation.** Check how each workload moves through the paid bands rather than assuming a threshold proves a customer stage.
+- **Fixed-cost recovery.** Test base fees or commitments against costs separately. An included allowance by itself does not recover fixed cost.
 
 The point of tiers is not complexity for its own sake. The point is to add structure only when structure is what makes
 the offer more understandable and more commercially honest.
@@ -59,7 +72,7 @@ Before you move from one price per unit into tiered usage pricing, confirm:
 
 - **Usage distribution.** Know where light, typical, and heavy cohorts actually sit.
 - **Breakpoint visibility.** A tier threshold should describe a meaningful change in account behavior, not just an arbitrary spreadsheet line.
-- **Included usage role.** Decide whether the first tier is meant to protect onboarding, create estimation clarity, or recover fixed cost more gently.
+- **Included usage role.** Distinguish the allowance covered by the base fee from the first paid band; calculate the cost of serving included units separately.
 - **Overage behavior.** If the top of a tier simply dumps buyers into a confusing overage path, the structure may still feel unstable.
 - **Minimum floor need.** If larger customers require contractual commitment, tiers alone may not solve the underlying commercial problem.
 
@@ -98,32 +111,68 @@ create extreme commercial distortion.
 Move to tiers when customer growth happens in visible stages and a staged structure helps buyers understand how price
 changes before invoices become surprising.
 
-### Add overage or minimums after tiers
+### Choose base fees, allowances and commitments independently
 
-Add overage or minimums when the tier structure alone still leaves too much risk at the edges. The order matters. Tiers
-should clarify the middle of the model before you use overage or commitments to protect the extremes.
+There is no required order for adding graduated rates, allowances, base fees or minimum commitments. An additive base
+fee gives bill = B + metered charge. A creditable minimum spend M instead gives bill = max(M, metered charge), where
+the contract must define eligible charges and the billing period. If a separate base fee also applies, specify whether
+it is eligible for the credit; for example B + max(M, metered charge) differs from max(M, B + metered charge).
+
+The calculator's base fee is additive and does not implement a creditable minimum. Calculate commitments manually or
+use the [Minimum Commitment Model](/guides/minimum-commitment-model/) for contract design. Check the combined invoice
+at zero usage and around every boundary before publication.
 
 The goal is not to make the page look sophisticated. The goal is to make the pricing path easier to estimate and less
 dependent on hidden exceptions.
 
 ## How to interpret the calculator outputs
 
-Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) after the unit floor is
-already understood.
+Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to reproduce the graduated
+invoice, then calculate COGS and margin separately. The [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/)
+can derive a required flat unit price from a chosen target and cost scenario; it does not validate the graduated tariff.
 
-- Compare whether the first tier feels like a believable starting point or a disguised recovery mechanism.
-- Check whether the progression between tiers reflects real customer expansion rather than artificial spacing.
-- Review whether heavier usage still lands in a predictable path or spills into a confusing overage experience.
-- Return to the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) if the thresholds start
-  masking that the underlying floor is still too weak.
+### Hypothetical bill: $50 base fee and three paid bands
 
-If a tier structure only works after many exceptions, deeply discounted enterprise deals, or hidden contract floors,
-that is a warning sign. The visible package may still be simpler than the real commercial model.
+Assume a monthly $50 base fee including 1,000 units. The next 2,000 units cost $0.02 each, the next 3,000 cost $0.015,
+and all remaining units cost $0.01. At **7,000 total units**, overage is 7,000 − 1,000 = **6,000 units**:
+
+| Paid band | Units charged | Rate | Charge |
+| --- | --- | --- | --- |
+| First | 2,000 | $0.02 | $40 |
+| Second | 3,000 | $0.015 | $45 |
+| Third | 1,000 | $0.01 | $10 |
+
+Overage charge = $40 + $45 + $10 = **$95**. Monthly bill = $50 + $95 = **$145**.
+Blended overage rate = $95 / 6,000 ≈ **$0.0158333** per overage unit. Effective price across all usage =
+$145 / 7,000 ≈ **$0.0207143** per total unit. Neither rate is gross margin.
+
+Enter monthly usage 7,000, base fee 50, included units 1,000, first paid band width 2,000 at 0.02, second width 3,000
+at 0.015 and third rate 0.01. The calculator returns that $145 bill. If a different contract used volume pricing and
+applied $0.01 to all 6,000 overage units after reaching that band, the bill would instead be $50 + $60 = **$110**.
+That is a manual comparison, not the tool's algorithm.
+
+At total usage 0 or 1,000, the bill is $50; at 3,000 it is $90; at 6,000 it is $135; and at 6,001 it is $135.01.
+These boundary values show that earlier units keep their earlier rates. The hypothetical rates exclude taxes,
+discounts, invoice rounding rules and delivery costs. They do not establish affordability, cost coverage or buyer
+forecastability; test those separately using actual workloads and billing rules.
 
 ## Next steps
 
+### Apply the bands to an API plan
+
+Define a billable call before selecting included calls or band widths: retries, failures and batches need explicit
+rules. Estimate blended infrastructure and downstream costs with the
+[API Cost Estimator](/saas-pricing/api-cost-estimator/) and a request-price floor with the
+[API Pricing Calculator](/saas-pricing/api-pricing-calculator/). Neither tool selects the allowance or tier boundaries.
+
+Compare candidate boundaries with observed paid-account usage, not an arbitrary percentile label. The graduated bill
+above can be interpreted as calls; verify invoices immediately below, at and above every cutoff. Publish the base fee,
+included calls, paid-band widths, rates, reset window and usage-alert rules together. An alert is not a hard spend cap.
+For negotiated commitments, document whether credits offset the bill rather than treating a minimum spend as an additive
+base fee. Recheck costs and margins externally and preserve a separate decision for any enterprise exception.
+
 - Re-run the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) so the floor is clear before setting thresholds.
-- Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to compare a simple one-tier path against a multi-stage structure.
+- Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) for graduated invoices. Set all paid-band rates equal for a flat overage comparison, and calculate COGS and margin separately.
 - Review [Overage Policy Design](/guides/overage-policy-design/) if the top of the tier ladder still feels unstable or punitive.
 - Move into [Minimum Commitment Model](/guides/minimum-commitment-model/) if larger accounts still need a stronger commercial floor after tiers are added.
 

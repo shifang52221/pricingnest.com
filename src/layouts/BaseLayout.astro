@@ -75,84 +75,63 @@ const organizationJsonLd = {
         };
         const consent = getConsent();
 
-        // GA4/Consent Mode for the local cookie banner.
-        if (ga4Id) {
-          // @ts-ignore
+        // Load optional analytics only after consent. This choice does not grant ad consent.
+        if (ga4Id && consent === "accepted") {
           window.dataLayer = window.dataLayer || [];
-          // @ts-ignore
-          window.gtag =
-            // @ts-ignore
-            window.gtag || function () { window.dataLayer.push(arguments); };
-
-          // @ts-ignore
+          window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
           window.gtag("consent", "default", {
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied",
-            analytics_storage: "denied",
-            functionality_storage: "granted",
-            personalization_storage: "denied",
-            security_storage: "granted",
-            wait_for_update: 500
+            ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+            analytics_storage: "granted", functionality_storage: "denied",
+            personalization_storage: "denied", security_storage: "granted"
           });
-
-          if (consent === "accepted") {
-            // @ts-ignore
-            window.gtag("consent", "update", {
-              ad_storage: "granted",
-              ad_user_data: "granted",
-              ad_personalization: "granted",
-              analytics_storage: "granted",
-              functionality_storage: "granted",
-              personalization_storage: "granted",
-              security_storage: "granted"
-            });
-          }
-
-          const g = document.createElement("script");
-          g.async = true;
-          g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga4Id);
-          document.head.appendChild(g);
-
-          if (consent === "accepted") {
-            // @ts-ignore
-            window.gtag("js", new Date());
-            // @ts-ignore
-            window.gtag("config", ga4Id);
-          }
+          window.gtag("js", new Date());
+          window.gtag("config", ga4Id, {
+            send_page_view: false,
+            page_location: window.location.origin + window.location.pathname,
+            page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
+          window.gtag("event", "page_view", {
+            page_location: window.location.origin + window.location.pathname,
+            page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+            page_title: document.title
+          });
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga4Id);
+          document.head.appendChild(script);
         }
       })();
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <CookieBanner />
     <header class="header">
       <div class="container nav">
         <a class="brand" href="/">
           <img class="logo" src="/logo.svg" width="28" height="28" alt="" aria-hidden="true" />
           <span>{siteName}</span>
         </a>
-        <nav class="muted">
-          <a href="/saas-pricing/">Toolkit</a>
-          <span class="muted"> | </span>
-          <a href="/guides/">Guides</a>
-          <span class="muted"> | </span>
-          <a href="/glossary/">Glossary</a>
-          <span class="muted"> | </span>
-          <a href="/about/">About</a>
-          <span class="muted"> | </span>
-          <a href="/methodology/">Methodology</a>
-          <span class="muted"> | </span>
-          <a href="/contact/">Contact</a>
-          <span class="muted"> | </span>
-          <a href="/privacy-policy/">Privacy</a>
-          <span class="muted"> | </span>
-          <a href="/cookie-policy/">Cookies</a>
-          <span class="muted"> | </span>
-          <a href="/terms/">Terms</a>
+        <nav class="desktop-navigation" aria-label="Main navigation">
+          <a href="/saas-pricing/" aria-current={Astro.url.pathname.startsWith("/saas-pricing/") ? "page" : undefined}>Calculators</a>
+          <a href="/guides/" aria-current={Astro.url.pathname.startsWith("/guides/") ? "page" : undefined}>Pricing guides</a>
+          <a href="/about/" aria-current={Astro.url.pathname === "/about/" ? "page" : undefined}>About</a>
+          <a href="/contact/" aria-current={Astro.url.pathname === "/contact/" ? "page" : undefined}>Contact</a>
         </nav>
+        <details class="mobile-navigation">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/saas-pricing/">Calculators</a>
+            <a href="/guides/">Pricing guides</a>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
+          </nav>
+        </details>
       </div>
     </header>
-    <main class="main">
+    <main class="main" id="main-content" tabindex="-1">
       <div class="container">
         <slot />
       </div>
@@ -198,6 +177,14 @@ const organizationJsonLd = {
         </div>
       </div>
     </footer>
-    <CookieBanner />
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>(".mobile-navigation");
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu?.open) {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        }
+      });
+    </script>
   </body>
 </html>

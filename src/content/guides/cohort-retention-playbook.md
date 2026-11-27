@@ -4,7 +4,8 @@ description: "Model retention curves and translate early retention gains into re
 updated: "2026-01-31"
 tags: ["retention", "product-analytics"]
 tools: ["cohort-retention-curve-calculator", "churn-impact-calculator", "ltv-calculator"]
-glossary: ["cohort", "cohort-retention", "churn", "ltv"]
+glossary: ["cohort","churn","ltv"]
+guides: ["retention-curve-analysis"]
 ---
 
 ## Quick checklist
@@ -39,6 +40,6 @@ glossary: ["cohort", "cohort-retention", "churn", "ltv"]
 
 ## Related glossary terms
 - [Cohort](/glossary/cohort/)
-- [Cohort Retention](/glossary/cohort-retention/)
+- [Cohort Retention](/guides/retention-curve-analysis/)
 - [Churn](/glossary/churn/)
 - [LTV](/glossary/ltv/)

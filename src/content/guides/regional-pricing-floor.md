@@ -4,7 +4,8 @@ description: "Set regional price floors without breaking margin targets."
 updated: "2026-01-31"
 tags: ["pricing", "localization"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator"]
-glossary: ["pricing-metric", "gross-margin", "value-metric", "pricing-page"]
+glossary: ["pricing-metric","gross-margin","value-metric"]
+guides: ["pricing-page-trust-elements"]
 ---
 
 ## Quick checklist
@@ -39,4 +40,4 @@ glossary: ["pricing-metric", "gross-margin", "value-metric", "pricing-page"]
 - [Pricing Metric](/glossary/pricing-metric/)
 - [Gross Margin](/glossary/gross-margin/)
 - [Value Metric](/glossary/value-metric/)
-- [Pricing Page](/glossary/pricing-page/)
+- [Pricing Page](/guides/pricing-page-trust-elements/)

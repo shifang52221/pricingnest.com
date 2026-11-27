@@ -1,14 +1,14 @@
 ---
 title: "Minimum Commitment"
 description: "Decide when a minimum commitment is a justified pricing floor and when it is only masking a weak variable pricing model."
-updated: "2026-04-23"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-23"
+reviewed: "2026-11-22"
 category: "pricing-models"
-guides: ["minimum-commitment-model", "api-cost-estimation", "storage-costs-and-pricing"]
+guides: ["minimum-commitment-model","api-cost-estimation","storage-costs-and-pricing"]
 tools: ["api-pricing-calculator", "storage-cost-calculator", "annual-discount-calculator"]
-glossary: ["annual-prepay-discount", "gross-margin", "value-metric"]
+glossary: ["annual-prepay-discount","gross-margin","value-metric"]
 sources:
   - kind: "internal-input"
     label: "Contracted-floor and cost-recovery review"
@@ -31,10 +31,13 @@ sources:
     note: "Keep the floor tied to margin protection rather than using it to hide a weak variable model."
 ---
 
+## Worked example
+
+This hypothetical contract has a $500 monthly commitment, fully creditable against calls at $0.01 each, without rollover. At 30,000 calls, metered charge is $300 and the invoice is max($500, $300) = $500; $200 of commitment is unused. At 80,000 calls, the invoice is $800. An additive $500 platform fee would instead produce $800 and $1,300 bills. Assume variable delivery cost $0.002 per call plus $100 fixed cost. Costs are $160 and $260, so creditable-commitment margins are 68% and 67.5%. The API Pricing Calculator can derive target revenue, but the max rule and actual margins are external calculations. These monthly rules do not describe annual pooled settlement.
+
 ## Definition
 
-A minimum commitment is a contractual floor on monthly or annual spend, usually
-paired with a variable pricing model or a base platform fee. The customer may
+A minimum commitment is a contractual spend floor for a defined period. If fully creditable against usage, bill = max(commitment, metered charge). An additive platform fee instead gives fee + metered charge. Specify credit eligibility, expiry, rollover, and settlement rules. The customer may
 consume against that commitment over time, but the vendor still secures a
 minimum level of revenue whether usage is light, ramping, or uneven.
 
@@ -82,12 +85,7 @@ the contractual minimum.
 
 ## How to use it with PricingNest tools
 
-Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) when an
-API offer may need a floor because burst behavior, fixed cost, or packaging
-complexity makes a pure variable rate too fragile. Use the
-[Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) when storage
-pricing looks too dependent on a low variable rate that may not recover support
-and platform cost across smaller accounts.
+Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) or [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) to derive required revenue from supplied monthly delivery costs. Neither models a creditable commitment or settlement schedule. Prepare burst and support costs externally, then compare required revenue with the complete contract bill at low, normal, and high usage.
 
 Then review [Minimum Commitment Model](/guides/minimum-commitment-model/) to
 decide whether the floor is reinforcing the offer or merely compensating for a
@@ -95,8 +93,7 @@ weak variable model. If the floor interacts with annual terms or prepayment,
 check the commercial side with the [Annual Discount Calculator](/saas-pricing/annual-discount-calculator/).
 
 Always compare the proposed floor against [Gross Margin](/glossary/gross-margin/).
-If the commitment is the only reason the model looks healthy, the underlying
-pricing structure may still need work.
+A commitment can intentionally recover fixed cost. Judge the complete bill against delivery cost across usage scenarios rather than requiring the variable charge alone to recover every cost.
 
 ## Common interpretation mistakes
 

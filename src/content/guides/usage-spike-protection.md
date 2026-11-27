@@ -4,7 +4,7 @@ description: "Guardrails for sudden usage spikes without eroding trust."
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "risk"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator"]
-glossary: ["bill-shock", "usage-cap", "fair-use", "usage-based-pricing"]
+glossary: ["bill-shock","usage-cap","fair-use","usage-based-pricing"]
 ---
 
 ## Quick checklist

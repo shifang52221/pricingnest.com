@@ -4,7 +4,8 @@ description: "Reduce storage cost drivers and translate savings into pricing fle
 updated: "2026-01-31"
 tags: ["cloud-cost", "pricing"]
 tools: ["storage-cost-calculator", "price-per-gb-month-calculator", "bandwidth-cost-calculator"]
-glossary: ["storage-costs", "gb-month", "retrieval-fees", "egress"]
+glossary: ["storage-costs","gb-month","egress"]
+guides: ["storage-retrieval-fees"]
 ---
 
 ## Quick checklist
@@ -39,5 +40,5 @@ glossary: ["storage-costs", "gb-month", "retrieval-fees", "egress"]
 ## Related glossary terms
 - [Storage Costs](/glossary/storage-costs/)
 - [GB-Month](/glossary/gb-month/)
-- [Retrieval Fees](/glossary/retrieval-fees/)
+- [Retrieval Fees](/guides/storage-retrieval-fees/)
 - [Egress](/glossary/egress/)

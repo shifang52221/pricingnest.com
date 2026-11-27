@@ -4,7 +4,8 @@ description: "Align pricing to the ARRR funnel so acquisition and retention stay
 updated: "2026-01-31"
 tags: ["pricing", "growth"]
 tools: ["pricing-tier-optimizer", "pricing-increase-impact-calculator", "churn-impact-calculator"]
-glossary: ["arrr", "activation", "retention-curve", "price-increase"]
+glossary: ["arrr","time-to-value"]
+guides: ["retention-curve-analysis","pricing-experiments-playbook"]
 ---
 
 ## Quick checklist
@@ -38,6 +39,6 @@ glossary: ["arrr", "activation", "retention-curve", "price-increase"]
 
 ## Related glossary terms
 - [ARRR](/glossary/arrr/)
-- [Activation](/glossary/activation/)
-- [Retention Curve](/glossary/retention-curve/)
-- [Price Increase](/glossary/price-increase/)
+- [Activation](/glossary/time-to-value/)
+- [Retention Curve](/guides/retention-curve-analysis/)
+- [Price Increase](/guides/pricing-experiments-playbook/)

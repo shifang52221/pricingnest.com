@@ -4,7 +4,7 @@ description: "Respond to RFP pricing requests with a clear rate card and assumpt
 updated: "2026-01-31"
 tags: ["enterprise", "sales"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator"]
-glossary: ["rate-card", "contract-value", "tcv", "pricing-metric"]
+glossary: ["rate-card","contract-value","tcv","pricing-metric"]
 ---
 
 ## Quick checklist

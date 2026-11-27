@@ -1,12 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EditorialReferences from "../../components/EditorialReferences.astro";
+import { isPublishedArticle } from "../../lib/content-migrations.mjs";
 import { getCollection } from "astro:content";
 import { getToolBySlug, getToolName } from "../../lib/tools";
 import { getGlossaryRobots, getGuideRobots } from "../../lib/content-governance";
 
 export async function getStaticPaths() {
   const entries = await getCollection("glossary");
-  return entries.map((entry) => ({ params: { slug: entry.slug } }));
+  return entries.filter(entry => isPublishedArticle("glossary", entry.slug)).map((entry) => ({ params: { slug: entry.slug } }));
 }
 
 const siteName = import.meta.env.PUBLIC_SITE_NAME ?? "PricingNest";
@@ -16,7 +18,7 @@ const guideEntries = await getCollection("guides");
 const entry = glossaryEntries.find((e) => e.slug === slug);
 if (!entry) throw new Error(`Unknown glossary slug: ${slug}`);
 
-const { Content } = await entry.render();
+const { Content, headings } = await entry.render();
 const title = `${entry.data.title} | ${siteName}`;
 
 const relatedToolSlugs = entry.data.tools ?? [];
@@ -49,17 +51,13 @@ const relatedGlossary = relatedGlossarySlugs
   })
   .filter(Boolean);
 const robots = getGlossaryRobots(entry.slug);
-const isIndexedGlossary = robots === "index,follow";
 const siteUrl = (Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? "https://pricingnest.com").replace(/\/$/, "");
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
 const editorialTeamHref = "/about/#editorial-team";
 const reviewPolicyHref = "/about/#review-policy";
 const authorName = entry.data.author ?? "PricingNest Editorial Team";
-const reviewedBy = entry.data.reviewedBy ?? "PricingNest Editorial Team";
-const published = entry.data.published ?? entry.data.updated;
+const published = entry.data.published;
 const updated = entry.data.updated ?? published;
-const reviewed = entry.data.reviewed ?? updated;
-type GlossarySource = NonNullable<typeof entry.data.sources>[number];
 const glossarySources = entry.data.sources ?? [];
 const termJsonLd = {
   "@context": "https://schema.org",
@@ -71,122 +69,21 @@ const termJsonLd = {
   ...(updated ? { dateModified: updated } : {})
 };
 
-function isExternalHref(value: string): boolean {
-  return /^https?:\/\//i.test(value);
-}
-
-function formatGlossarySourceKind(kind: GlossarySource["kind"]): string {
-  if (kind === "internal-input") return "Internal input";
-  if (kind === "supporting-page") return "Supporting page";
-  return "External reference";
-}
 ---
 <BaseLayout title={title} description={entry.data.description} robots={robots}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(termJsonLd)} />
-  <section class="hero">
-    <h1>{entry.data.title}</h1>
-    <p>{entry.data.description}</p>
-  </section>
-
-  <div class="grid">
-    <article class="card col8">
-      <Content />
-    </article>
-
-    <aside class="card col4">
-      <h2>Methodology and review</h2>
-      <ul class="list">
-        <li><strong>Author:</strong> <a href={editorialTeamHref}>{authorName}</a></li>
-        <li><strong>Reviewed by:</strong> <a href={reviewPolicyHref}>{reviewedBy}</a></li>
-        {published ? <li><strong>Published:</strong> {published}</li> : null}
-        {reviewed ? <li><strong>Reviewed:</strong> {reviewed}</li> : null}
-      </ul>
-      <p class="muted" style="margin-top: 0.75rem;">
-        PricingNest Editorial Team reviews glossary entries for definition clarity, consistent usage, and links to
-        related tools or guides.
-      </p>
-      <p class="muted" style="margin-top: 0.75rem;">
-        See the <a href={editorialTeamHref}>editorial responsibility</a> and <a href={reviewPolicyHref}>review policy</a>
-        for how retained pages are updated.
-      </p>
-
-      {glossarySources.length > 0 ? (
-        <>
-          <h2 style="margin-top: 1.25rem;">Sources and references</h2>
-          <div class="source-list">
-            {glossarySources.map((source) => (
-              <div class="source-item">
-                <div class="source-item-head">
-                  <span class="badge source-kind">{formatGlossarySourceKind(source.kind)}</span>
-                </div>
-                <div class="source-item-body">
-                  {source.href ? (
-                    isExternalHref(source.href) ? (
-                      <a class="source-link" href={source.href} rel="noopener noreferrer" target="_blank">
-                        <strong>{source.label}</strong>
-                      </a>
-                    ) : (
-                      <a class="source-link" href={source.href}>
-                        <strong>{source.label}</strong>
-                      </a>
-                    )
-                  ) : (
-                    <strong>{source.label}</strong>
-                  )}
-                  {source.note ? <p class="muted source-note">{source.note}</p> : null}
-                </div>
-              </div>
-            ))}
-          </div>
-        </>
-      ) : null}
-
-      {(relatedTools.length > 0 || relatedGuides.length > 0 || relatedGlossary.length > 0) ? (
-        <>
-          <h2 style="margin-top: 1.25rem;">Recommended next steps</h2>
-          {relatedTools.length > 0 ? (
-            <>
-              <p class="muted" style="margin-top: 0.5rem;">Run a calculator that uses this concept directly.</p>
-              <ul class="list">
-                {relatedTools.map((t) => (
-                  <li><a href={t.href}>{t.label}</a></li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {relatedGuides.length > 0 ? (
-            <>
-              <p class="muted" style="margin-top: 0.85rem;">Read the decision guide where this term matters in practice.</p>
-              <ul class="list">
-                {relatedGuides.map((g) => (
-                  <li><a href={g?.href}>{g?.label}</a></li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {relatedGlossary.length > 0 ? (
-            <>
-              <p class="muted" style="margin-top: 0.85rem;">Review adjacent terms if you need more context.</p>
-              <ul class="list">
-                {relatedGlossary.map((g) => (
-                  <li><a href={g?.href}>{g?.label}</a></li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-        </>
-      ) : null}
-
-      <h2 style="margin-top: 1.25rem;">Use the toolkit</h2>
-      <ul class="list">
-        <li><a href="/saas-pricing/">All calculators</a></li>
-        <li><a href="/guides/">{isIndexedGlossary ? "Guides" : "Retained guide paths"}</a></li>
-        <li><a href="/glossary/">{isIndexedGlossary ? "All glossary terms" : "Core glossary terms"}</a></li>
-        <li><a href="/methodology/">{isIndexedGlossary ? "About the methodology" : "Methodology and review policy"}</a></li>
-        <li><a href="/contact/">Report a correction</a></li>
-      </ul>
-
-      {updated ? <p class="muted" style="margin-top: 1rem;">Last updated: {updated}</p> : null}
+  <header class="page-intro compact-intro">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/glossary/">Pricing glossary</a><span aria-hidden="true">/</span><span>{entry.data.title}</span></nav>
+    <h1>{entry.data.title}</h1><p>{entry.data.description}</p>
+    <p class="editorial-note">By <a href={editorialTeamHref}>{authorName}</a>{updated ? <> · Updated {updated}</> : null} · <a href={reviewPolicyHref}>Review policy</a> · <a href="/contact/">Suggest a correction</a></p>
+  </header>
+  <div class="editorial-layout">
+    <article class="prose" data-editorial-body><Content /><EditorialReferences sources={glossarySources} /></article>
+    <aside class="reading-aside">
+      {headings.length > 1 ? <nav aria-label="On this page"><h2>In this definition</h2>{headings.filter(heading => heading.depth === 2).map(heading => <a href={"#" + heading.slug}>{heading.text}</a>)}</nav> : null}
+      {relatedTools.length > 0 ? <section><h2>Use the calculation</h2>{relatedTools.map(tool => <a href={tool.href}>{tool.label}</a>)}</section> : null}
+      {relatedGuides.length > 0 ? <section><h2>Read the guide</h2>{relatedGuides.map(guide => <a href={guide!.href}>{guide!.label}</a>)}</section> : null}{relatedGlossary.length > 0 ? <section><h2>Related terms</h2>{relatedGlossary.map(term => <a href={term!.href}>{term!.label}</a>)}</section> : null}
+      <p class="editorial-note"><a href="/methodology/">Methodology</a><a href="/contact/">Report a problem</a></p>
     </aside>
   </div>
 </BaseLayout>

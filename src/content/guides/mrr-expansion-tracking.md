@@ -7,7 +7,7 @@ reviewedBy: "PricingNest Editorial Team"
 reviewed: "2026-07-04"
 tags: ["metrics", "retention"]
 tools: ["mrr-calculator", "nrr-calculator", "churn-impact-calculator"]
-glossary: ["mrr", "expansion-revenue", "nrr", "net-new-mrr"]
+glossary: ["mrr","expansion-revenue","net-new-mrr"]
 sources:
   - kind: "internal-input"
     label: "Expansion vs contraction reporting review"
@@ -20,6 +20,7 @@ sources:
     label: "Downgrade Prevention"
     href: "/guides/downgrade-prevention/"
     note: "Use it when contraction or downgrade pressure is changing the expansion picture."
+guides: ["grr-vs-nrr"]
 ---
 
 ## What this page is for
@@ -78,5 +79,5 @@ fragile the growth base is.
 
 - [MRR](/glossary/mrr/)
 - [Expansion Revenue](/glossary/expansion-revenue/)
-- [NRR](/glossary/nrr/)
+- [NRR](/guides/grr-vs-nrr/)
 - [Net New MRR](/glossary/net-new-mrr/)

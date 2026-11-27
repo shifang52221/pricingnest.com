@@ -1,0 +1,62 @@
+[
+    {
+        "collection":  "glossary",
+        "slug":  "cogs",
+        "finding":  "Separate cost classification from the target-margin revenue floor; $2,000 / 0.20 = $10,000 is not a market quote.",
+        "sourceSha256":  "f7a43f08689a1d430390993acd4d008144bad5e0ac9a164e743114505d7e46d0"
+    },
+    {
+        "collection":  "glossary",
+        "slug":  "storage-costs",
+        "finding":  "Reconcile the $40 workload subtotal against capacity, operations, retrieval and egress; replicas and P90 are not extra charges by default.",
+        "sourceSha256":  "7f04b445c3bf54e2b5ce3ed230309587ef78ab58fe8a8402452337b3e498879b"
+    },
+    {
+        "collection":  "glossary",
+        "slug":  "support-costs",
+        "finding":  "Distinguish the $20 average payroll allocation from incremental staffing; removed circular source link.",
+        "sourceSha256":  "af3180fa9ca0c55da3c0188145c82a53d36439b84d47f3b2a6d7924623015d56"
+    },
+    {
+        "collection":  "guides",
+        "slug":  "annual-prepay-discount",
+        "finding":  "Separate $88.20 of foregone full-year contribution from evidence of renewal lift; no three-month eligibility rule.",
+        "sourceSha256":  "5db138d94854bafa8787f4e08c87bedf8ba8de51633da15018279006bdd171b2"
+    },
+    {
+        "collection":  "guides",
+        "slug":  "api-cost-estimation",
+        "finding":  "Monthly blended inputs separate infrastructure and vendor cost; the estimator cannot infer concurrency from monthly volume.",
+        "sourceSha256":  "7833e0e24e5abb82bf798e25bbaff64684b5a6359d68cc6deb882ac8bdb91ce0"
+    },
+    {
+        "collection":  "guides",
+        "slug":  "api-pricing-model",
+        "finding":  "A floor solver cannot evaluate a fixed public quote; separate invoice arithmetic from evidence that buyers understand tier boundaries.",
+        "sourceSha256":  "b03609b1a3cf8459ea235a7e520dbb31269feb4721556a01ed0eb8aeba10eec5"
+    },
+    {
+        "collection":  "guides",
+        "slug":  "compute-cost-modeling",
+        "finding":  "Holding the $200 quote fixed gives 71% margin on $58 cost; $232 is the target revenue instead.",
+        "sourceSha256":  "c0410bfb24174388eb1ebba0be377fb9e741794aeadb08b855926659276d8a47"
+    },
+    {
+        "collection":  "guides",
+        "slug":  "minimum-commitment-model",
+        "finding":  "At $0.02 per call the $200 crossover moves to 10,000 calls, yielding 75% margin there.",
+        "sourceSha256":  "e50c0a692fd9df3aec67fa924f94f4d21cf2d2618aae9e6fc091e0e9d59a7490"
+    },
+    {
+        "collection":  "guides",
+        "slug":  "storage-costs-and-pricing",
+        "finding":  "With $66 cost and a fixed $204 bill the realized model gives 67.65%; retrieval is not a dedicated tool input.",
+        "sourceSha256":  "b433e440a2e9b104c3e96cfcf068904af40e9ee2d951b12887d37409e53bdd9c"
+    },
+    {
+        "collection":  "guides",
+        "slug":  "usage-based-pricing-examples",
+        "finding":  "Equal group revenues explain the coincident 55% simple mean; account-count weighting produces 46% instead.",
+        "sourceSha256":  "452ddcf3cca5fd63555714cc754ef3751b17947141d0758bce79558411637f3e"
+    }
+]

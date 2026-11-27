@@ -1,0 +1,2476 @@
+[
+  {
+    "slug": "bandwidth-pricing-guardrails",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\bandwidth-pricing-guardrails.md",
+    "userTask": "Operating rule sheet for an already chosen delivered-GB tariff: warnings, consent, caps, failures and recovery.",
+    "distinctFrom": [
+      {
+        "slug": "bandwidth-pricing-guide",
+        "responsibility": "主指南负责结构选择和混合底价；本页只负责阈值与执行规则。"
+      },
+      {
+        "slug": "cdn-cost-pass-through",
+        "responsibility": "负责转嫁费用、核对和披露，不重复流量护栏。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "111-113",
+        "quote": "to see whether the margin problem comes from baseline delivery cost, burst traffic, regional mix, or weak CDN efficiency.",
+        "problem": "工具只有GB、汇总单价、固定成本和目标毛利；没有峰值、地区或缓存输入，不能归因。"
+      },
+      {
+        "lines": "115-119",
+        "quote": "the included usage threshold, overage start point, and upgrade path",
+        "problem": "Usage-Based没有包含量或超额费输入；Tier Optimizer也没有套餐边界、转化或升级行为模型。"
+      },
+      {
+        "lines": "89-107",
+        "quote": "Included usage plus overage",
+        "problem": "结构清单与主指南91-110行重叠；全文没有阈值数值、告警动作或执行例子。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "111-119及sources的对应工具说明",
+        "action": "replace",
+        "text": "Use the Bandwidth Cost Calculator with a blended cost per GB prepared from billing exports. Run each traffic scenario separately; the tool does not diagnose regional, cache, or burst effects. Use the Tiered Usage Pricing Calculator for allowance and overage bills, then calculate margin separately. The Pricing Tier Optimizer only derives prices from target ARPA, assumed shares and multipliers."
+      },
+      {
+        "target": "89-107后",
+        "action": "add",
+        "text": "Add a rule sheet specifying allowance, metering window, notification level, overage rate, spend-cap action, customer consent and enterprise escalation owner. Distinguish a warning from a hard service stop."
+      }
+    ],
+    "example": {
+      "assumptions": "假设月费$100含1,000GB，超额$0.20/GB；成本$0.04/GB+固定$20，目标毛利70%。",
+      "steps": [
+        "1,500GB账单=100+500×0.20=$200。",
+        "成本=1,500×0.04+20=$80；毛利率=60%。",
+        "70%毛利收入底线=80/0.30=$266.6667；护栏不自动保证目标毛利。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "tiered-usage-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "1500",
+            "baseFee": "100",
+            "includedUnits": "1000",
+            "tier1Units": "5000",
+            "tier1PricePerUnit": "0.2",
+            "tier2Units": "0",
+            "tier2PricePerUnit": "0.2",
+            "tier3PricePerUnit": "0.2"
+          },
+          "expected": {
+            "monthlyBill": 200,
+            "overageUnits": 500
+          }
+        }
+      ]
+    },
+    "disposition": "retain-indexable-distinct-task",
+    "dispositionReason": "The rule sheet, service-control acceptance and worked cap/margin counterexample constitute an independent operating task, distinct from blended-rate preparation and pass-through reconciliation.",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Traffic scenarios",
+      "Metering, warnings, caps, consent and escalation rules",
+      "Hypothetical bill and margin check",
+      "Calculator interpretation and next steps"
+    ],
+    "reviewBasis": "本报告26篇均已逐篇阅读全文；审查依据是任务完成度、事实准确性、独立职责与可复算性，不是字数配额。实际公式依据：E:\\www\\www.pricingnest.com\\src\\scripts\\calculators.ts；治理依据：E:\\www\\www.pricingnest.com\\src\\lib\\content-governance-data.mjs。",
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "7b59a35750c16e686e98693f4571274d3a5768ccad2943f9349ab75d24ef9922",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    },
+    "previousDisposition": "review-merge",
+    "decisionValidation": "Batch 10: tightened scope, retained useful evidence, 43 Node and 37 browser checks passed; no claim of demand or Google approval."
+  },
+  {
+    "slug": "bandwidth-pricing-guide",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\bandwidth-pricing-guide.md",
+    "userTask": "从真实地区和供应商账单汇总带宽成本，选择每GB、基础费加用量或例外转嫁结构。",
+    "distinctFrom": [
+      {
+        "slug": "bandwidth-pricing-guardrails",
+        "responsibility": "只负责包含量和异常流量执行规则。"
+      },
+      {
+        "slug": "cdn-cost-pass-through",
+        "responsibility": "只处理转嫁费用和结算约定。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "68-70、120-122、137-139及sources",
+        "quote": "to test whether included usage, tiers, and overage rules stay understandable",
+        "problem": "Usage-Based只按指定用量推导目标毛利单价，不模拟条款或可理解性。"
+      },
+      {
+        "lines": "116-126",
+        "quote": "once CDN, origin exposure, and fixed overhead are included.",
+        "problem": "Bandwidth只有一个costPerGb；CDN与origin须先外部汇总。Tier Optimizer不能推荐企业路径或客户边界。"
+      },
+      {
+        "lines": "51-70",
+        "quote": "Blended egress cost.",
+        "problem": "没有展示地区加权、CDN与origin避免重复计费的方法，无法从账单走到工具输入。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "51-70后",
+        "action": "add",
+        "text": "Show traffic volume, provider/region rate and non-overlapping CDN/origin charges. Blended variable cost per GB equals total included delivery cost divided by delivered GB. Do not count origin charges twice if already included in the blended rate."
+      },
+      {
+        "target": "112-126及对应sources和Next steps",
+        "action": "replace",
+        "text": "Prepare regional and CDN assumptions outside the Bandwidth Cost Calculator and enter one blended rate per scenario. Use the Usage-Based Pricing Calculator only for a unit floor. For base fees, allowances and graduated overage bills, use the Tiered Usage Pricing Calculator and check costs separately. The Pricing Tier Optimizer back-solves prices from assumed mix and multipliers; it does not choose plan boundaries or predict conversion."
+      }
+    ],
+    "example": {
+      "assumptions": "示例8,000GB成本$0.04/GB，2,000GB成本$0.10/GB，固定$80，目标毛利70%；交付费用互斥汇总。",
+      "steps": [
+        "混合单价=(8,000×0.04+2,000×0.10)/10,000=$0.052/GB。",
+        "成本=10,000×0.052+80=$600。",
+        "收入底线=600/0.30=$2,000；分摊售价=$0.20/GB。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "bandwidth-cost-calculator",
+          "inputs": {
+            "gbPerMonth": "10000",
+            "costPerGb": "0.052",
+            "monthlyFixedCost": "80",
+            "targetGrossMarginPct": "70"
+          },
+          "expected": {
+            "monthlyCost": 600,
+            "recommendedMonthlyPrice": 2000,
+            "effectivePricePerGb": 0.2,
+            "grossMarginPct": 70
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Invoice reconciliation and regional weighting",
+      "Non-overlapping CDN and origin charges",
+      "Hypothetical blended delivery cost and price floor",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "082b460b1be0015283e1b11c74e340d234032db31a95f2570b0d5bfcc23acb9a",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "cdn-cost-pass-through",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\cdn-cost-pass-through.md",
+    "userTask": "判断是否转嫁特定CDN费用，写清范围、加价、结算与核验依据。",
+    "distinctFrom": [
+      {
+        "slug": "bandwidth-pricing-guide",
+        "responsibility": "负责总体结构与混合底价；本页只处理转嫁条款。"
+      },
+      {
+        "slug": "bandwidth-pricing-guardrails",
+        "responsibility": "负责告警和流量控制，不代替转嫁约定。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "91-92",
+        "quote": "usually supports stronger conversion.",
+        "problem": "无实验或外部来源支持转化更强的普遍判断；sources是待检查输入和内部链接。"
+      },
+      {
+        "lines": "108-116",
+        "quote": "to test whether included usage, overage, or tiered packaging can absorb the same volatility",
+        "problem": "Usage-Based不计算这些条款，Tier Optimizer无企业分层和波动模型；Bandwidth只能运行外部准备的成本情景。"
+      },
+      {
+        "lines": "94-96",
+        "quote": "keep the policy narrow and explicit.",
+        "problem": "全文没有转嫁项目、抵扣、加价、滞后开票或争议处理示范。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "91-92",
+        "action": "replace",
+        "text": "Blended pricing reduces the number of charges buyers must estimate. Whether that improves conversion must be tested in the relevant segment."
+      },
+      {
+        "target": "106-119及对应sources",
+        "action": "replace",
+        "text": "Calculate delivery components from invoices before entering a blended cost into the Bandwidth Cost Calculator. Model allowance bills in the Tiered Usage Pricing Calculator and reconcile margin separately. Neither the Usage-Based Pricing Calculator nor the Pricing Tier Optimizer decides whether pass-through is needed."
+      },
+      {
+        "target": "94-104后",
+        "action": "add",
+        "text": "Specify eligible charges, provider credits, markup basis, billing lag, customer evidence, approval threshold and dispute process. Distinguish at-cost reimbursement from a marked-up delivery charge."
+      }
+    ],
+    "example": {
+      "assumptions": "示例CDN费用$300、origin费用$100、抵扣$40；净额加价10%，另收服务费$200、服务成本$60。",
+      "steps": [
+        "净费用=300+100−40=$360；转嫁收费=360×1.10=$396。",
+        "收入=$596；成本=$420；毛利=$176；综合毛利率≈29.5302%。",
+        "10%加价部分的毛利率=36/396≈9.0909%，不是10%。"
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "(300+100-40)*1.1+200",
+          "expected": 596
+        },
+        {
+          "expression": "(596-420)/596*100",
+          "expected": 29.53020134228188
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Evidence for pass-through and buyer acceptance",
+      "Eligible charges, credits, markup and dispute terms",
+      "Hypothetical invoice reconciliation and combined margin",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "9fd8a73f11526ad49319ebbea2d19009b3323283b77250c5269301f75b75fcb4",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "discount-guardrails",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\discount-guardrails.md",
+    "userTask": "把年付折扣转成可审批的标准范围、毛利上限和例外记录。",
+    "distinctFrom": [
+      {
+        "slug": "annual-prepay-discount",
+        "responsibility": "负责预付报价、现金与承诺差异；本页应只负责折扣权限、上限和例外审查。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "99-108",
+        "quote": "the smallest discount that still feels meaningful",
+        "problem": "提出标准范围却不给成本推导、审批角色、有效期或叠加规则；读者仍不能制定上限。"
+      },
+      {
+        "lines": "83-84",
+        "quote": "either SMB discounts become too deep, or enterprise deals become a constant stream of exceptions.",
+        "problem": "把统一百分比的结果写成确定的二选一，缺乏数据；分段例外未必必要。"
+      },
+      {
+        "lines": "123-127",
+        "quote": "as a conversion tool, not a policy engine.",
+        "problem": "边界说明正确，应保留；但noticeable enough只可通过客户证据判断，annual savings输出不能验证激励有效性。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "83-84",
+        "action": "replace",
+        "text": "A single standard percentage may be suitable. Introduce segment exceptions only when cost, commitment or buyer evidence supports them, and record why the standard offer is insufficient."
+      },
+      {
+        "target": "99-119",
+        "action": "add",
+        "text": "For monthly list price P, annual eligible delivery cost C and target margin m, the maximum modeled discount is d = 1 − C / (12P(1−m)). A negative result means the undiscounted offer fails the target. Document stacking rules, approver, expiry date and renewal price for every exception; this ceiling does not prove willingness to pay."
+      },
+      {
+        "target": "126",
+        "action": "replace",
+        "text": "Use annual savings to quantify the incentive; validate its effect on acceptance with customer evidence."
+      }
+    ],
+    "example": {
+      "assumptions": "示例月价$100，年交付成本$300，目标毛利70%，不含税费和现金时间价值。",
+      "steps": [
+        "折扣上限=1−300/(1,200×0.30)=16.6667%。",
+        "15%折扣：年收$1,020、月等价$85、节省$180；毛利720/1,020≈70.5882%。",
+        "20%折扣：年收$960，毛利660/960=68.75%，不达目标。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "annual-discount-calculator",
+          "inputs": {
+            "monthlyPrice": "100",
+            "annualDiscountPct": "15"
+          },
+          "expected": {
+            "annualPrice": 1020,
+            "effectiveMonthly": 85,
+            "annualSavings": 180
+          }
+        }
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "1-300/(1200*0.3)",
+          "expected": 0.16666666666666663
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates",
+      "Segment evidence and discount approval rules",
+      "Cost-derived maximum discount formula",
+      "Hypothetical discount ceiling and margin comparison",
+      "Stacking, expiry and renewal policy",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "8f57d44b3125a164ed924290ef839e0b3cb43df5cf7c71e18e6eb5609741bc06",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "grr-vs-nrr",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\grr-vs-nrr.md",
+    "userTask": "用同一客户群和期间计算GRR、NRR，识别扩张掩盖的基础收入流失。",
+    "distinctFrom": [
+      {
+        "slug": "nrr-playbook",
+        "responsibility": "负责确定扩张、降配和流失的改善优先级；本页负责定义、公式和差值解释。"
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "responsibility": "对比客户数损失和收入损失，不把扩张计入毛流失。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "54-57",
+        "quote": "Strong GRR, weaker NRR",
+        "problem": "同基数、同期间且扩张非负时NRR≥GRR。此标题可被读成NRR低于GRR；正文实际意指NRR扩张不足。"
+      },
+      {
+        "lines": "78-84",
+        "quote": "If the tools show strong NRR but fragile GRR",
+        "problem": "所列工具没有GRR输出；MRR也不从账单拆分或识别群组，只汇总已输入金额。全文没有GRR计算公式。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "54",
+        "action": "replace",
+        "text": "Strong GRR with little expansion uplift"
+      },
+      {
+        "target": "36-45后",
+        "action": "add",
+        "text": "For starting cohort MRR S > 0, contraction C, churn L and expansion E: GRR = (S−C−L)/S; NRR = (S+E−C−L)/S. Exclude new-logo MRR. With identical definitions, NRR−GRR = E/S and NRR cannot be lower than GRR when expansion is non-negative."
+      },
+      {
+        "target": "78-84",
+        "action": "replace",
+        "text": "Calculate GRR separately using the same cohort inputs. The NRR Calculator calculates retained-cohort NRR. The MRR Calculator reconciles supplied revenue movements; it does not derive those movements from invoices or identify cohorts. Churn Impact shows MRR × monthly revenue-churn rate and a linear twelve-month multiple, not a declining-base forecast."
+      }
+    ],
+    "example": {
+      "assumptions": "期初客户群MRR$100,000，扩张$15,000，降配$4,000，取消$6,000，另有新客$20,000。",
+      "steps": [
+        "GRR=(100,000−4,000−6,000)/100,000=90%。",
+        "NRR=(100,000+15,000−4,000−6,000)/100,000=105%；差15个百分点=扩张/期初。",
+        "新客只进入全公司MRR：期末$125,000，不进入GRR或NRR。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "nrr-calculator",
+          "inputs": {
+            "startingMrr": "100000",
+            "expansionMrr": "15000",
+            "contractionMrr": "4000",
+            "churnedMrr": "6000"
+          },
+          "expected": {
+            "endingMrr": 105000,
+            "nrrPct": 105
+          }
+        },
+        {
+          "slug": "mrr-calculator",
+          "inputs": {
+            "startingMrr": "100000",
+            "newMrr": "20000",
+            "expansionMrr": "15000",
+            "contractionMrr": "4000",
+            "churnedMrr": "6000"
+          },
+          "expected": {
+            "endingMrr": 125000,
+            "netNewMrr": 25000,
+            "mrrGrowthPct": 25
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Starting customer base and GRR/NRR formulas",
+      "Hypothetical retention and ending MRR bridge",
+      "Expansion uplift and limits on attribution",
+      "Calculator interpretation"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "d12c9656f61d966ce4e93f83169ebc3af94ef84a16e176da9f9155c4b673c576",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "ltv-cac-benchmarks",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\ltv-cac-benchmarks.md",
+    "userTask": "判断匹配口径的LTV:CAC是否满足本企业回收约束，避免将经验倍数当行业硬标准。",
+    "distinctFrom": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "responsibility": "负责逐项扰动输入；本页只解释倍数、依据和实际CAC下的决策。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "52-60",
+        "quote": "using conservative churn assumptions",
+        "problem": "在解释高LTV:CAC时方向含混：较高的保守流失假设会降低LTV，偏低或过于乐观的流失假设才可能抬高比值。"
+      },
+      {
+        "lines": "54-55",
+        "quote": "a practical SaaS target range",
+        "problem": "2x到3x没有可核验外部基准来源、样本或年份，现有sources只有内部输入和工具。"
+      },
+      {
+        "lines": "77-79",
+        "quote": "how much acquisition cost can this model really support?",
+        "problem": "Break Even CAC实际为月毛利×自选回收月数；其ltvToCac以推导出的CAC为分母，不是企业实际CAC，也没有现金回收时序。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "59-60",
+        "action": "replace",
+        "text": "A high ratio can reflect strong economics, understated churn or CAC, or unusually mature cohorts. It does not by itself prove that acquisition is underfunded."
+      },
+      {
+        "target": "45-60",
+        "action": "replace",
+        "text": "Treat the ranges below as illustrative interpretation bands, not sourced industry benchmarks. Below 1x, modeled lifetime gross profit is below CAC. Higher ratios still require matched segment data, credible churn and an acceptable payback period. Add a dated, attributable external source before calling any band a SaaS benchmark."
+      },
+      {
+        "target": "74-82",
+        "action": "add",
+        "text": "Compute LTV:CAC using actual segment CAC. Break Even CAC instead calculates a ceiling for a chosen payback horizon; its displayed ratio uses that ceiling. The payback calculator assumes constant monthly gross profit and does not model collection timing or churn."
+      }
+    ],
+    "example": {
+      "assumptions": "示例月ARPA$100、毛利80%、月流失2%、实际CAC$1,000；政策回收期12个月。",
+      "steps": [
+        "LTV=100×0.80/0.02=$4,000；实际LTV:CAC=4x。",
+        "月毛利$80；实际回收期=1,000/80=12.5个月。",
+        "12个月CAC上限=$960；工具的4,000/960≈4.1667x不是实际4x。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "ltv-calculator",
+          "inputs": {
+            "arpa": "100",
+            "grossMarginPct": "80",
+            "monthlyChurnPct": "2"
+          },
+          "expected": {
+            "ltv": 4000,
+            "avgLifetimeMonths": 50
+          }
+        },
+        {
+          "slug": "cac-payback-period-calculator",
+          "inputs": {
+            "cac": "1000",
+            "arpa": "100",
+            "grossMarginPct": "80"
+          },
+          "expected": {
+            "paybackMonths": 12.5
+          }
+        },
+        {
+          "slug": "break-even-cac-calculator",
+          "inputs": {
+            "arpa": "100",
+            "grossMarginPct": "80",
+            "monthlyChurnPct": "2",
+            "targetPaybackMonths": "12"
+          },
+          "expected": {
+            "breakEvenCac": 960,
+            "ltvToCac": 4.166666666666667
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Illustrative ranges and comparable benchmark evidence",
+      "Churn assumption direction",
+      "Actual CAC versus policy CAC ceiling",
+      "Account churn definition versus revenue churn",
+      "Hypothetical LTV, ratio and payback",
+      "Static model limitations"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "88845f72107525236175b555da8432255074fcb21b08424a5cb7ce49d9a4680c",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "ltv-sensitivity-analysis",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\ltv-sensitivity-analysis.md",
+    "userTask": "固定其他条件分别扰动流失、毛利和ARPA，找到LTV及获客约束最敏感的输入。",
+    "distinctFrom": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "responsibility": "解释比率和回收约束，不重复本页的扰动表与弹性分析。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "81-87",
+        "quote": "a modest deterioration in churn or margin pushes payback outside the range",
+        "problem": "CAC回收期公式只有CAC/(ARPA×毛利率)，没有churn。仅恶化churn会降低LTV，不改变该工具的静态回收月数。"
+      },
+      {
+        "lines": "53-54",
+        "quote": "LTV moves more with churn than with almost any other single input.",
+        "problem": "未说明比较的是百分点还是相对变化；LTV=ARPA×毛利/churn，对三者相同小幅相对变化的一阶弹性绝对值均为1，不能无条件给churn排序。"
+      },
+      {
+        "lines": "81-83",
+        "quote": "pressure-test churn with the",
+        "problem": "Churn Impact只把MRR乘给定流失率并乘12，不会重算LTV或模拟存活，敏感性应直接重跑LTV。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "51-54",
+        "action": "replace",
+        "text": "Compare both percentage-point and relative changes. In LTV = monthly ARPA × gross margin / monthly churn, a one-point increase from 2% to 3% is a 50% relative churn increase. Rank sensitivity using explicit scenario sizes rather than assuming churn is always the most sensitive input."
+      },
+      {
+        "target": "79-87",
+        "action": "replace",
+        "text": "Re-run the LTV Calculator while changing one input at a time. Churn Impact is a separate static revenue-loss illustration. Re-run CAC Payback for ARPA or margin changes; churn alone does not alter its output. To evaluate survival before recovery, build a separate churn-aware cash-flow model. Zero churn produces no finite LTV estimate."
+      }
+    ],
+    "example": {
+      "assumptions": "月ARPA$100、毛利80%、月流失2%、CAC$960；每次只改一个输入。",
+      "steps": [
+        "基线LTV=$4,000；静态回收=960/80=12个月。",
+        "流失改3%：LTV=$2,666.6667，下降33.3333%；静态回收仍12个月。",
+        "仅毛利改75%：LTV=$3,750，下降6.25%；回收=960/75=12.8个月。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "ltv-calculator",
+          "inputs": {
+            "arpa": "100",
+            "grossMarginPct": "80",
+            "monthlyChurnPct": "3"
+          },
+          "expected": {
+            "ltv": 2666.666666666667
+          }
+        },
+        {
+          "slug": "ltv-calculator",
+          "inputs": {
+            "arpa": "100",
+            "grossMarginPct": "75",
+            "monthlyChurnPct": "2"
+          },
+          "expected": {
+            "ltv": 3750
+          }
+        },
+        {
+          "slug": "cac-payback-period-calculator",
+          "inputs": {
+            "cac": "960",
+            "arpa": "100",
+            "grossMarginPct": "75"
+          },
+          "expected": {
+            "paybackMonths": 12.8
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Relative churn and ARPA sensitivity",
+      "Account churn versus revenue churn inputs",
+      "Static LTV and payback scope",
+      "Hypothetical one-input sensitivity comparison",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "66c19b98bf7b7cef638512449cdd16288c0942138153b3eccc4cfbfd81dfda60",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "nrr-playbook",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\nrr-playbook.md",
+    "userTask": "将同一存量客户群的扩张、降配、取消拆成可行动的优先级与责任人。",
+    "distinctFrom": [
+      {
+        "slug": "grr-vs-nrr",
+        "responsibility": "负责两个指标的口径和差值，本页应给改善动作与验证路径。"
+      },
+      {
+        "slug": "retention-curve-analysis",
+        "responsibility": "负责实际群组的留存时序，不替代收入变动桥接。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "78-79",
+        "quote": "easier to diagnose by plan and segment.",
+        "problem": "MRR无套餐、分群、队列、原因输入；只能逐群外部准备金额后分别运行，不能做队列因果诊断。"
+      },
+      {
+        "lines": "82-83",
+        "quote": "whether improved NRR actually supports stronger unit economics",
+        "problem": "LTV工具不接收NRR或扩张，使用恒定ARPA、毛利和月流失；不能直接把NRR改善换成LTV。"
+      },
+      {
+        "lines": "46-61、85-90",
+        "quote": "The three levers that shape NRR",
+        "problem": "列出三杠杆却未量化各自对NRR百分点的贡献、负责人或如何区分提价与真实使用增长，行动职责与GRR页重复。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "75-83",
+        "action": "replace",
+        "text": "Prepare cohort and plan breakdowns outside the tools. The MRR Calculator only sums starting, new, expansion, contraction and churn amounts; it performs no annual-contract allocation, cohort attribution or FX conversion. Run NRR on the retained cohort with new revenue excluded. LTV does not accept NRR: use independently supported ARPA, margin and churn assumptions, and model expansion trajectories separately."
+      },
+      {
+        "target": "46-61后",
+        "action": "add",
+        "text": "For each movement record account, plan, amount, event date, reason and owner. Separate expansion from price changes versus adoption. Rank actions by recoverable revenue divided by starting cohort MRR, and validate causes with account evidence rather than the aggregate metric."
+      }
+    ],
+    "example": {
+      "assumptions": "示例存量MRR$50,000、扩张$6,000、降配$3,000、取消$4,000。假设可减少降配$1,000且其他不变。",
+      "steps": [
+        "基线期末存量收入=50,000+6,000−3,000−4,000=$49,000；NRR=98%。",
+        "扩张贡献+12点、降配−6点、取消−8点；这些是算术贡献，不是因果归因。",
+        "降配降至$2,000时NRR=100%，增加2个百分点；不把新客收入计入。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "nrr-calculator",
+          "inputs": {
+            "startingMrr": "50000",
+            "expansionMrr": "6000",
+            "contractionMrr": "3000",
+            "churnedMrr": "4000"
+          },
+          "expected": {
+            "nrrPct": 98,
+            "endingMrr": 49000
+          }
+        },
+        {
+          "slug": "nrr-calculator",
+          "inputs": {
+            "startingMrr": "50000",
+            "expansionMrr": "6000",
+            "contractionMrr": "2000",
+            "churnedMrr": "4000"
+          },
+          "expected": {
+            "nrrPct": 100
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Starting customer group and movement ownership",
+      "Evidence-based action prioritization",
+      "External revenue preparation",
+      "Hypothetical NRR action example",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "039b4d67a739c68a48daa33569db44e78b477251c1af042594658f5fe30f1349",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "overage-policy-design",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\overage-policy-design.md",
+    "userTask": "写出客户能预估、可通知和可执行的超额计费政策，明确超额与升级的选择。",
+    "distinctFrom": [
+      {
+        "slug": "tiered-usage-pricing",
+        "responsibility": "解释分段账单算法；本页负责超额触发、通知、争议和客户控制。"
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "responsibility": "选择分段边界，不负责通知和执行。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "127-128",
+        "quote": "If overage is the only reason the model works, that is a warning sign.",
+        "problem": "付费用量主要在超额区间可以是正常商业模型；是否有问题应由包含区成本、账单透明和客户价值判断，不能以收入来自超额判定。"
+      },
+      {
+        "lines": "61-74、130-135",
+        "quote": "Threshold visibility.",
+        "problem": "只说阈值可见，没有规定按自然月还是滚动月、重置时区、计量延迟、告警、硬上限与争议规则；全文仍不能产出可执行政策。"
+      },
+      {
+        "lines": "120-123",
+        "quote": "confirm whether the unit economics are stable",
+        "problem": "Usage-Based会按输入目标反求单价，不验证已选超额价；Tiered只有账单，没有COGS或毛利。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "127-128",
+        "action": "replace",
+        "text": "Overage can be a normal part of revenue. Check whether buyers understand expected bills and whether the base and overage ranges meet the chosen margin constraint; revenue concentration alone does not establish a packaging failure."
+      },
+      {
+        "target": "61-74后",
+        "action": "add",
+        "text": "Define billable unit, allowance period and reset timezone, duplicate/retry handling, meter delay, warning delivery, spend cap behavior, upgrade timing and dispute process. State whether service continues after an alert; a notification is not a hard cap."
+      },
+      {
+        "target": "120-123",
+        "action": "replace",
+        "text": "Use Usage-Based to derive a unit floor for an explicit volume. Use Tiered Usage to calculate the proposed invoice, then subtract separately modeled costs to check margin. Neither output validates the policy's clarity or enforcement."
+      }
+    ],
+    "example": {
+      "assumptions": "示例月费$100含10,000次，超额$0.01/次；可选高档$200含30,000次，同超额价；功能相同。",
+      "steps": [
+        "10,001次低档账单=100+1×0.01=$100.01，无整单重定价。",
+        "20,000次低档=$200，与高档同价；25,000次低档=$250，高档=$200。",
+        "政策应在接近20,000次时提示选择，不擅自升级；工具不预测升级转化。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "tiered-usage-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "25000",
+            "baseFee": "100",
+            "includedUnits": "10000",
+            "tier1Units": "100000",
+            "tier1PricePerUnit": "0.01",
+            "tier2Units": "0",
+            "tier2PricePerUnit": "0.01",
+            "tier3PricePerUnit": "0.01"
+          },
+          "expected": {
+            "monthlyBill": 250,
+            "overageUnits": 15000
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates, description and source notes",
+      "Revenue concentration",
+      "Executable metering and billing policy",
+      "Warnings, controls, upgrades and disputes",
+      "Calculator scope and external margin checks",
+      "Hypothetical overage and upgrade comparison",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "3bd97a8b00a2d53d12cd404d3d6bef4f8fd1d5f5fc7b900da54d33c58c25788a",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "platform-fee-strategy",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\platform-fee-strategy.md",
+    "userTask": "Compare visible additive fee presentation, expense allocation and invoices against pure usage and a creditable minimum.",
+    "distinctFrom": [
+      {
+        "slug": "usage-pricing-floor",
+        "responsibility": "负责量化成本底价及低用量风险。"
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "responsibility": "负责max(承诺额,用量收费)及合同期间规则；本页应突出平台费的叠加性质。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "123-124、136及sources",
+        "quote": "to compare whether the fee belongs across all plans",
+        "problem": "Tier Optimizer只有ARPA、份额、倍数，无平台费、成本、套餐权益和合同输入，不能决定费适用哪些计划。"
+      },
+      {
+        "lines": "134",
+        "quote": "with and without a fixed platform layer.",
+        "problem": "Usage-Based的monthlyFixedCost是成本不是向客户收的基础费，直接增减会把成本和收入混淆。"
+      },
+      {
+        "lines": "94-115",
+        "quote": "Platform fee vs higher unit price vs minimum commitment",
+        "problem": "与usage-pricing-floor及已补案例的minimum-commitment-model重复，缺少同用量下叠加与抵扣的直接对账。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "117-136及sources",
+        "action": "replace",
+        "text": "Monthly fixed cost in the Usage-Based Pricing Calculator is a cost allocation, not a customer platform fee. Keep costs unchanged when comparing billing structures. Calculate invoices separately: additive fee A + rU versus a spend floor max(M,rU). The Pricing Tier Optimizer only back-solves tier prices from target ARPA, shares and multipliers; it cannot place the platform fee or validate conversion."
+      },
+      {
+        "target": "94-115后",
+        "action": "add",
+        "text": "Show zero, low and high usage bills under the same costs. Explain whether the access fee includes usage and avoid recovering an identical fixed allocation twice. If onboarding or account management is outside COGS under your policy, label the result modeled contribution rather than reported gross margin."
+      }
+    ],
+    "example": {
+      "assumptions": "假设固定成本$40、单位成本$0.001、目标75%；基础费$160、单位售价$0.004；对比$160最低消费。",
+      "steps": [
+        "10,000次成本=$50；叠加账单=160+40=$200，毛利75%。最低消费账单=max(160,40)=$160，毛利68.75%。",
+        "50,000次成本=$90；叠加账单=$360，毛利75%；最低消费账单=$200，毛利55%。",
+        "基础费160=40/0.25，单位价0.004=0.001/0.25；线性成本假设下叠加结构保持75%。"
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "(160+10000*0.004-50)/(160+10000*0.004)*100",
+          "expected": 75
+        },
+        {
+          "expression": "(Math.max(160,50000*0.004)-90)/Math.max(160,50000*0.004)*100",
+          "expected": 55
+        }
+      ]
+    },
+    "disposition": "retain-indexable-distinct-task",
+    "dispositionReason": "Zero/light/heavy fixed-cost and fee reconciliation is a separate commercial presentation task from deriving the unit floor or writing commitment settlement terms.",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Cost allocation and accounting scope",
+      "Additive fee versus creditable commitment formulas",
+      "Hypothetical fee and minimum reconciliation",
+      "Manual fee placement and calculator scope",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "79dabd84a459c1a62666a23445af91e943df5bf07e781b85edfbfcb7a0b36f28",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    },
+    "previousDisposition": "review-merge",
+    "decisionValidation": "Batch 10: tightened scope, retained useful evidence, 43 Node and 37 browser checks passed; no claim of demand or Google approval."
+  },
+  {
+    "slug": "price-per-gb-month-explained",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\price-per-gb-month-explained.md",
+    "userTask": "把存储随时间的占用量换成GB-month，区分供应商容量单价和含请求、固定成本的分摊售价。",
+    "distinctFrom": [
+      {
+        "slug": "storage-costs-and-pricing",
+        "responsibility": "负责完整存储结构选择；本页应解释单位、时间加权和报价口径。"
+      },
+      {
+        "slug": "storage-retrieval-fees",
+        "responsibility": "负责取回数据费用及其披露，不重复GB-month单位教学。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "22、35-36、102-105",
+        "quote": "Break apart storage, request, retrieval, and overhead inputs",
+        "problem": "Storage工具只有容量、容量单价、请求数、每万次请求成本、固定成本和毛利，无取回、复制或egress独立输入。GB-month工具还没有请求输入，不能自动承接另一工具的成本。"
+      },
+      {
+        "lines": "54",
+        "quote": "Base the number on real storage over time",
+        "problem": "标题承诺What It Means + Examples，但正文无GB×月占比定义、时间加权算例或GB/GiB口径，反而重复主指南的结构选择。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "29节开头",
+        "action": "add",
+        "text": "GB-month is storage volume integrated over the billing month. For a simplified 30-day month, 100 GB held for 15 days contributes 50 GB-month. Match the provider's decimal GB versus binary GiB convention, sampling and proration rules; a month-end snapshot is not a monthly average."
+      },
+      {
+        "target": "22、35-36、98-110及Next steps",
+        "action": "replace",
+        "text": "The Storage Cost Calculator separately models stored volume, requests and fixed overhead. Retrieval, egress and replication require external estimates or a clearly labeled scenario allocation counted once. The Price Per GB-Month Calculator has no request input; to carry a known request cost into it, add that cost once to the fixed scenario allocation and disclose the method. Its allocated selling price is not the provider's capacity rate."
+      }
+    ],
+    "example": {
+      "assumptions": "简化30天月，前15天100GB、后15天300GB；容量成本$0.02/GB-month、月固定$6、无请求和取回，目标75%。",
+      "steps": [
+        "平均容量=(100×15+300×15)/30=200GB，即200GB-month。",
+        "成本=200×0.02+6=$10；收入底线=10/0.25=$40。",
+        "分摊售价=40/200=$0.20/GB-month，不是供应商$0.02单价。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "price-per-gb-month-calculator",
+          "inputs": {
+            "avgGbStored": "200",
+            "costPerGbMonth": "0.02",
+            "monthlyFixedCost": "6",
+            "targetGrossMarginPct": "75"
+          },
+          "expected": {
+            "monthlyCost": 10,
+            "recommendedMonthlyPrice": 40,
+            "recommendedPricePerGbMonth": 0.2
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates, description and source notes",
+      "GB-month time weighting and GB/GiB conventions",
+      "Capacity cost and allocated selling price",
+      "Hypothetical time-weighted storage calculation",
+      "External costs and request allocation",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "72914c61312ea36e98adeeaa4d9608ec42708ad835162210d08fbd691af7a1bb",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "pricing-experiments-playbook",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\pricing-experiments-playbook.md",
+    "userTask": "定义价格实验的假设、暴露单位、对照、评价窗口和推广条件，区分收入算术与因果效果。",
+    "distinctFrom": [
+      {
+        "slug": "pricing-tier-design",
+        "responsibility": "负责设计套餐，本页验证具体改动而非重做套餐。"
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "responsibility": "负责年付算术和条款，本页关注实验可比性和观察窗口。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "77-78",
+        "quote": "to make sure the discount is not so large that it simply trades future margin for temporary conversion.",
+        "problem": "Annual Discount只有月价与折扣，无成本、转化、留存或现金流输入，不能确认该判断。"
+      },
+      {
+        "lines": "50-56、101-112",
+        "quote": "Choose one customer segment and one primary metric.",
+        "problem": "缺少对照或随机暴露、分配单位、样本与不确定性、预定停止规则；小群先跑和MRR前后差值不能识别价格因果效果。"
+      },
+      {
+        "lines": "20-22",
+        "quote": "estimate revenue lift and churn risk",
+        "problem": "涨价工具把expectedChurnPct作为用户假设，不估计或预测churn risk。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "20-22、68-69",
+        "action": "replace",
+        "text": "Use the Pricing Increase Impact Calculator to calculate revenue under an assumed churn rate and the break-even churn threshold. It does not estimate customer response."
+      },
+      {
+        "target": "77-78",
+        "action": "replace",
+        "text": "Use Annual Discount for invoice, savings and monthly-equivalent arithmetic only. Evaluate margin using separately stated costs and compare renewal behavior over a suitable observation window."
+      },
+      {
+        "target": "50-56、101-112后",
+        "action": "add",
+        "text": "Predefine the account-level exposure and control strategy, primary metric denominator, minimum detectable effect or precision requirement, renewal observation window and stopping rules. Keep price exposure stable within an account. Without a credible counterfactual, label results observational. Normalize annual invoices to a documented monthly revenue basis outside the MRR Calculator; it does no contract amortization, cohort causal analysis or FX conversion."
+      }
+    ],
+    "example": {
+      "assumptions": "示例同一期200个账户、月价$100，提价10%；假设10个流失即5%，不含新客和成本变化。",
+      "steps": [
+        "原收入=200×100=$20,000；提价后=190×110=$20,900；差额=$900。",
+        "盈亏平衡流失率=1−100/110≈9.0909%。",
+        "$900是给定流失假设下的算术差，不是实验因果提升；仍需对照与不确定性评估。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "pricing-increase-impact-calculator",
+          "inputs": {
+            "currentPrice": "100",
+            "customers": "200",
+            "priceIncreasePct": "10",
+            "expectedChurnPct": "5"
+          },
+          "expected": {
+            "revenueBefore": 20000,
+            "revenueAfter": 20900,
+            "deltaRevenue": 900,
+            "breakEvenChurnPct": 9.090909090909093
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Assignment, controls, precision and stopping rules",
+      "Price-increase arithmetic and hypothetical example",
+      "Annual prepay evaluation",
+      "Causal uncertainty and external revenue normalization",
+      "Calculator scope"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "b8648f052be9245133d9e8ad80dce06c7df950a3accce315130d2670687ec275",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "pricing-localization",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\pricing-localization.md",
+    "userTask": "区分货币显示与真实地区定价，按统一收入币种、税费口径和地区证据评估调整。",
+    "distinctFrom": [
+      {
+        "slug": "pricing-tier-design",
+        "responsibility": "负责套餐职责与权益；本页负责地区价格、汇率和收入桥接口径。"
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "responsibility": "负责验证调价效果的实验方法，本页不把汇兑变化误认作定价效果。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "119-120",
+        "quote": "after currency, market mix, and plan mix shift.",
+        "problem": "MRR只加减五个金额，无币种汇兑、市场或套餐份额字段；货币选择用于显示，不做FX换算。"
+      },
+      {
+        "lines": "24-26",
+        "quote": "a price increase or decrease",
+        "problem": "涨价工具把priceIncreasePct限制为非负，不能直接计算降价；现有说明将两方向都承诺了。"
+      },
+      {
+        "lines": "115-116、128及sources",
+        "quote": "test whether localized prices still keep the same plan hierarchy and upgrade logic.",
+        "problem": "Tier Optimizer只按输入份额和倍数解出ARPA一致的价格，不测试市场接受度、权益、升级逻辑或税费。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "24-26、117-120及130",
+        "action": "replace",
+        "text": "For increases, the Price Increase tool calculates revenue under a supplied churn assumption. For decreases, use an external price × retained-account calculation because negative changes are not supported. Convert regional recurring revenue to one reporting currency outside the MRR Calculator and document the FX date and tax treatment. Currency selection changes formatting, not exchange rates. Separate constant-currency commercial movement from translation effects."
+      },
+      {
+        "target": "68-70、115-116、128及sources",
+        "action": "replace",
+        "text": "Use the Pricing Tier Optimizer only to back-solve a price ladder from regional target ARPA, assumed shares and price multipliers. Validate plan roles, willingness to pay and upgrade behavior with market evidence outside the tool."
+      }
+    ],
+    "example": {
+      "assumptions": "100个欧元账户从€100提至€110，假设5%流失；收入不含VAT；期初$1.10/€、期末$1.05/€，均为示例汇率。",
+      "steps": [
+        "本币期初€10,000；期末95×110=€10,450，商业增量€450。",
+        "恒定期初汇率期末=$11,495，商业增量=$495；实际期末换算=$10,972.50。",
+        "汇兑影响=10,450×(1.05−1.10)=−$522.50；总变化=$495−522.50=−$27.50。MRR工具不完成此分解。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "pricing-increase-impact-calculator",
+          "inputs": {
+            "currentPrice": "100",
+            "customers": "100",
+            "priceIncreasePct": "10",
+            "expectedChurnPct": "5"
+          },
+          "expected": {
+            "revenueBefore": 10000,
+            "revenueAfter": 10450,
+            "deltaRevenue": 450
+          }
+        }
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "10450*1.05-10000*1.1",
+          "expected": -27.5
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Regional inputs and manual validation",
+      "Calculator scope",
+      "Hypothetical regional price and FX bridge",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "007a11ef4cf9e9f8a68e06c65dcf0684fd6e119b96affa615637d7c2efe9243d",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "pricing-metric-validation",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\pricing-metric-validation.md",
+    "userTask": "对已选候选计费单位做影子计量、客户预估和账单对账，形成可发布的验收证据。",
+    "distinctFrom": [
+      {
+        "slug": "value-metric-selection",
+        "responsibility": "负责比较候选价值锚点，本页只验证已选单位是否可稳定计量和开票。"
+      },
+      {
+        "slug": "pricing-tier-design",
+        "responsibility": "负责通过验收后如何设置套餐，不以套餐清晰替代计量验证。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "136-137、146",
+        "quote": "whether the business should price on a count of users or a count of consumption.",
+        "problem": "Seat vs Usage比较器仅比较买方月付款seats×seatPrice与units×unitPrice；不核算供应商交付成本、毛利、价值或转化，不能裁决商业模式。"
+      },
+      {
+        "lines": "76、104-107、149",
+        "quote": "produce the same number consistently.",
+        "problem": "全文要求一致却无重复/失败事件、重试、迟到事件、舍入、时区、估计误差或对账容差的具体验收流程。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "128-146中的比较器用途",
+        "action": "replace",
+        "text": "Use Seat vs Usage only to compare customer payments for the same workload. It has no delivery-cost or margin model. Use Usage-Based for a separately prepared cost-based floor, and Tiered Usage for a supplied graduated tariff. None of these validates value alignment, conversion or billing accuracy."
+      },
+      {
+        "target": "69-81后",
+        "action": "add",
+        "text": "Create a meter contract covering billable event, unique identifier, retries, failed events, delayed arrival, timezone and rounding. Shadow-bill a representative sample and reconcile raw events, product counters and invoice quantities. Set a business-approved discrepancy tolerance before the pilot; record buyer forecast error separately from meter error."
+      }
+    ],
+    "example": {
+      "assumptions": "假设12,000次尝试中2,000次为不计费失败，剩余含1,000次重复；合同只计唯一成功事件，单价$0.01。",
+      "steps": [
+        "可计费事件=12,000−2,000−1,000=9,000；影子账单=$90。",
+        "如果按尝试计费会收$120，多收$30，即正确账单的33.3333%。",
+        "假设成本$0.002/计费事件+固定$12、目标70%；成本$30，收入底线$100，单价底线$0.0111111。计量正确不等于价格达标。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "usage-based-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "9000",
+            "unitCost": "0.002",
+            "monthlyFixedCost": "12",
+            "targetGrossMarginPct": "70"
+          },
+          "expected": {
+            "monthlyRevenue": 100,
+            "requiredUnitPrice": 0.011111111111111112
+          }
+        }
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "(12000-2000-1000)*0.01",
+          "expected": 90
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Meter contract and shadow-billing acceptance",
+      "Validation handoff",
+      "Calculator scope",
+      "Hypothetical meter reconciliation and unit-price floor",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "c4760de730a217e9e1f356b94f46d73365b9107e4e7f3e8f435e1bd50d964655",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "pricing-page-trust-elements",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\pricing-page-trust-elements.md",
+    "userTask": "在套餐旁清楚披露实际扣款、承诺期间、续费、包含量和退出条件，提供可核验的客户证明。",
+    "distinctFrom": [
+      {
+        "slug": "annual-prepay-discount",
+        "responsibility": "负责年付计算与承诺比较，本页负责买方页面上的准确呈现。"
+      },
+      {
+        "slug": "pricing-tier-design",
+        "responsibility": "负责套餐结构，本页不通过证明徽章或工具输出判断套餐是否有效。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "125-127、144-145及sources",
+        "quote": "to test whether the trust issue is actually a",
+        "problem": "Tier Optimizer无文案、信任信号、边界或转化输入，不能诊断信任来源。"
+      },
+      {
+        "lines": "133-138、148-149",
+        "quote": "when the buyer's trust problem comes from forecasting usage.",
+        "problem": "Usage-Based只生成成本底价，不预测客户用量，也不计算包含量、超额账单或信任。"
+      },
+      {
+        "lines": "82-84、104-112",
+        "quote": "from $99",
+        "problem": "指出模糊价格风险却没有完整的年付价格卡、续费/取消示范；Annual工具仅验证金额，不验证续费或退款政策。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "123-149及sources对应描述",
+        "action": "replace",
+        "text": "Use Annual Discount to verify annual charge, monthly equivalent and savings only. Check renewal, cancellation and refunds against the actual contract. Use Tiered Usage for example allowance bills, then test comprehension with buyers. Tier Optimizer calculates a target-ARPA price ladder; Usage-Based derives a cost floor. Neither diagnoses trust, conversion or buyer forecasting ability."
+      },
+      {
+        "target": "100-121后",
+        "action": "add",
+        "text": "Add a specimen price card that states the upfront invoice, commitment length, renewal price basis and cancellation effect next to the monthly equivalent. Label example policies hypothetical. Use customer claims only with permission, scope and a verifiable source; do not invent testimonials or security certifications."
+      }
+    ],
+    "example": {
+      "assumptions": "示例月付$100，年付优惠15%；假设年初一次扣款、12个月承诺，退款和自动续费必须按实际条款另填。",
+      "steps": [
+        "年付=100×12×0.85=$1,020；月等价=$85；比12次月付省$180。",
+        "建议示例卡：'$85/month equivalent; $1,020 charged upfront for 12 months. Monthly billing: $100/month.'",
+        "月等价不是可随月取消的月扣金额；工具不确认退款与续费权利。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "annual-discount-calculator",
+          "inputs": {
+            "monthlyPrice": "100",
+            "annualDiscountPct": "15"
+          },
+          "expected": {
+            "annualPrice": 1020,
+            "effectiveMonthly": 85,
+            "annualSavings": 180
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Buyer verification and plan boundaries",
+      "Usage billing and customer proof",
+      "Calculator scope",
+      "Hypothetical annual price card and policy disclosure",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "acb849bf91ba234bb7b84ef1bbfcbf42d4b19cd3f70f47674ad5511514344868",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "pricing-tier-design",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\pricing-tier-design.md",
+    "userTask": "定义每个套餐的客户阶段、权益、升级事件和成本边界，再检查价格与计划份额的算术一致性。",
+    "distinctFrom": [
+      {
+        "slug": "value-metric-selection",
+        "responsibility": "选择价值锚点。"
+      },
+      {
+        "slug": "pricing-metric-validation",
+        "responsibility": "验收计量和开票。"
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "responsibility": "定位已选用量结构的数值边界。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "146-156",
+        "quote": "as a structure-checking tool",
+        "problem": "后文要求它检查entry viable、decoy、middle upgrade story，但公式只把假设份额和倍数代入目标ARPA，既无成本也无转化、权益或效用优化。"
+      },
+      {
+        "lines": "45、56-57、141-142",
+        "quote": "This is the internal-linking logic the cluster should teach",
+        "problem": "将索引保留、模板化和内部链接编辑策略直接写给买方，挤占真正的套餐设计步骤。"
+      },
+      {
+        "lines": "73-81",
+        "quote": "Customer stages.",
+        "problem": "缺少套餐职责矩阵或具体升级触发示范，无法将抽象阶段转换成可评审设计。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "144-156及sources的工具说明",
+        "action": "replace",
+        "text": "The Pricing Tier Optimizer solves Basic = target ARPA / (normalized Basic share + Pro share × Pro multiplier + Enterprise share × Enterprise multiplier). It scales Pro and Enterprise from Basic. Shares are assumptions, not predicted conversions; prices are algebraic outputs, not optimized market prices. Check willingness to pay, costs, plan roles and upgrade behavior separately. When testing a changed mix against existing prices, hold prices fixed outside the optimizer."
+      },
+      {
+        "target": "43-57、130-142",
+        "action": "replace",
+        "text": "Choose the next task from the actual blocker: select a value anchor, validate the billable unit or set usage thresholds. Add a plan matrix showing target customer, included entitlement, excluded entitlement, delivery cost and explicit upgrade event for each plan. Remove retained-cluster and internal-linking commentary."
+      }
+    ],
+    "example": {
+      "assumptions": "目标月ARPA$120，份额60/30/10%，价格倍数1/2/4，无成本或转化假设。",
+      "steps": [
+        "加权分母=0.6+0.3×2+0.1×4=1.6；价格=$75/$150/$300。",
+        "加权ARPA=0.6×75+0.3×150+0.1×300=$120。",
+        "若份额变80/15/5%且保持价格，ARPA=$97.50。重新运行optimizer会重定价格以回到120，不能当成预测。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "pricing-tier-optimizer",
+          "inputs": {
+            "targetArpa": "120",
+            "basicSharePct": "60",
+            "proSharePct": "30",
+            "enterpriseSharePct": "10",
+            "proMultiplier": "2",
+            "enterpriseMultiplier": "4"
+          },
+          "expected": {
+            "basicPrice": 75,
+            "proPrice": 150,
+            "enterprisePrice": 300,
+            "impliedArpa": 120
+          }
+        }
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "0.8*75+0.15*150+0.05*300",
+          "expected": 97.5
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Design tasks and blockers",
+      "Hypothetical plan responsibility matrix",
+      "Optimizer formula and scope",
+      "Hypothetical price ladder and fixed-price mix change",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "42b658617ac110c3fbf847a91648ef56f02b3a84e950a0e310031f0bb033f12d",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "retention-curve-analysis",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\retention-curve-analysis.md",
+    "userTask": "用实际同龄群组留存数据定位流失时段，再将待验证假设与恒定留存情景区分。",
+    "distinctFrom": [
+      {
+        "slug": "revenue-vs-logo-churn",
+        "responsibility": "比较客户数和收入损失的差异；本页解释留存随群组年龄变化。"
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "responsibility": "负责财务输入扰动，不从假设曲线推断真实原因。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "18、75-79",
+        "quote": "Start with the [Cohort Retention Curve Calculator](/saas-pricing/cohort-retention-curve-calculator/) to identify the drop-off window and plateau shape.",
+        "problem": "正文说识别drop-off window和plateau，但曲线工具只有cohortSize和monthlyRetentionPct，输出r的一至六次方，不能导入观察数据、识别变点或平台期。"
+      },
+      {
+        "lines": "58-61",
+        "quote": "Flat early curve, low plateau",
+        "problem": "标题和解释未交代从早期平坦如何到低平台；且固定r<1的模型只会持续衰减，没有正的长期平台。"
+      },
+      {
+        "lines": "31-33、87",
+        "quote": "Map the steepest drop-off to onboarding, pricing, or activation behavior",
+        "problem": "曲线形状只能提出假设，不能识别因果；缺少未满观察期群组的分母和右删失说明。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "18、73-81",
+        "action": "replace",
+        "text": "Build observed retention from account-level cohort data outside the calculator. The calculator generates six months under one constant monthly retention assumption: retained users at month t = initial cohort × r^t. It cannot identify observed drop-off windows, plateaus or causes. Churn Impact gives static revenue loss; LTV assumes constant churn and margin rather than fitting an observed curve."
+      },
+      {
+        "target": "58-61",
+        "action": "replace",
+        "text": "Sharp early drop followed by an observed plateau: investigate whether an enduring customer subset differs from early leavers. Confirm with account evidence; this shape cannot be reproduced by the constant-rate calculator."
+      },
+      {
+        "target": "35-44后及87",
+        "action": "add",
+        "text": "Compare cohorts at the same completed age. Mark immature months unobserved rather than zero, retain the original cohort denominator and define whether reactivation counts. Treat onboarding or pricing explanations as hypotheses requiring additional evidence."
+      }
+    ],
+    "example": {
+      "assumptions": "示例1,000个账户，假设每月留存90%，不加入新客、复活或年龄变化。",
+      "steps": [
+        "月1=1,000×0.9=900；月3=1,000×0.9³=729。",
+        "月6=1,000×0.9⁶=531.441；六个月留存53.1441%。",
+        "531.441是期望数量，不是观测账户数；固定90%不会产生正的长期平台。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "cohort-retention-curve-calculator",
+          "inputs": {
+            "cohortSize": "1000",
+            "monthlyRetentionPct": "90"
+          },
+          "expected": {
+            "month1RetentionPct": 90,
+            "month3RetentionPct": 72.9,
+            "month6RetentionPct": 53.1441,
+            "month6Users": 531.441
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates, description and source notes",
+      "Observed cohort definitions and right censoring",
+      "Curve interpretation and causal hypotheses",
+      "Calculator scope",
+      "Hypothetical constant-retention scenario",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "38f1c5d7cbd909ecd537633cbfba0b352662fa0d16dab02b14a0ad3ae226318e",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "revenue-vs-logo-churn",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\revenue-vs-logo-churn.md",
+    "userTask": "在同一期间分别计算客户取消率、取消收入率与含降配的毛收入流失率，解释大客户权重。",
+    "distinctFrom": [
+      {
+        "slug": "grr-vs-nrr",
+        "responsibility": "关注扩张抵消与留存收入，本页必须保持客户数和金额分母分离。"
+      },
+      {
+        "slug": "retention-curve-analysis",
+        "responsibility": "负责同龄群组随时间的留存，不从一个月损失率推断生命周期。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "16-18",
+        "quote": "a change in logo churn or revenue churn changes recurring revenue",
+        "problem": "Churn Impact输入只有MRR和月流失百分比，无客户数和账户收入分布；将logo churn直接代入相当于假设所有账户收入相同。"
+      },
+      {
+        "lines": "88-90",
+        "quote": "expansion, and customer loss in one recurring-revenue frame.",
+        "problem": "MRR接受churnedMrr金额，不接受流失客户数量或拆分账户；不能自动将logo损失转成MRR损失。"
+      },
+      {
+        "lines": "38-49",
+        "quote": "count logos lost, calculate the recurring revenue lost",
+        "problem": "没有给出两个分母与含/不含降配的明确公式，后文higher revenue churn易混用取消流失和毛收入流失。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "38-49后",
+        "action": "add",
+        "text": "Logo churn = canceled starting accounts / starting accounts. Cancellation revenue churn = canceled MRR / starting MRR. If contraction is included, label gross revenue churn = (canceled MRR + contraction MRR) / starting MRR. Do not subtract expansion from a gross churn metric."
+      },
+      {
+        "target": "18、86-94",
+        "action": "replace",
+        "text": "Calculate lost-account revenue from account records before using the tools. Churn Impact multiplies MRR by a supplied monthly revenue-loss rate and annualizes that monthly amount linearly; it cannot convert logo churn into revenue churn. The MRR Calculator reconciles supplied monetary movements only, without account counts, cohort attribution or causal diagnosis."
+      }
+    ],
+    "example": {
+      "assumptions": "期初100个账户、MRR$10,000；取消10个小账户合计$200，留存客户降配$800，扩张$500，无新客。",
+      "steps": [
+        "Logo churn=10/100=10%；取消收入流失=200/10,000=2%。",
+        "毛收入流失=(200+800)/10,000=10%；期末MRR=10,000+500−800−200=$9,500。",
+        "取消收入率2%代入Churn Impact得月损失$200、线性年化$2,400；不能代入10%客户率冒充取消收入。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "mrr-calculator",
+          "inputs": {
+            "startingMrr": "10000",
+            "newMrr": "0",
+            "expansionMrr": "500",
+            "contractionMrr": "800",
+            "churnedMrr": "200"
+          },
+          "expected": {
+            "endingMrr": 9500
+          }
+        },
+        {
+          "slug": "churn-impact-calculator",
+          "inputs": {
+            "mrr": "10000",
+            "monthlyChurnPct": "2"
+          },
+          "expected": {
+            "monthlyChurnedRevenue": 200,
+            "annualChurnedRevenue": 2400
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Starting-base definitions and churn formulas",
+      "Revenue weighting and gap interpretation",
+      "Calculator scope",
+      "Hypothetical customer loss and revenue bridge",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "bf4b5afd07c3355aa7667673ae831073fe8d0b773b73ce53f850adc006fac074",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "saas-gross-margin-targets",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\saas-gross-margin-targets.md",
+    "userTask": "按明确COGS边界和收入结构制定可检验的目标毛利区间，推导售价而非照搬行业百分比。",
+    "distinctFrom": [
+      {
+        "slug": "usage-pricing-floor",
+        "responsibility": "给定目标后推导用量底价，本页负责目标选择、COGS口径和业务组合。"
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "responsibility": "解释获客回收，不用LTV比值替代交付毛利。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "105-107及18",
+        "quote": "Use the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to test whether the current unit price and included usage still clear the target range under heavier cohorts.",
+        "problem": "此处声称Usage-Based检查current unit price和included usage，但工具没有售价和包含量输入；输出毛利是按输入目标反求的结果，不能独立证明现价合格。"
+      },
+      {
+        "lines": "80-83",
+        "quote": "Enterprise deals may justify a lower starting margin",
+        "problem": "对企业/自助业务作方向性概括却无各自成本、支持费、期限和样本；较大合同与扩张不是降低交付毛利的自动依据。"
+      },
+      {
+        "lines": "44-46",
+        "quote": "The most useful retained guidance",
+        "problem": "写入站点保留与页面质量评价，未交付标题所需的目标区间选择算例；也没有明确COGS与销售管理费用边界。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "44-46、48节后",
+        "action": "replace",
+        "text": "Define eligible delivery COGS before choosing targets. State which support and infrastructure costs are included and which sales, onboarding or account-management expenses are outside the gross-margin policy. If broader costs are included, label the result a modeled contribution margin. Use a revenue-weighted business mix and explicit sensitivity scenarios; any example target is a planning assumption, not an industry benchmark."
+      },
+      {
+        "target": "80-83",
+        "action": "replace",
+        "text": "Evaluate each segment from its actual delivery cost, contract terms and commercial constraints. Do not assign lower or higher floors solely from enterprise or self-serve labels."
+      },
+      {
+        "target": "103-118及sources",
+        "action": "replace",
+        "text": "Usage-Based derives required prices from a chosen target. For an existing tariff, calculate actual revenue separately and use (revenue−eligible COGS)/revenue. Cost tools support explicit workload inputs; they do not select the target or test market acceptance. Avoid double counting shared fixed cost across tools."
+      }
+    ],
+    "example": {
+      "assumptions": "示例月收入$10,000、明确交付COGS$2,500；另有销售费用$1,000，不纳入本例毛利。成本暂按不随提价变化。",
+      "steps": [
+        "现价毛利=(10,000−2,500)/10,000=75%。",
+        "若目标区间75%至80%，同成本所需收入=$10,000至$12,500。",
+        "100,000单位、单位成本$0.02、固定COGS$500，80%目标单位底价=$0.125；包含销售费则应另标贡献口径。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "usage-based-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "100000",
+            "unitCost": "0.02",
+            "monthlyFixedCost": "500",
+            "targetGrossMarginPct": "80"
+          },
+          "expected": {
+            "requiredUnitPrice": 0.125,
+            "monthlyRevenue": 12500,
+            "monthlyGrossProfit": 10000
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Target selection and segment assumptions",
+      "COGS versus contribution margin",
+      "Hypothetical target range and revenue-weighted mix",
+      "Cost sensitivity and review thresholds",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "40e16be94573ff1b1b8add5045224a681080732c01766d6a8b0426ac125cfda4",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "seat-vs-usage-pricing",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\seat-vs-usage-pricing.md",
+    "userTask": "对同一客户工作负载比较席位和用量付款，再单独核算交付成本、价值与预算需求。",
+    "distinctFrom": [
+      {
+        "slug": "pricing-metric-validation",
+        "responsibility": "负责已选单位能否准确计量，本页比较席位和消耗两种付费锚点。"
+      },
+      {
+        "slug": "usage-pricing-floor",
+        "responsibility": "负责成本底线与基础费，不把付款比较器当成本模型。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "74-76、122-131",
+        "quote": "direct structural comparison.",
+        "problem": "比较器只做席位×席位价、用量×单价，返回买方更便宜方案；无供应商COGS、基础费、承诺或包含量输入，不能显示模型何处失稳或是否需基础费。"
+      },
+      {
+        "lines": "46-58、100-113",
+        "quote": "Seat pricing wins",
+        "problem": "选择条件合理但没有同席位不同用量的付款和成本交叉例；买方便宜可能恰好使卖方毛利失败。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "18、74-76、118-131及Next steps",
+        "action": "replace",
+        "text": "Seat vs Usage compares customer monthly payments only: seats × seat price versus units × unit price. It does not calculate provider costs, margin, minimums, base fees or tiered bills. Run matched workloads, then model delivery COGS and any hybrid invoice separately. A cheaper customer bill does not establish the better pricing model or conversion outcome."
+      },
+      {
+        "target": "95-116后",
+        "action": "add",
+        "text": "Keep seat entitlement consistent with the actual contract: named, active or licensed users must not be interchanged. Compare at least two workloads with identical seats, record buyer value and forecastability, and show a separate margin column."
+      }
+    ],
+    "example": {
+      "assumptions": "10个计费席位、$40/席位/月，对比$0.002/次；成本$0.0005/次+固定$50，均为假设。",
+      "steps": [
+        "100,000次：席位付款$400、用量付款$200、差额$200；成本$100，卖方毛利分别75%和50%。",
+        "300,000次：付款分别$400/$600，成本$200，毛利分别50%/66.6667%。",
+        "买方付款交叉量=400/0.002=200,000次；比较器不计算上述COGS和毛利。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "seat-vs-usage-pricing-comparison",
+          "inputs": {
+            "seats": "10",
+            "seatPrice": "40",
+            "monthlyUnits": "100000",
+            "unitPrice": "0.002"
+          },
+          "expected": {
+            "seatModelCost": 400,
+            "usageModelCost": 200,
+            "difference": 200,
+            "cheaperModel": "Usage-based"
+          }
+        },
+        {
+          "slug": "seat-vs-usage-pricing-comparison",
+          "inputs": {
+            "seats": "10",
+            "seatPrice": "40",
+            "monthlyUnits": "300000",
+            "unitPrice": "0.002"
+          },
+          "expected": {
+            "seatModelCost": 400,
+            "usageModelCost": 600,
+            "difference": -200,
+            "cheaperModel": "Seat-based"
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Customer payment comparison scope",
+      "Hypothetical matched-seat workloads",
+      "Separate delivery COGS and provider margins",
+      "Seat entitlements, payment equality and shared-cost gross profit crossover",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "2816b0f81dbbdffaaceaf7965849afda1c277880612a043b631dd6e0731935f2",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "storage-retrieval-fees",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\storage-retrieval-fees.md",
+    "userTask": "区分容量、取回、请求和外传费用，估算取回事件成本并决定是否披露独立收费或包含量。",
+    "distinctFrom": [
+      {
+        "slug": "storage-costs-and-pricing",
+        "responsibility": "负责总体存储定价结构，本页只拆取回事件和费用边界。"
+      },
+      {
+        "slug": "price-per-gb-month-explained",
+        "responsibility": "负责容量时间单位，不将取回GB与GB-month混为同一量。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "77-79、124-129、136及sources",
+        "quote": "Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) first when the job is still separating storage, retrieval, request, and fixed-cost recovery.",
+        "problem": "原段要求Storage工具分离storage、retrieval、request、fixed cost，但其无retrieval和egress字段；Bandwidth也只计算外部输入GB×单价，不会自动区分取回与外传。"
+      },
+      {
+        "lines": "112-115",
+        "quote": "Use a retrieval allowance or threshold",
+        "problem": "提出包含量但没有被取回GB、请求计数、外传GB的独立数量、阈值计费公式或完整事件例，易将同一次恢复成本漏计或重复计入。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "18、77-79、120-139",
+        "action": "replace",
+        "text": "The Storage Cost Calculator separately models stored capacity, requests and fixed overhead; it has no retrieval or egress inputs. Calculate retrieval GB × retrieval rate and outbound GB × egress rate outside it, or add their scenario total once to a labeled allocation. Bandwidth models only the transfer component. The GB-month calculator cannot decide which fees to expose."
+      },
+      {
+        "target": "49-65及112-115后",
+        "action": "add",
+        "text": "Show one restore with separately measured retrieval GB, request count and outbound GB, identifying any included or waived provider charge. Define the customer retrieval allowance and overage independently from storage capacity. Rates must come from the selected storage class, region and contract; example rates are hypothetical."
+      }
+    ],
+    "example": {
+      "assumptions": "示例平均1,000GB存储$0.02/GB-month；取回200GB×$0.01；1,000次请求×$0.005/万次；其中150GB外传×$0.04，固定$10，目标75%。",
+      "steps": [
+        "容量$20；请求=$0.0005；取回$2；外传$6；固定$10；总成本=$38.0005。",
+        "收入底线=38.0005/0.25=$152.002。",
+        "若用Storage工具复算，固定情景分摊输入10+2+6=$18，且不再在其他字段计取回或外传；不是工具新增了取回模型。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "storage-cost-calculator",
+          "inputs": {
+            "avgGbStored": "1000",
+            "costPerGbMonth": "0.02",
+            "requestsPerMonth": "1000",
+            "costPer10kRequests": "0.005",
+            "monthlyFixedCost": "18",
+            "targetGrossMarginPct": "75"
+          },
+          "expected": {
+            "monthlyCost": 38.0005,
+            "recommendedMonthlyPrice": 152.002
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Storage calculator scope and billing units",
+      "Hypothetical restore cost breakdown",
+      "Separate customer retrieval allowance",
+      "Manual retrieval and egress allocation",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "4f83abaa758f1aacfb0009909e92ab057c60bc41545ea802cd9594c5445a9f2b",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "support-tier-packaging",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\support-tier-packaging.md",
+    "userTask": "定义可交付的支持分级、SLA范围与成本，决定绑定套餐、作为加购还是定制合同服务。",
+    "distinctFrom": [
+      {
+        "slug": "pricing-tier-design",
+        "responsibility": "负责产品套餐全局；本页只负责支持权益、覆盖与资源成本。"
+      },
+      {
+        "slug": "pricing-page-trust-elements",
+        "responsibility": "负责如何对买方披露支持承诺，不替代排班与交付核算。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "116-126、131及sources",
+        "quote": "as a structure-checking tool here",
+        "problem": "Tier Optimizer没有支持成本、工时、SLA、加购或权益字段，不能比较捆绑/加购，也不会输出support language overloaded的警告。"
+      },
+      {
+        "lines": "35-36、65-68、82-89",
+        "quote": "faster SLA coverage",
+        "problem": "未区分首响与解决时间，缺少时区、工作时段、严重度、升级路径和免责范围的样例，不能据此发布可交付SLA。"
+      },
+      {
+        "lines": "79-80",
+        "quote": "That usually creates hidden subsidy",
+        "problem": "相同支持政策不必然导致不可接受补贴；应通过成本和定价判断，不能仅由权益相同下结论。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "71-73、114-131及sources",
+        "action": "replace",
+        "text": "Decide support packaging using a service-and-cost matrix before consulting tier arithmetic. The Pricing Tier Optimizer only derives prices from target ARPA, assumed shares and multipliers; it does not model support labor, staffing, SLAs or add-on demand. Calculate support cost and margin separately."
+      },
+      {
+        "target": "61-69后",
+        "action": "add",
+        "text": "For each support level specify channel, covered hours and timezone, severity definition, first-response target, resolution commitment if any, escalation owner and exclusions. Estimate ticket labor and allocated coverage cost; first response must not be presented as guaranteed resolution. Check staffing against overlapping incidents, not average ticket volume alone."
+      },
+      {
+        "target": "79-80",
+        "action": "replace",
+        "text": "A common support promise can be viable if expected service cost is covered. Use segment evidence before concluding that separate support tiers are needed."
+      }
+    ],
+    "example": {
+      "assumptions": "示例付费支持每账户每月6单×0.5小时×全负担$40/小时，另分摊覆盖成本$80；支持售价$500，不含产品收入和成本。",
+      "steps": [
+        "支持成本=6×0.5×40+80=$200；支持毛利=(500−200)/500=60%。",
+        "若工单量翻倍且分摊不变，成本=12×0.5×40+80=$320；毛利36%。",
+        "要在高负载时保持60%，支持费需320/0.40=$800；该平均成本算例不证明SLA排班充足。"
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "6*0.5*40+80",
+          "expected": 200
+        },
+        {
+          "expression": "(500-320)/500*100",
+          "expected": 36
+        },
+        {
+          "expression": "320/0.4",
+          "expected": 800
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "First-response versus resolution commitments",
+      "Hypothetical service scope and staffing matrix",
+      "Hypothetical support cost and margin sensitivity",
+      "Common-policy viability",
+      "Manual packaging comparison and optimizer scope",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "8b1518546f5542ff789c87ac344c6eca0039c38c518efb36a56bcd75fef3990e",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "tiered-usage-pricing",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\tiered-usage-pricing.md",
+    "userTask": "理解累进分段、整量折扣、基础费与最低消费的差别，并能从费率表复算账单。",
+    "distinctFrom": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "responsibility": "负责边界位置与边界前后验算。"
+      },
+      {
+        "slug": "overage-policy-design",
+        "responsibility": "负责告警、控制和政策执行；本页负责算法与结构。"
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "responsibility": "负责抵扣式承诺及合同期间。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "1-3、101-104",
+        "quote": "Add overage or minimums after tiers",
+        "problem": "把先分层再加最低消费写成必要顺序，实际三者可独立组合；工具baseFee也不等于抵扣用量的minimum spend。"
+      },
+      {
+        "lines": "109-118",
+        "quote": "Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) after the unit floor is already understood.",
+        "problem": "整节只要求判断believable progression，没有说明工具实际使用基础费+包含量后3段累进收费；未区分volume重定价与graduated逐段计价，标题承诺的账单机制没有交付。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "29-40后、109-118",
+        "action": "add",
+        "text": "The calculator uses graduated billing: deduct included units, apply tier1Units as the width of the first paid band, tier2Units as the width of the second, then charge the remainder at tier 3. Earlier units keep their earlier rate. Volume pricing instead applies a reached rate to all billable units and is not supported. The tool calculates bills, not COGS or margin."
+      },
+      {
+        "target": "101-104",
+        "action": "replace",
+        "text": "Choose allowances, base fees, graduated rates and minimum commitments as separate contract decisions. A base fee is additive; a creditable spend floor is max(commitment, metered charge) and requires a separate calculation. Check the combined invoice at boundaries before publication."
+      }
+    ],
+    "example": {
+      "assumptions": "示例基础费$50含1,000单位；随后2,000单位$0.02，再3,000单位$0.015，其余$0.01；总用量7,000。",
+      "steps": [
+        "超额=7,000−1,000=6,000；收费分段2,000/3,000/1,000单位。",
+        "超额费=40+45+10=$95；账单=$145；混合超额价=95/6,000≈$0.0158333。",
+        "整量价若所有超额按0.01收费会是$110，非此工具算法；有效单价=145/7,000≈$0.0207143。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "tiered-usage-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "7000",
+            "baseFee": "50",
+            "includedUnits": "1000",
+            "tier1Units": "2000",
+            "tier1PricePerUnit": "0.02",
+            "tier2Units": "3000",
+            "tier2PricePerUnit": "0.015",
+            "tier3PricePerUnit": "0.01"
+          },
+          "expected": {
+            "monthlyBill": 145,
+            "overageUnits": 6000,
+            "blendedOverageRate": 0.015833333333333335,
+            "effectivePricePerUnit": 0.020714285714285713
+          }
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates, title, description and source notes",
+      "Graduated billing formula and band widths",
+      "Forecastability and cost recovery claims",
+      "Independent base fees, allowances and commitments",
+      "Hypothetical three-band invoice and volume comparison",
+      "Boundary bills and calculator scope",
+      "Next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "f18ad50db08041b3875e01efbbdcd3a7bc06ac1ceef3f7bc329b3b72c7954f76",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "usage-pricing-floor",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\usage-pricing-floor.md",
+    "userTask": "推导单用量情景的成本底价，检验低量与零量，再比较基础费和纯单价回收固定成本。",
+    "distinctFrom": [
+      {
+        "slug": "platform-fee-strategy",
+        "responsibility": "若合并则吸收其叠加费用呈现；本页应以底价算式和固定成本验算为核心。"
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "responsibility": "负责抵扣式最低消费，不能等同叠加基础费。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "47-48、118-126",
+        "quote": "the minimum unit price that still supports the target margin",
+        "problem": "叙述正确但全文没有关键算式(c+F/U)/(1−m)、量纲或零用量边界，无法独立复算。"
+      },
+      {
+        "lines": "125-126",
+        "quote": "lighter accounts quietly subsidize fixed costs",
+        "problem": "在线性单位成本+每账户固定成本模型下，沿用典型用量单价通常是低用量回收不足，不是自动由轻账户补贴；需要明确收费结构和账户分摊。"
+      },
+      {
+        "lines": "118-121",
+        "quote": "Use the heavier scenarios",
+        "problem": "每个情景重新求价只能得到新的底价，不能检验保持同一公开费率时的毛利；工具没有售价输入。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "43-58后",
+        "action": "add",
+        "text": "For U > 0, cost per unit c, fixed cost F and target margin m < 1, required unit price = (c + F/U)/(1−m). Keep the period and account allocation consistent. At zero usage there is no finite unit price that recovers positive fixed cost; the calculator reports the price undefined."
+      },
+      {
+        "target": "113-126",
+        "action": "replace",
+        "text": "Calculate a floor at each volume, then hold the proposed published price fixed and calculate actual invoices and margins separately. Re-solving the price at every volume does not validate a single tariff. With per-account fixed costs, low usage commonly under-recovers costs at a rate derived from typical usage. Test an additive base fee or creditable minimum with explicit billing equations."
+      }
+    ],
+    "example": {
+      "assumptions": "示例单位成本$0.001、每账户固定$40、目标75%，典型量10,000次。",
+      "steps": [
+        "典型底价=(0.001+40/10,000)/0.25=$0.02/次，收入$200、成本$50。",
+        "固定此单价但量降至1,000：收入$20、成本$41、毛利−105%。",
+        "改基础费$160+每次$0.004：1,000次收入$164、成本$41，毛利75%；零量收入160、成本40，同为75%。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "usage-based-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "10000",
+            "unitCost": "0.001",
+            "monthlyFixedCost": "40",
+            "targetGrossMarginPct": "75"
+          },
+          "expected": {
+            "requiredUnitPrice": 0.02,
+            "monthlyRevenue": 200,
+            "monthlyGrossProfit": 150
+          }
+        },
+        {
+          "slug": "usage-based-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "0",
+            "unitCost": "0.001",
+            "monthlyFixedCost": "40",
+            "targetGrossMarginPct": "75"
+          },
+          "expected": {
+            "requiredUnitPrice": "Not defined at zero usage"
+          }
+        }
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "(20-41)/20*100",
+          "expected": -105
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Unit-price formula and allocation scope",
+      "Zero-usage and target-margin boundaries",
+      "Hypothetical fixed-tariff margin comparison",
+      "Additive base fee and creditable minimum formulas",
+      "Calculator interpretation and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "8d4775ccc157067dc33396ddcee28318895205f4e2f05e47ff7ba78d9fb7e923",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "usage-tier-breakpoints",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\usage-tier-breakpoints.md",
+    "userTask": "Candidate-boundary selection evidence and a U-1/U/U+1 acceptance matrix for a chosen usage tariff.",
+    "distinctFrom": [
+      {
+        "slug": "tiered-usage-pricing",
+        "responsibility": "解释累进分段和整量价的账单算法；本页应选择边界并验证局部行为。"
+      },
+      {
+        "slug": "pricing-tier-design",
+        "responsibility": "决定套餐权益和客户阶段，不将费率边界当成产品升级。"
+      },
+      {
+        "slug": "overage-policy-design",
+        "responsibility": "负责提醒、控制和执行。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "87-90",
+        "quote": "Sudden ARPA cliffs",
+        "problem": "单账户边界是账单变化而非自动的ARPA变化；当前累进计算器在边界改变边际单价，不触发整套餐跳价或自动升级。"
+      },
+      {
+        "lines": "99-105",
+        "quote": "compare whether the transition between tiers looks commercially believable.",
+        "problem": "工具无升级、成本或转化模型；全文没有U−1/U/U+1验算，也没说明tier1Units/tier2Units是付费段宽度而非绝对阈值。"
+      },
+      {
+        "lines": "104-105",
+        "quote": "the business may not want usage-led tiers at all.",
+        "problem": "付款比较器不核算交付成本或价值，不能凭其便宜方案放弃用量模式。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "87-90",
+        "action": "replace",
+        "text": "Sudden customer-bill jumps: distinguish a mandatory plan change from a graduated rate boundary. The calculator changes the marginal rate for later units; it does not simulate entitlement upgrades or recompute company ARPA."
+      },
+      {
+        "target": "97-112",
+        "action": "add",
+        "text": "Test allowance, allowance + tier1 width, and allowance + tier1 width + tier2 width at U−1, U and U+1. Set widths rather than absolute cumulative thresholds. Hold the tariff fixed, add separate costs, and check continuity and marginal revenue. Validate upgrade behavior from observed accounts. Seat vs Usage compares payments only, not delivery costs or model suitability."
+      }
+    ],
+    "example": {
+      "assumptions": "示例基础费$100含1,000单位，之后2,000单位$0.02，再3,000单位$0.01，其余$0.005；第一付费段末端总用量3,000。",
+      "steps": [
+        "2,999单位：100+1,999×0.02=$139.98。",
+        "3,000单位：100+2,000×0.02=$140。",
+        "3,001单位：100+40+1×0.01=$140.01；没有整单重价或套餐升级。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "tiered-usage-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "2999",
+            "baseFee": "100",
+            "includedUnits": "1000",
+            "tier1Units": "2000",
+            "tier1PricePerUnit": "0.02",
+            "tier2Units": "3000",
+            "tier2PricePerUnit": "0.01",
+            "tier3PricePerUnit": "0.005"
+          },
+          "expected": {
+            "monthlyBill": 139.98
+          }
+        },
+        {
+          "slug": "tiered-usage-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "3000",
+            "baseFee": "100",
+            "includedUnits": "1000",
+            "tier1Units": "2000",
+            "tier1PricePerUnit": "0.02",
+            "tier2Units": "3000",
+            "tier2PricePerUnit": "0.01",
+            "tier3PricePerUnit": "0.005"
+          },
+          "expected": {
+            "monthlyBill": 140
+          }
+        },
+        {
+          "slug": "tiered-usage-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "3001",
+            "baseFee": "100",
+            "includedUnits": "1000",
+            "tier1Units": "2000",
+            "tier1PricePerUnit": "0.02",
+            "tier2Units": "3000",
+            "tier2PricePerUnit": "0.01",
+            "tier3PricePerUnit": "0.005"
+          },
+          "expected": {
+            "monthlyBill": 140.01
+          }
+        }
+      ]
+    },
+    "disposition": "retain-indexable-distinct-task",
+    "dispositionReason": "Account exposure, marginal rates and explicit rounding acceptance tests form a distinct task from the graduated algorithm definition or plan-entitlement design.",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates, description and source notes",
+      "Account bills versus company ARPA",
+      "Paid band widths and boundary checks",
+      "Hypothetical allowance and both paid-boundary bill tables",
+      "Separate cost and observed upgrade review",
+      "Calculator scope and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "f17b141c2fb418ceea7170f24a27ea5dcc9adcb575e74623946d2b925055a00d",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    },
+    "previousDisposition": "review-merge",
+    "decisionValidation": "Batch 10: tightened scope, retained useful evidence, 43 Node and 37 browser checks passed; no claim of demand or Google approval."
+  },
+  {
+    "slug": "value-metric-selection",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\guides\\value-metric-selection.md",
+    "userTask": "比较多个可收费锚点与客户价值、成本、可预测性和可计量性的关系，选候选单位后交给验证页验收。",
+    "distinctFrom": [
+      {
+        "slug": "pricing-metric-validation",
+        "responsibility": "负责候选单位的计量和开票验收；本页负责候选之间的选择。"
+      },
+      {
+        "slug": "pricing-tier-design",
+        "responsibility": "负责锚点选定后的套餐职责和升级结构。"
+      }
+    ],
+    "findings": [
+      {
+        "lines": "122-132及18、22",
+        "quote": "when heavy usage and included usage are modeled realistically.",
+        "problem": "Usage-Based不含包含量；Tier Optimizer不接收metric或边界；API Pricing只有线性请求成本和毛利，不测试超额逻辑、可解释性、价值或转化。"
+      },
+      {
+        "lines": "103-106",
+        "quote": "a request-based API can often use a clean request metric",
+        "problem": "请求不是天然同质单位；端点成本、缓存和重试不同会破坏此推断，现有api-pricing-model已专门负责这些选择。"
+      },
+      {
+        "lines": "52-53、96、127",
+        "quote": "A retained-core metric",
+        "problem": "把retained、editorial与template thinking等站内审核术语当读者判断标准；全文也缺候选选择的具体比较案例。"
+      }
+    ],
+    "corrections": [
+      {
+        "target": "120-143及sources对应描述",
+        "action": "replace",
+        "text": "Use calculators only for the stated numerical subproblem: Usage-Based derives a unit floor at a supplied volume; API Pricing derives a linear request-price floor; Tier Optimizer solves tier prices from target ARPA, shares and multipliers. None selects the value metric, models conversion, validates included usage or optimizes prices. Compare customer outcome evidence and candidate billable units outside the tools."
+      },
+      {
+        "target": "103-106",
+        "action": "replace",
+        "text": "A request can be a candidate unit when endpoint cost and buyer value are sufficiently comparable. Test expensive endpoints, retries and failed calls before choosing it. Use API Pricing Model for endpoint and request-package decisions."
+      },
+      {
+        "target": "45-53、94-118",
+        "action": "add",
+        "text": "Remove retained-core and template-quality commentary. Add a candidate matrix for value evidence, buyer estimation, metering definition, cost dispersion and migration risk. Use matched accounts to reject a unit that is easy to count but poorly aligned with outcome value; numerical floors alone do not rank candidates."
+      }
+    ],
+    "example": {
+      "assumptions": "假设候选为API调用或完成报告：每月100,000调用生成1,000报告，每报告平均100调用；单位调用成本$0.001，固定$50，目标75%。",
+      "steps": [
+        "总成本=100,000×0.001+50=$150；所需收入=$600。",
+        "调用底价=$600/100,000=$0.006；报告底价=$600/1,000=$0.60，基线收入一致。",
+        "若保持1,000报告但每份200调用，成本=$250；固定报告价$0.60的收入仍600，毛利58.3333%。结果暴露成本风险，不证明哪种单位更受客户欢迎。"
+      ],
+      "toolChecks": [
+        {
+          "slug": "usage-based-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "100000",
+            "unitCost": "0.001",
+            "monthlyFixedCost": "50",
+            "targetGrossMarginPct": "75"
+          },
+          "expected": {
+            "requiredUnitPrice": 0.006,
+            "monthlyRevenue": 600
+          }
+        },
+        {
+          "slug": "usage-based-pricing-calculator",
+          "inputs": {
+            "monthlyUnits": "1000",
+            "unitCost": "0.1",
+            "monthlyFixedCost": "50",
+            "targetGrossMarginPct": "75"
+          },
+          "expected": {
+            "requiredUnitPrice": 0.6,
+            "monthlyRevenue": 600
+          }
+        }
+      ],
+      "arithmeticChecks": [
+        {
+          "expression": "(600-250)/600*100",
+          "expected": 58.333333333333336
+        }
+      ]
+    },
+    "disposition": "keep-and-revise",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Review dates and source notes",
+      "Removal of internal editorial terminology",
+      "Request heterogeneity and endpoint decisions",
+      "Hypothetical calls-versus-reports floors and cost stress",
+      "Candidate value, estimation, metering and migration matrix",
+      "Calculator scope and next steps"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "d2bed4549615c89d5d89ef51ff8351ae166cbcb6a354cf8a96abdf2068f9ce2b",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  }
+]

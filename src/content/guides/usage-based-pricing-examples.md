@@ -1,13 +1,13 @@
 ---
 title: "Usage-Based Pricing Examples (Units, Tiers, Minimums)"
 description: "Decide when a simple price per unit is publishable and when usage pricing needs tiers, overage, included usage, or a commercial floor."
-updated: "2026-04-23"
+updated: "2026-11-27"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-23"
+reviewed: "2026-11-27"
 tags: ["usage-based-pricing"]
 tools: ["usage-based-pricing-calculator", "tiered-usage-pricing-calculator", "api-pricing-calculator", "storage-cost-calculator"]
-glossary: ["usage-based-pricing", "value-metric", "included-usage", "overage", "gross-margin"]
+glossary: ["usage-based-pricing","value-metric","included-usage","overage","gross-margin"]
 sources:
   - kind: "internal-input"
     label: "Usage distribution, buyer estimation, and pricing-floor review"
@@ -15,7 +15,7 @@ sources:
   - kind: "supporting-page"
     label: "Usage-Based Pricing Calculator"
     href: "/saas-pricing/usage-based-pricing-calculator/"
-    note: "Use it to test whether the first public unit price still holds margin before packaging structure is added."
+    note: "Calculate the required unit price at one volume; test an unchanged tariff against its own invoices separately."
   - kind: "supporting-page"
     label: "Tiered Usage Pricing Calculator"
     href: "/saas-pricing/tiered-usage-pricing-calculator/"
@@ -29,6 +29,22 @@ sources:
     href: "/guides/minimum-commitment-model/"
     note: "Use it when fixed-cost recovery is too uneven to leave entirely inside a variable usage rate."
 ---
+
+## Worked examples: three different bills for the same usage
+
+The following plans are hypothetical and illustrate billing mechanics, not market rates. Usage is measured in events.
+
+| Plan | Billing rule | 5,000 events | 20,000 events |
+| --- | --- | ---: | ---: |
+| Pure usage | $0.01 per event | $50 | $200 |
+| Included allowance | $100 base includes 10,000 events; $0.008 for each additional event | $100 | $180 |
+| Minimum spend | Higher of $150 or $0.01 per event | $150 | $200 |
+
+For the allowance plan at 20,000 events, the bill is $100 + (20,000 − 10,000) × $0.008 = **$180**. The allowance is subtracted before charging overage. The $150 minimum-spend plan is not $150 plus all usage; its bill is max($150, usage × $0.01).
+
+To check margins, assume $20 fixed account cost and $0.002 variable cost per event. At 5,000 events, cost is $30: modeled margins are 40% for pure usage, 70% for the allowance, and 80% for the minimum-spend plan. At 20,000 events, cost is $60: margins are 70%, about 66.67%, and 70%, respectively. A higher entry bill does not automatically make a plan acceptable to buyers.
+
+The usage-price calculator derives a floor at one volume. The tiered calculator can reproduce an included-allowance bill. Minimum-spend billing uses the separate max() rule above; it is not an extra charge in either tool.
 
 ## When usage pricing becomes a packaging-structure decision
 
@@ -132,6 +148,24 @@ case, the commercial answer may be a cleaner floor rather than endless tweaks to
 the unit price.
 
 ## How to interpret the calculator outputs
+
+### Compare a usage mix at one unchanged tariff
+
+Separate trial and paid activity and define the observation period before building light, typical and heavy scenarios.
+If actual account data is available, compute its percentiles; a manually chosen “heavy” volume is not automatically P90.
+Use the same billable-unit definition and one proposed tariff across all scenarios, rather than solving a new selling
+price for every account and mistaking that for validation of one public rate.
+
+For a hypothetical mix using the pure-usage plan above, suppose 80 accounts each use 5,000 events and 20 each use 20,000.
+At $0.01 per event, segment revenue is 80 × $50 + 20 × $200 = $8,000. With $20 per-account fixed cost and $0.002 per
+event variable cost, segment cost is 80 × $30 + 20 × $60 = $3,600. Combined modeled margin is 55%. This revenue-weighted
+result equals the simple average of 40% and 70% only because each group contributes $4,000 of revenue. Weighting by account count instead gives 46%, not the portfolio margin. Test seasonal or workload changes separately,
+then use customer forecasting evidence to assess whether the billing structure is understandable.
+
+For a seat alternative, compare the same account's assumed seat bill with its usage bill using the
+[Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/). That tool compares payments, not
+supplier margin. Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) only for a request-cost floor;
+it does not choose a metric or optimize the account mix.
 
 Start with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/)
 to test whether one buyer-facing unit can clear margin at light, normal, and

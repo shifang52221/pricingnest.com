@@ -1,14 +1,14 @@
 ---
 title: "CDN"
 description: "Content Delivery Network; reduces origin load but can introduce request fees."
-updated: "2026-07-03"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-03"
+reviewed: "2026-11-22"
 category: "storage"
 guides: ["cdn-cost-pass-through"]
 tools: ["bandwidth-cost-calculator", "storage-cost-calculator"]
-glossary: ["bandwidth", "egress", "storage-costs"]
+glossary: ["bandwidth","egress","storage-costs"]
 sources:
   - kind: "internal-input"
     label: "CDN billing and cache-hit review"
@@ -22,6 +22,10 @@ sources:
     href: "/guides/cdn-cost-pass-through/"
     note: "Use it when the real question is not what a CDN is, but whether the cost should be blended, tiered, or passed through."
 ---
+
+## Worked example
+
+This hypothetical CDN delivers 1,000 GB at $0.02/GB. An 80% byte hit ratio leaves 200 GB fetched from origin, charged at $0.05/GB. One million CDN requests cost $0.10 per 10,000 requests. Assume these are distinct invoice charges: edge delivery $20, origin transfer $10, and requests $10, totaling $40. The blended variable delivery cost is $40 / 1,000 = $0.04 per delivered GB. With $10 fixed delivery cost and a 75% margin target, the Bandwidth Cost Calculator returns $50 cost and $50 / 0.25 = $200 required revenue. Cache and request calculations were prepared externally; the calculator receives only the resulting blend. Do not add those request fees again in a second model.
 
 ## Definition
 
@@ -52,10 +56,18 @@ the same cost.
 
 ## How to use it with PricingNest tools
 
-Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to estimate whether delivered traffic
-still clears margin once CDN cost is included. If the product also stores content or files, pair it with the
-[Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) so storage and delivery cost are not accidentally
-collapsed into one vague number.
+### Origin fetch: distinguish the request from the returned bytes
+
+An origin fetch happens when a CDN requests content or revalidates cached content with the origin. The request travels
+toward the origin; returned content travels from the origin to the CDN and may count as origin egress. A cache miss is
+not necessarily a full-object transfer: range requests, revalidation and provider rules can change the bytes and fees.
+
+Track origin requests, origin bytes and edge-delivered bytes separately. A byte hit ratio and a request hit ratio have
+different denominators. Reconcile origin and CDN invoices before forming one blended rate, and include a charge only
+once. Compare by region and workload; a cache-policy change needs measured results before assuming permanent savings.
+
+Prepare non-overlapping CDN delivery, origin transfer, and request charges outside the Bandwidth Cost Calculator. Enter one blended cost per delivered GB plus separately allocated fixed cost to derive target-margin revenue. It does not model cache hits, regions, or actual selling price. If the product also stores content or files, pair it with the
+[Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) for its storage and request cost assumptions. Allocate shared fixed costs once across the two models, and do not count request or origin charges again if already included in the delivery blend. Calculate actual combined margin separately.
 
 When the problem shifts from definition to packaging, move into the
 [CDN Cost Pass-Through](/guides/cdn-cost-pass-through/) guide. That is where the decision becomes whether traffic

@@ -1,13 +1,13 @@
 ---
 title: "Storage Retrieval Fees"
 description: "Decide when retrieval fees belong inside a storage cost model, when they should become visible pricing, and when one GB-month headline rate stops being honest."
-updated: "2026-05-28"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-05-28"
+reviewed: "2026-11-22"
 tags: ["cloud-cost", "pricing", "storage"]
 tools: ["storage-cost-calculator", "price-per-gb-month-calculator", "bandwidth-cost-calculator"]
-glossary: ["retrieval-fees", "storage-costs", "egress", "gb-month"]
+glossary: ["storage-costs","egress","gb-month"]
 sources:
   - kind: "internal-input"
     label: "Storage workload mix and recovery-event review"
@@ -15,11 +15,11 @@ sources:
   - kind: "supporting-page"
     label: "Storage Cost Calculator"
     href: "/saas-pricing/storage-cost-calculator/"
-    note: "Use it first when retrieval still needs to be modeled as part of the underlying storage cost structure rather than a visible price component."
+    note: "Model stored capacity, request charges and fixed overhead. Calculate retrieval and egress separately; the tool has no retrieval, egress, replication or CDN inputs."
   - kind: "supporting-page"
     label: "Price Per GB-Month Calculator"
     href: "/saas-pricing/price-per-gb-month-calculator/"
-    note: "Use it after the retrieval burden is already understood and the remaining job is to decide what public GB-month rate buyers can understand."
+    note: "Convert a defined capacity-cost scenario into a GB-month price. Add omitted retrieval and transfer costs manually; the calculator does not decide which fees buyers should see."
   - kind: "supporting-page"
     label: "Storage Costs and Pricing"
     href: "/guides/storage-costs-and-pricing/"
@@ -48,6 +48,11 @@ If none of those are true, retrieval may stay inside the cost model and not requ
 
 ## What retrieval fees are actually changing
 
+Retrieval fees charge for reading data from storage classes that price access separately, often cold or archival
+classes. Check the actual class, operation units, minimum storage duration, restore latency and expedited options in
+the contract. Retrieval volume and frequency affect cost even when stored GB stays unchanged. A warning before a large
+restore helps communicate the estimate; it does not waive provider charges or impose a spending cap.
+
 Retrieval fees do not just add cost. They change which storage offer is still commercially honest.
 
 The important distinction is:
@@ -74,9 +79,10 @@ Before you decide that retrieval belongs in pricing rather than only in internal
 - **How retrieval interacts with request fees and egress.** Retrieval is often not the only hidden cost shaping the workload.
 - **Whether the storage headline rate still makes sense.** If the public rate only works by burying retrieval-heavy cohorts inside an averaged storage number, the issue is already commercial, not just financial.
 
-Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) first when the job is still separating
-storage, retrieval, request, and fixed-cost recovery. Use this guide after that point, when the question becomes
-whether retrieval should remain inside the blended model or become visible in the packaging itself.
+Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) for stored capacity, requests and fixed
+overhead. It has no retrieval or egress fields and does not model replication or CDN costs. Measure retrieval GB,
+request count and outbound GB separately, then calculate the missing charges manually. A retrieved GB is an event
+quantity; a GB-month measures capacity over time. They are not interchangeable billing units.
 
 ## Where retrieval pricing usually goes wrong
 
@@ -117,23 +123,62 @@ This can preserve buyer clarity while still protecting the business from unusual
 The right answer depends on whether simplicity is still honest. If simplicity now requires hiding too much workload
 variation, it is no longer a user-experience win. It is just an opaque price.
 
+## Hypothetical restore event and monthly cost
+
+Assume one month averaging 1,000 GB stored at $0.02 per GB-month. One restore retrieves 200 GB, makes 1,000 billable
+requests, and sends only 150 GB outside the platform. The other 50 GB stays internal. Assume retrieval costs $0.01 per
+GB, requests cost $0.005 per 10,000, external egress costs $0.04 per GB, and fixed overhead is $10 per month. All rates
+are hypothetical; select actual rates from the storage class, region, transfer route and contract.
+
+| Component | Independent quantity and rate | Cost |
+| --- | --- | --- |
+| Capacity | 1,000 GB-month × $0.02 | $20 |
+| Requests | 1,000 / 10,000 × $0.005 | $0.0005 |
+| Retrieval | 200 GB × $0.01 | $2 |
+| External egress | 150 GB × $0.04 | $6 |
+| Fixed overhead | Monthly allocation | $10 |
+| Total | $20 + $0.0005 + $2 + $6 + $10 | **$38.0005** |
+
+The restore adds $8.0005 above capacity and overhead. No provider allowance or waiver applies to the billed quantities
+in this example, and no separate charge applies to the 50 GB staying internal under the assumed route. Do not infer
+that all internal transfers are free. Replication, CDN delivery, temporary restored copies, minimum storage duration
+and expedited restore charges are outside this example and must be added if applicable.
+
+At a hypothetical 75% target, required monthly revenue = $38.0005 / (1 − 0.75) = **$152.002** before invoice rounding.
+This is a scenario revenue floor, not a provider tariff or evidence that buyers accept a separate retrieval fee.
+
+## Define a customer retrieval allowance independently
+
+For a hypothetical customer allowance of 100 retrieved GB per month and retrieval overage of $0.04 per GB:
+customer retrieval charge = max(0, monthly retrieved GB − 100) × $0.04. At 200 GB, the charge is **$4**. This customer
+allowance does not waive the provider's $2 retrieval cost. Count all qualifying retrieval events during the billing
+month, including repeated reads if the policy bills them; do not reset the allowance for each restore.
+
+State whether request fees and external transfer are included in the base price or charged separately. For this
+illustration, assume they remain in the base price and the $4 line covers retrieval alone. It does not recover the
+entire $8.0005 event cost by itself. Validate total revenue against all costs. Stored capacity remains 1,000 GB-month;
+the 100 GB retrieval allowance does not subtract from capacity billing.
+
 ## How to interpret the calculator outputs
 
-Treat the calculators as separate steps in the decision.
+- In the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/), enter 1,000 average GB, $0.02 per GB-month,
+  1,000 requests, $0.005 per 10,000 requests and $10 fixed cost. Separately add the $2 retrieval and $6 egress costs.
+  Alternatively, enter **$18** as a labeled scenario allocation ($10 overhead + $2 retrieval + $6 egress): total cost
+  is $38.0005 and the 75% target produces $152.002. Do not add those $8 again. This workaround does not add retrieval
+  or transfer modeling to the tool; update the allocation manually whenever the event quantities change.
+- Use the [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/) for its defined capacity inputs.
+  Reconcile omitted event costs manually before choosing a public rate. The tool cannot decide whether to bundle fees
+  or validate customer understanding.
+- The [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) can model the transfer component from
+  externally supplied outbound GB and rate: here 150 × $0.04 = $6. It does not infer which retrieved bytes leave the
+  platform or separate retrieval from egress automatically.
 
-- Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) to understand whether retrieval is still a
-  modeling input or already a packaging problem.
-- Use the [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/) only after the retrieval burden
-  is already understood and the remaining question is what GB-month number can honestly face the buyer.
-- Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) when retrieval and egress are starting
-  to blur together in the workload economics.
-
-If one buyer-facing storage number only works when retrieval-heavy behavior stays hidden, that is a warning sign. It
-usually means the storage packaging is lagging behind the real workload mix.
+Compare a quiet month and a restore-heavy month using the same published tariff and separate event ledger. Decide
+whether to bundle, disclose an allowance or expose retrieval charges using the resulting costs and buyer evidence.
 
 ## Next steps
 
-- Re-run the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) with a retrieval-light scenario and a retrieval-heavy scenario.
+- Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) for capacity, requests and overhead, then add separately measured retrieval and egress for a quiet and a restore-heavy month without double counting.
 - Review [Storage Costs and Pricing](/guides/storage-costs-and-pricing/) to decide whether one GB-month rate is still commercially honest.
 - Use the [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/) only after you are comfortable with what stays blended and what must become visible.
 - If the pricing page still needs a simple storage headline, test whether an allowance, threshold, or separate retrieval disclosure is the cleaner next step.

@@ -1,27 +1,33 @@
 ---
 title: "COGS (Cost of Goods Sold)"
 description: "Direct costs to deliver your product, including infrastructure and vendor costs."
-updated: "2026-07-04"
+updated: "2026-11-27"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-04"
+reviewed: "2026-11-27"
 category: "unit-economics"
-guides: ["usage-allocation-cost", "support-cost-allocation"]
+guides: []
 tools: ["compute-cost-estimator", "storage-cost-calculator"]
-glossary: ["gross-margin", "unit-cost"]
+glossary: ["unit-cost","support-costs","gross-margin"]
 sources:
   - kind: "internal-input"
     label: "COGS and margin-floor review"
     note: "Check which delivery costs are truly direct, how variable they are, and where the pricing floor actually sits."
   - kind: "supporting-page"
     label: "Usage Allocation for Cost"
-    href: "/guides/usage-allocation-cost/"
+    href: "/glossary/unit-cost/"
     note: "Use it when the main issue is how to allocate shared usage cost across products or services."
   - kind: "supporting-page"
     label: "Support Cost Allocation"
-    href: "/guides/support-cost-allocation/"
+    href: "/glossary/support-costs/"
     note: "Use it when support effort is large enough to move margin and tier design."
 ---
+
+## Example: keep the cost boundary consistent
+
+In an illustrative month, revenue is $10,000. Assume the company classifies $1,200 of hosting, $300 of downstream API fees and $500 of delivery support as cost of revenue. Total modeled COGS is $2,000, so gross profit is $8,000 and gross margin is 80%.
+
+Adding $1,000 of general sales expense into the same bucket would produce 70% instead. That can be a useful contribution calculation, but it is not the same cost definition. Classification depends on the business and its accounting policy; do not present a pricing model as an accounting ruling. Allocate shared costs once and use the same boundary across periods.
 
 ## Definition
 
@@ -30,13 +36,11 @@ driven support.
 
 ## Why it matters
 
-COGS determines gross margin, which sets pricing floors and limits discounting without eroding profitability. If the
-delivery cost structure is unclear, the pricing model can look healthier than it really is.
+At a fixed selling price, adding an eligible delivery cost reduces gross margin. Working backwards answers a different question: what revenue would cover a stated cost at a target margin? For $2,000 of cost and an 80% target, that is $2,000 / (1 − 0.80) = $10,000. It is neither a market price nor proof of net profitability.
 
 ## What belongs in COGS
 
-Common components include infrastructure, third-party APIs, storage, bandwidth, support time, and payment processing
-fees. The exact boundary matters because pricing decisions are only as strong as the cost assumptions underneath them.
+Start with the delivery activities in scope. Trace hosting and metered vendor charges to the same product and period as the revenue. For shared support time or payment processing, document the classification and allocation used by finance rather than assuming every expense on a vendor invoice belongs in COGS.
 
 ## Pricing implications
 
@@ -58,8 +62,8 @@ segment so the team can see whether margin weakness is broad or concentrated.
 ## How to use it with PricingNest tools
 
 Use the [Compute Cost Estimator](/saas-pricing/compute-cost-estimator/) when compute is the main variable cost. Use the
-[Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) when storage or retrieval costs are significant. If
-support burden is a major driver, move into [Support Cost Allocation](/guides/support-cost-allocation/).
+[Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) for storage and request costs, with retrieval accounted for separately. If
+support burden is a major driver, move into [Support Cost Allocation](/glossary/support-costs/).
 
 ## Related calculators
 

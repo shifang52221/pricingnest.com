@@ -1,13 +1,13 @@
 ---
 title: "CDN Cost Pass-Through"
 description: "Use CDN pass-through only when cost volatility makes simple pricing misleading; otherwise favor clearer bundled or enterprise terms."
-updated: "2026-04-04"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-04"
+reviewed: "2026-11-22"
 tags: ["cloud-cost", "pricing", "bandwidth"]
 tools: ["bandwidth-cost-calculator", "usage-based-pricing-calculator", "pricing-tier-optimizer"]
-glossary: ["cdn", "egress", "origin-fetch", "bandwidth"]
+glossary: ["cdn","egress","bandwidth"]
 sources:
   - kind: "internal-input"
     label: "CDN contract variance and traffic concentration review"
@@ -15,7 +15,7 @@ sources:
   - kind: "supporting-page"
     label: "Bandwidth Cost Calculator"
     href: "/saas-pricing/bandwidth-cost-calculator/"
-    note: "Use it to determine whether the blended delivery floor is stable enough for simple pricing or too volatile to hide honestly."
+    note: "Compare cost and revenue floors using a separate externally prepared blended cost per GB for each scenario; the tool does not attribute CDN cost variance."
   - kind: "supporting-page"
     label: "Bandwidth Pricing Guide"
     href: "/guides/bandwidth-pricing-guide/"
@@ -27,7 +27,11 @@ sources:
   - kind: "supporting-page"
     label: "Usage-Based Pricing Calculator"
     href: "/saas-pricing/usage-based-pricing-calculator/"
-    note: "Stress-test the buyer-facing model with normal, burst-heavy, and enterprise-heavy scenarios before exposing extra delivery rules."
+    note: "Calculate a unit-price floor for specified usage and cost assumptions; decide pass-through terms and reconcile invoices separately."
+  - kind: "supporting-page"
+    label: "Tiered Usage Pricing Calculator"
+    href: "/saas-pricing/tiered-usage-pricing-calculator/"
+    note: "Calculate base-fee and allowance bills across three graduated overage bands when comparing alternatives; it does not reconcile provider charges or calculate margin."
 ---
 
 ## When CDN pass-through is justified
@@ -36,9 +40,9 @@ CDN pass-through is justified when delivery cost variability is so meaningful th
 misleading. That usually happens when regional traffic mix, cache hit rate, enterprise traffic concentration, or
 provider pricing changes create a delivery bill that moves too much to be honestly absorbed inside one clean number.
 
-That is the key point: pass-through should be treated as an exception, not a default habit. Most pricing pages become
-more trustworthy when they stay simple. If the business can support a blended rate, an included usage threshold, or a
-clear enterprise tier, those options are usually better than pushing operational complexity onto every buyer.
+Consider pass-through after comparing a blended rate, an included allowance, and enterprise terms against the same
+cost scenarios. These alternatives can reduce the number of charges buyers must forecast. Validate customer acceptance
+with quote reviews or experiments rather than assuming that simpler pricing earns more trust.
 
 Pass-through starts becoming defensible when the alternative is worse. For example, if the same product serves a stable
 self-serve base and a handful of extreme global-delivery accounts, one public bandwidth rate may either underprice the
@@ -52,27 +56,26 @@ Before you pass CDN costs through, confirm the underlying reasons with real data
 - **Regional mix variance.** If one geography is dramatically more expensive than the rest, you need to know whether
   that is a persistent pattern or just a temporary spike.
 - **Cache hit rate stability.** A weak or highly variable cache hit rate can make one blended delivery assumption
-  unreliable. That is where [Origin Fetch](/glossary/origin-fetch/) becomes commercially relevant, not just technical.
+  unreliable. That is where [Origin Fetch](/glossary/cdn/) becomes commercially relevant, not just technical.
 - **Enterprise traffic concentration.** If a few large accounts create most of the volatility, an enterprise exception
   may be better than burdening the self-serve page with pass-through language.
-- **Buyer tolerance for complexity.** Some categories can tolerate explicit infrastructure pass-through. Many cannot.
-  If buyers expect simple subscription pricing, pass-through can damage trust even when it is financially justified.
-- **Conversion sensitivity.** If the pass-through rule makes quoting, budgeting, or procurement harder, the page may
-  lose more in conversion than it gains in margin protection.
+- **Buyer forecasting ability.** Ask buyers to estimate a representative invoice and identify which charges they
+  cannot forecast or control.
+- **Acceptance evidence.** Compare quote completion, procurement questions, and acceptance across equivalent offers
+  before concluding that pass-through improves or harms conversion.
 
-Start with the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) so the delivery floor is anchored
-in actual [Egress](/glossary/egress/) behavior. Then compare that result with the broader structure choices in the
-[Bandwidth Pricing Guide](/guides/bandwidth-pricing-guide/) and the packaging constraints in
-[Bandwidth Pricing Guardrails](/guides/bandwidth-pricing-guardrails/).
+Build the [Egress](/glossary/egress/) and CDN cost worksheet from actual invoices first. Enter its blended cost per GB
+in the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to calculate the delivery floor. Compare
+that result with the structure choices in [Bandwidth Pricing Guide](/guides/bandwidth-pricing-guide/) and the operating
+rules in [Bandwidth Pricing Guardrails](/guides/bandwidth-pricing-guardrails/).
 
-## When pass-through hurts trust and conversion
+## When pass-through can complicate buying
 
-Pass-through hurts trust when buyers feel they are being asked to absorb infrastructure volatility they cannot forecast
-or control. That is especially dangerous on self-serve pricing pages where the buyer expects to estimate spend quickly.
+Pass-through adds forecasting work when buyers cannot estimate or control the underlying charges. Show a sample invoice
+and a realistic usage range so customers can assess that uncertainty before committing.
 
-It also hurts conversion when the logic is technically accurate but commercially noisy. If the pricing page starts
-explaining edge-location fees, cache behavior, and region-specific delivery variance in too much detail, the buyer may
-stop seeing a product price and start seeing a cloud-reseller contract.
+Detailed edge-location, cache, and regional rules may also make quoting harder. Measure quote completion, acceptance,
+and support questions in the relevant segment before claiming an effect on trust or conversion.
 
 There are three common warning signs:
 
@@ -88,8 +91,8 @@ better user experience, even if the back-end cost model is messy.
 
 The right answer depends on what kind of complexity you are trying to absorb.
 
-**Blended pricing** is usually the best default when CDN variability exists but remains bounded enough that finance can
-still trust the gross margin. This keeps the pricing page readable and usually supports stronger conversion.
+**Blended pricing** can work when delivery variability remains within the business's margin tolerance. It reduces the
+number of charges buyers must estimate. Whether it improves conversion must be tested in the relevant segment.
 
 **Pass-through pricing** is better only when the variable delivery cost is too large or too uneven to bury honestly
 inside a public rate. Even then, keep the policy narrow and explicit. A limited exception is better than making every
@@ -103,20 +106,56 @@ The rule of thumb is simple: use the least complex pricing shape that still tell
 use it. If enterprise exceptions solve the edge cases, prefer that. Use pass-through only when both simpler options fail
 to reflect the real commercial exposure.
 
+## Terms to disclose and reconcile
+
+Specify eligible provider charges, customer allocation, credits, markup, billing lag, evidence, approval thresholds, and
+dispute handling. Label at-cost reimbursement separately from a marked-up delivery charge. A hypothetical agreement
+could state:
+
+- Only attributable CDN delivery and separately invoiced origin-fetch charges qualify. Exclude shared overhead and
+  any origin cost already included in CDN rates. Allocate shared charges using the disclosed delivered-GB meter.
+- Deduct provider credits from eligible costs before applying a 10% markup. Bill a separate $200 monthly service fee.
+- Invoice delivery charges one month in arrears, with service dates, metered usage, redacted provider line items,
+  allocation calculations, and credits shown. Apply later provider credits as an adjustment on the next invoice.
+- Notify the billing contact if estimated net eligible cost exceeds $500 and require written approval for a higher
+  limit. Disclose whether delivery pauses at the limit; an alert alone does not enforce a cap.
+- Finance owns reconciliation. Allow invoice questions within 30 days, identify the disputed lines, pay undisputed
+  amounts on schedule, and issue a credit or explanation after review under the agreed contract process.
+
+The amounts and process above illustrate terms to negotiate, not a standard policy. Define what happens if provider
+invoices arrive late and how both parties can audit allocations without exposing other customers' data.
+
+### Hypothetical example: a 10% markup is not a 10% margin
+
+Assume eligible CDN charges of $300, separate origin charges of $100, and attributable provider credits of $40.
+Apply 10% markup to the net cost. Also charge a $200 service fee with $60 service delivery cost. The CDN and origin
+charges do not overlap, and taxes are excluded.
+
+- Net eligible delivery cost = $300 + $100 − $40 = **$360**.
+- Delivery charge = $360 × 1.10 = **$396**, including a $36 markup.
+- Total revenue = $396 + $200 = **$596**. Total cost = $360 + $60 = **$420**.
+- Gross profit = $596 − $420 = **$176**. Combined gross margin = $176 / $596 = **29.5302%**.
+- Delivery-only margin = $36 / $396 = **9.0909%**, despite a 10% cost markup. At-cost reimbursement would bill $360
+  for delivery and earn zero delivery gross profit before service fees.
+
+Reconcile these amounts in an invoice worksheet. The example excludes tax, currency changes, minimum commitments,
+payment fees, and delayed credits. A later credit changes both the net cost and its marked-up charge; it should follow
+the disclosed adjustment policy rather than silently increasing margin.
+
 ## How to interpret the calculator outputs
 
-Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to see whether CDN-related delivery cost
-variance is large enough to distort a public rate. If the output stays stable across realistic scenarios, pass-through
-is probably unnecessary.
+Prepare delivery components and credits from invoices before entering one blended cost per GB, monthly GB, and fixed
+cost in the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/). Run each traffic scenario separately.
+The tool calculates cost and a target-margin revenue floor; regional, cache, and burst attribution stays in the worksheet.
 
-Use the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to test whether included usage,
-overage, or tiered packaging can absorb the same volatility without exposing special pass-through rules to most buyers.
+The [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) calculates a unit-price floor.
+For an alternative base fee, allowance, and three graduated overage bands, use the
+[Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) and calculate margin separately.
+Neither tool reconciles credits, markup terms, or billing lag.
 
-Use the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) when the real issue is plan structure. Sometimes
-the correct fix is a clearer enterprise tier or a stronger usage boundary rather than explicit delivery cost pass-through.
-
-Interpret those outputs in order. First ask whether simple pricing still works. Then ask whether enterprise segmentation
-fixes the outliers. Only if both fail should pass-through move into the core commercial design.
+The [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) derives prices from target ARPA, assumed customer
+shares, and multipliers. Decide enterprise eligibility and pass-through terms manually from costs and customer evidence;
+it does not choose plan boundaries or determine whether pass-through is needed.
 
 ## Next steps
 
@@ -125,10 +164,12 @@ fixes the outliers. Only if both fail should pass-through move into the core com
 - Recheck the [Bandwidth Pricing Guide](/guides/bandwidth-pricing-guide/) and
   [Bandwidth Pricing Guardrails](/guides/bandwidth-pricing-guardrails/) before publishing any exception-based charging
   rule.
-- Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) and
-  [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) together before introducing pass-through
-  to a self-serve page.
+- Prepare one blended delivery cost per GB for each scenario before using the
+  [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/). The
+  [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) supplies only a unit floor.
+- Compare allowance bills in the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/),
+  then reconcile costs, margin, credits, markup, and customer evidence in a worksheet before introducing pass-through.
 - If the volatility is concentrated in a few accounts, move those buyers toward enterprise terms instead of adding
   global complexity to the public pricing page.
 - Align the final explanation with [CDN](/glossary/cdn/), [Egress](/glossary/egress/),
-  [Origin Fetch](/glossary/origin-fetch/), and [Bandwidth](/glossary/bandwidth/) so the pricing story stays consistent.
+  [Origin Fetch](/glossary/cdn/), and [Bandwidth](/glossary/bandwidth/) so the pricing story stays consistent.

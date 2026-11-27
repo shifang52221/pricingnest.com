@@ -4,7 +4,8 @@ description: "Design grace periods that reduce churn without abuse."
 updated: "2026-01-31"
 tags: ["pricing", "policy"]
 tools: ["churn-impact-calculator", "pricing-tier-optimizer"]
-glossary: ["grace-period", "billing-cycle", "tiers", "churn"]
+glossary: ["grace-period","billing-cycle","churn"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -38,5 +39,5 @@ glossary: ["grace-period", "billing-cycle", "tiers", "churn"]
 ## Related glossary terms
 - [Grace Period](/glossary/grace-period/)
 - [Billing Cycle](/glossary/billing-cycle/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Churn](/glossary/churn/)

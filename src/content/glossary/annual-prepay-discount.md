@@ -1,14 +1,14 @@
 ---
 title: "Annual Prepay Discount"
-description: "An upfront annual discount that should improve cash flow and retention without weakening renewal pricing or margin discipline."
-updated: "2026-04-03"
+description: "A price reduction for paying a year upfront; compare annual price, effective monthly rate, margin, and observed renewal retention separately."
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-03"
+reviewed: "2026-11-22"
 category: "pricing-experiments"
-guides: ["annual-prepay-discount", "minimum-commitment-model"]
+guides: ["annual-prepay-discount","minimum-commitment-model"]
 tools: ["annual-discount-calculator", "churn-impact-calculator"]
-glossary: ["churn", "billing-cycle", "gross-margin", "minimum-commitment"]
+glossary: ["churn","billing-cycle","gross-margin","minimum-commitment"]
 sources:
   - kind: "internal-input"
     label: "Renewal retention and upfront cash collection review"
@@ -26,6 +26,10 @@ sources:
     href: "/glossary/billing-cycle/"
     note: "Keep annual versus monthly framing consistent so the discount is evaluated as a contract choice, not just a promotion."
 ---
+
+## Worked example
+
+This hypothetical offer has a $100 monthly list price and a 15% discount for paying one year upfront. The annual invoice is $100 × 12 × 0.85 = $1,020. Its effective monthly rate is $1,020 / 12 = $85, and annual savings are $180. These are the Annual Discount Calculator outputs. If delivery COGS remains $30 per month, annual gross profit is $1,020 − $360 = $660 and gross margin is $660 / $1,020 = 64.71%, compared with 70% at monthly list price. The $1,020 receipt is upfront cash, not $1,020 of MRR. None of this arithmetic establishes improved renewal retention; compare actual renewal cohorts separately.
 
 ## Definition
 
@@ -60,11 +64,17 @@ less transparent than it should. That is why annual prepay should be reviewed al
 
 ## How to use it with PricingNest tools
 
-Use the [Annual Discount Calculator](/saas-pricing/annual-discount-calculator/) to compare the yearly invoice, discount
-depth, and effective monthly rate against your standard monthly offer. The calculator helps you see whether the annual
-path still looks fair and understandable on the page.
+### Effective monthly rate is a comparison amount
 
-Then review the retained [Annual Prepay Discount (Break-Even Guide)](/guides/annual-prepay-discount/) to decide whether
+For a 12-month term, effective monthly rate = annual price / 12. Show the annual amount actually due alongside that
+equivalent. A $1,020 annual payment is $85 per covered month; this does not mean the customer can pay $85 monthly or
+cancel monthly. Renewal notices should state the new invoice and covered term when prices change. For a different
+term length, divide by its covered months; the annual calculator specifically models 12 months.
+
+Use the [Annual Discount Calculator](/saas-pricing/annual-discount-calculator/) to compare the yearly invoice, discount
+depth, and effective monthly rate against your standard monthly offer. It calculates annual price, effective monthly rate, and annual savings from monthly price and discount percentage. It does not measure buyer understanding, predict retention, or value earlier cash collection.
+
+Then review the [Annual Prepay Discount (Break-Even Guide)](/guides/annual-prepay-discount/) to decide whether
 the offer improves retention enough to justify the lower realized price. If the annual option only works because it is
 masking weak monthly retention, the packaging problem is larger than the discount itself.
 

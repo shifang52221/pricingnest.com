@@ -4,7 +4,7 @@ description: "Build consistent enterprise quotes using a clear rate card and con
 updated: "2026-01-31"
 tags: ["pricing", "sales"]
 tools: ["pricing-tier-optimizer", "arr-calculator", "pricing-increase-impact-calculator"]
-glossary: ["rate-card", "contract-value", "tcv", "discount"]
+glossary: ["rate-card","contract-value","tcv","discount"]
 ---
 
 ## Quick checklist

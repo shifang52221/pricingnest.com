@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertToolPageContract } from "./helpers/tool-page-contract.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -71,18 +72,11 @@ for (const slug of coreSlugs) {
 }
 
 for (const expected of [
-  "const toolReviewedBy = tool.reviewedBy ??",
-  "const toolReviewed = tool.reviewed ??",
-  "const toolSources = tool.sources ?? [];",
-  "function formatToolSourceKind(",
-  "Sources and references",
-  "toolSources.length > 0",
-  'class="source-list"',
-  'class="source-item"',
-  "source.kind",
-  "source.note",
+  "ToolCalculator",
+  "AnnualDiscountCalculator",
 ]) {
   assertIncludes(toolPageText, "tool page", expected);
 }
+for (const slug of coreSlugs) assertToolPageContract(slug);
 
 console.log("tool-trust-data.test.mjs: OK");

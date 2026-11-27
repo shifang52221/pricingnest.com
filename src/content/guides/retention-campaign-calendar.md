@@ -4,7 +4,8 @@ description: "Plan retention campaigns by segment and renewal window."
 updated: "2026-01-31"
 tags: ["retention", "operations"]
 tools: ["churn-impact-calculator", "nrr-calculator"]
-glossary: ["churn", "retention-curve", "billing-cycle", "renewal"]
+glossary: ["churn","billing-cycle"]
+guides: ["retention-curve-analysis","annual-prepay-discount"]
 ---
 
 ## Quick checklist
@@ -37,6 +38,6 @@ glossary: ["churn", "retention-curve", "billing-cycle", "renewal"]
 
 ## Related glossary terms
 - [Churn](/glossary/churn/)
-- [Retention Curve](/glossary/retention-curve/)
+- [Retention Curve](/guides/retention-curve-analysis/)
 - [Billing Cycle](/glossary/billing-cycle/)
-- [Renewal](/glossary/renewal/)
+- [Renewal](/guides/annual-prepay-discount/)

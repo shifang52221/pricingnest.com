@@ -7,7 +7,7 @@ reviewedBy: "PricingNest Editorial Team"
 reviewed: "2026-07-04"
 tags: ["pricing", "retention"]
 tools: ["annual-discount-calculator", "churn-impact-calculator", "mrr-calculator"]
-glossary: ["annual-plan", "billing-cycle", "churn", "retention-curve"]
+glossary: ["annual-plan","billing-cycle","churn"]
 sources:
   - kind: "internal-input"
     label: "Annual renewal process and price-anchor review"
@@ -20,6 +20,7 @@ sources:
     label: "Annual Discount Calculator"
     href: "/saas-pricing/annual-discount-calculator/"
     note: "Use it when the annual-renewal decision depends on the economics of commitment length or discounting."
+guides: ["retention-curve-analysis"]
 ---
 
 ## What this page is for

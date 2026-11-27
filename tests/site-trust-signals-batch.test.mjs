@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertToolPageContract } from "./helpers/tool-page-contract.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -47,14 +48,12 @@ for (const text of [guidesPageText, glossaryPageText]) {
 }
 
 for (const expected of [
-  "Methodology and review",
-  "Reviewed by:",
-  "Correction or feedback",
-  '/about/#how-calculators-are-built',
-  '/about/#review-policy',
+  "ToolCalculator",
+  "AnnualDiscountCalculator",
 ]) {
   assertIncludes(toolPageText, "tool page", expected);
 }
+assertToolPageContract("api-pricing-calculator");
 
 assertExcludes(globalCssText, "global css", ".crumbs a {\n  color: rgba(255, 255, 255, 0.84);\n}");
 

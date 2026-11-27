@@ -1,0 +1,1543 @@
+[
+  {
+    "slug": "annual-prepay-discount",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\annual-prepay-discount.md",
+    "userTask": "计算年付折扣、年账单和月等价值，并区分现金提前收取与留存改善。",
+    "distinctFrom": [
+      {
+        "slug": "billing-cycle",
+        "responsibility": "该页定义开票周期；本页只解释提前年付所换取的折扣与比较口径。"
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "path": "/guides/annual-prepay-discount/",
+        "responsibility": "指南负责折扣决策框架，本页交付定义和基础算式。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "An upfront annual discount that should improve cash flow and retention without weakening renewal pricing or margin discipline.",
+        "problem": "description把留存改善写成折扣应带来的结果；预收现金改变时点，不证明续约留存提高。"
+      },
+      {
+        "quote": "The calculator helps you see whether the annual\r\npath still looks fair and understandable on the page.",
+        "problem": "calculators.ts:297-305只输出年价、月等价值和年节省，没有公平性、理解度或现金流估值模型。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "An upfront annual discount that should improve cash flow and retention without weakening renewal pricing or margin discipline.",
+        "newText": "A price reduction for paying a year upfront; compare annual price, effective monthly rate, margin, and observed renewal retention separately."
+      },
+      {
+        "oldText": "The calculator helps you see whether the annual\r\npath still looks fair and understandable on the page.",
+        "newText": "It calculates annual price, effective monthly rate, and annual savings from monthly price and discount percentage. It does not measure buyer understanding, predict retention, or value earlier cash collection."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical offer has a $100 monthly list price and a 15% discount for paying one year upfront. The annual invoice is $100 × 12 × 0.85 = $1,020. Its effective monthly rate is $1,020 / 12 = $85, and annual savings are $180. These are the Annual Discount Calculator outputs. If delivery COGS remains $30 per month, annual gross profit is $1,020 − $360 = $660 and gross margin is $660 / $1,020 = 64.71%, compared with 70% at monthly list price. The $1,020 receipt is upfront cash, not $1,020 of MRR. None of this arithmetic establishes improved renewal retention; compare actual renewal cohorts separately.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "767b41976c056050a875da9ec4dd04662f56f0ff34f1a135018d5f0928d4da7d",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "api-call",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\api-call.md",
+    "userTask": "明确一次请求何时成为计费事件，并从请求日志复算计费调用量和单位底价。",
+    "distinctFrom": [
+      {
+        "slug": "rate-limit",
+        "responsibility": "负责单位时间吞吐限制，本页负责什么请求计费。"
+      },
+      {
+        "slug": "api-pricing-model",
+        "responsibility": "指南负责结构选择，本页提供事件边界。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "The goal is not only to find a margin-safe number. It is to test\r\nwhether the same buyer-facing call definition still feels fair across those\r\npatterns.",
+        "problem": "API工具只有月调用量、每千次基础设施成本、固定成本和目标毛利；不能验证计费事件、公平性或端点混合，须在外部准备加权成本。"
+      },
+      {
+        "quote": "An API call is a request sent to an endpoint that a product may choose to treat\r\nas a public billable event.",
+        "problem": "定义可保留，但未交付可执行的失败请求、重试和批量请求计数规则；末尾例子没有数字，无法复算。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "The goal is not only to find a margin-safe number. It is to test\r\nwhether the same buyer-facing call definition still feels fair across those\r\npatterns.",
+        "newText": "For each scenario, prepare billable call count and a matching blended cost per 1,000 billable calls outside the calculator. Include costs of nonbillable attempts in that allocation. The tool derives a target-margin price; it does not validate retries, endpoint mix, burst capacity, or buyer fairness."
+      },
+      {
+        "oldText": "An API call is a request sent to an endpoint that a product may choose to treat\r\nas a public billable event.",
+        "newText": "An API call is a request sent to an endpoint. A billable API call is a request counted under an explicit billing policy. Define the treatment of failed requests, retries, batches, and background activity before counting billable calls."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nIn this hypothetical monthly log, 80,000 requests succeed, 15,000 fail, and 5,000 are duplicate retries. Assume these categories do not overlap and the published policy bills only successes. Billable volume is 80,000 calls, not 100,000 attempts. Allocate $40 of total variable delivery cost, including failed attempts, across the billable volume: $40 / 80 = $0.50 per 1,000 billable calls. With $20 fixed delivery cost and a 70% target margin, the API Pricing Calculator gives monthly cost $60, required revenue $60 / 0.30 = $200, and price $200 / 80 = $2.50 per 1,000 billable calls. The billing policy and cost allocation are external assumptions, not calculator outputs.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "b02a178199d68fb60bf69b8d88eff67696ce3b5402d1ab3775939a7e73399138",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "arpa-per-seat",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\arpa-per-seat.md",
+    "userTask": "用一致的收入和座位口径计算每座位月收入，判断差异来自折扣还是分母。",
+    "distinctFrom": [
+      {
+        "slug": "arpa",
+        "responsibility": "ARPA以账户数为分母；本页以明确口径的座位数为分母。"
+      },
+      {
+        "slug": "seat-based-pricing",
+        "responsibility": "负责收费模型，本页负责观测指标。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Using licensed seats instead of active or billable seats and overstating pricing strength.",
+        "problem": "分母方向写反：收入不变且licensed seats更多时，每座收入下降，不会上升；active与billable也不可任意混用。"
+      },
+      {
+        "quote": "[MRR Calculator](/saas-pricing/mrr-calculator/) to normalize the recurring revenue view so annual contracts,\ndiscounting, and plan shifts do not distort the comparison.",
+        "problem": "MRR分支178-189只做starting+new+expansion−contraction−churned，不摊分年约、解析折扣或换算座位收入。"
+      },
+      {
+        "quote": "when revenue per seat is\nfalling and the team needs to know whether the pricing model itself is misaligned.",
+        "problem": "Seat vs Usage仅比较给定价格下的账单，不判断模型与客户价值是否匹配。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Using licensed seats instead of active or billable seats and overstating pricing strength.",
+        "newText": "Mixing licensed, active, and billable seat denominators. At unchanged revenue, using a larger licensed-seat count lowers revenue per seat; using fewer active seats raises it. State the chosen denominator and period."
+      },
+      {
+        "oldText": "Use the [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) when revenue per seat is\nfalling and the team needs to know whether the pricing model itself is misaligned. Use the\n[MRR Calculator](/saas-pricing/mrr-calculator/) to normalize the recurring revenue view so annual contracts,\ndiscounting, and plan shifts do not distort the comparison.",
+        "newText": "The Seat vs Usage Pricing Comparison compares seats × seat price with units × unit price; it does not assess model fit or margin. Normalize annual recurring contract value to a monthly amount and apply discounts outside the MRR Calculator. That calculator only reconciles supplied monthly MRR movements. Divide matching recurring revenue by the stated seat count separately."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical account pays $12,000 upfront for 12 months of recurring service, with no one-time fees. Its monthly recurring amount is $12,000 / 12 = $1,000. It has 100 licensed seats, 80 billable seats, and 50 active seats. Revenue per licensed seat is $10, per billable seat $12.50, and per active seat $20 per month. The larger denominator lowers the result. For this comparison, report $12.50 per billable seat and keep that denominator consistent across accounts. Neither changing the denominator nor receiving annual cash changes the underlying $1,000 monthly recurring amount. The MRR Calculator requires that amount to be prepared beforehand.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "b99ba553446d2ff1324850d054e980857064df9b84888adf4e9ef7677f97ced4",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "bandwidth",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\bandwidth.md",
+    "userTask": "区分网络带宽速率与月传输量，并把GB成本输入正确的定价计算。",
+    "distinctFrom": [
+      {
+        "slug": "egress",
+        "responsibility": "负责出站方向及费用范围；本页负责速率与传输量单位。"
+      },
+      {
+        "slug": "gb-month",
+        "responsibility": "负责存储量乘时间，不是网络传输。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Bandwidth is the amount of data transferred over a network in a given time period, commonly measured and billed per\nGB.",
+        "problem": "把速率和累计量混为一谈。技术带宽以bit/s计，GB是传输体积；description同样混淆。"
+      },
+      {
+        "quote": "Bandwidth tells you transfer volume and cost exposure.",
+        "problem": "只有带宽速率不能得出月传输量或成本；Bandwidth工具131-145用gbPerMonth，不接受Mbps，也不建模突发或95百分位计费。"
+      },
+      {
+        "quote": "Separate storage from bandwidth in plans, use usage tiers to reflect marginal costs, and add overage rates for spikes.",
+        "problem": "把分层及超额费写成通用动作，未区分速率峰值与实际传输增量；价格档位不必反映边际成本。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Data transferred per time, typically priced per GB with tiered rates.",
+        "newText": "Network bandwidth is a transfer rate; bandwidth billing often refers to transferred GB over a billing period."
+      },
+      {
+        "oldText": "Bandwidth is the amount of data transferred over a network in a given time period, commonly measured and billed per\nGB.",
+        "newText": "Technically, bandwidth is network transfer capacity or rate, measured in bits per second, such as Mbps. In usage billing, vendors often use the word for cumulative data transfer measured in GB per billing period. State which meaning applies."
+      },
+      {
+        "oldText": "Bandwidth tells you transfer volume and cost exposure.",
+        "newText": "A bandwidth rate alone does not determine monthly transfer volume or cost. The Bandwidth Cost Calculator takes monthly transferred GB, cost per GB, fixed delivery cost, and target margin; it does not model Mbps capacity, burst peaks, or percentile billing."
+      },
+      {
+        "oldText": "Separate storage from bandwidth in plans, use usage tiers to reflect marginal costs, and add overage rates for spikes.",
+        "newText": "Distinguish stored GB-month, transferred GB, and any throughput cap. Choose allowances or transfer tiers only after reviewing measured demand and cost; a brief rate spike does not by itself specify a GB overage charge."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nIn this hypothetical case, traffic runs at a constant 10 Mbps for 100 seconds. That transfers 10 × 100 = 1,000 megabits, or 125 megabytes = 0.125 decimal GB, ignoring protocol overhead. Mbps and GB are different quantities. Separately, assume measured monthly transfer is 1,000 GB, delivery cost is $0.04/GB, fixed delivery cost is $20, and target gross margin is 70%. The Bandwidth Cost Calculator gives cost 1,000 × $0.04 + $20 = $60, required revenue $60 / 0.30 = $200, and effective price $0.20/GB. It does not infer those monthly GB from a peak Mbps reading.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "763f3fe7c94cf46d44fc3826b0aa6c8615b7fbc307c67f199259bf77174893f0",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "billing-cycle",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\billing-cycle.md",
+    "userTask": "区分开票周期、合同期限和预付时点，以一致月度口径比较收入。",
+    "distinctFrom": [
+      {
+        "slug": "annual-prepay-discount",
+        "responsibility": "负责预付折扣；本页解释开票与合同期的独立关系。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "It changes the effective monthly rate buyers perceive, the way revenue is\r\nexplained internally, and the amount of churn risk the business carries between renewals.",
+        "problem": "把开票周期与承诺期限混为一谈；一年合同也可按月开票，开票本身不改变单价或退出权。"
+      },
+      {
+        "quote": "Finally, use the [MRR Calculator](/saas-pricing/mrr-calculator/) so monthly versus annual deals are interpreted with the\r\nsame revenue logic when pricing, finance, and sales review performance.",
+        "problem": "MRR工具不接收年合同金额或期限，只汇总已经月度化的MRR变动；sources也未交代前置步骤。"
+      },
+      {
+        "quote": "Use it to compare the effective monthly rate and the cash-flow trade-off between annual prepay and monthly billing.",
+        "problem": "Annual Discount只算价格和节省，不计算资金时间价值或现金流风险。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "It changes the effective monthly rate buyers perceive, the way revenue is\r\nexplained internally, and the amount of churn risk the business carries between renewals.",
+        "newText": "Invoice frequency is separate from contract term, cancellation rights, payment timing, and discounts. A one-year commitment may be invoiced monthly; invoice frequency alone does not determine renewal frequency or effective price."
+      },
+      {
+        "oldText": "Monthly contracts make renewal decisions more frequent, which means churn signals appear faster. Annual contracts delay\r\nthose decisions, improve cash flow, and often justify a lower effective monthly rate.",
+        "newText": "Month-to-month and annual commitments have different renewal windows. Annual invoicing improves upfront cash only when payment is collected upfront. Neither annual commitment nor annual invoicing automatically justifies a discount."
+      },
+      {
+        "oldText": "Finally, use the [MRR Calculator](/saas-pricing/mrr-calculator/) so monthly versus annual deals are interpreted with the\r\nsame revenue logic when pricing, finance, and sales review performance.",
+        "newText": "Normalize recurring contract amounts to monthly values before using the MRR Calculator. It reconciles supplied monthly MRR movements; it does not convert annual invoices or implement revenue recognition."
+      },
+      {
+        "oldText": "Use it to keep MRR interpretation consistent when pricing teams compare monthly invoicing against annual cash collection.",
+        "newText": "Reconcile supplied monthly MRR movements after annual recurring amounts have been normalized outside the tool."
+      },
+      {
+        "oldText": "Use it to compare the effective monthly rate and the cash-flow trade-off between annual prepay and monthly billing.",
+        "newText": "Calculate annual invoice value, effective monthly price, and savings. Assess collection timing and the value of earlier cash separately."
+      }
+    ],
+    "exampleMarkdown": "## Boundary example\n\nIn this hypothetical comparison, both customers sign a noncancelable 12-month service contract worth $1,200 with no discount. Customer A receives twelve $100 monthly invoices. Customer B receives one $1,200 invoice and pays upfront. Both have a $100 monthly recurring amount: $1,200 / 12. Cash timing differs, but invoice cadence alone does not give A a monthly cancellation right. If both are new accounts and no other movements occur, enter starting MRR $0 and new MRR $200 in the MRR Calculator; ending MRR is $200. Entering B's $1,200 cash receipt as new MRR would overstate the recurring monthly amount.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "26dc2bca9c425bcf7ff984c261771dcde6b5c925636bc1ef4fb95efcec242326",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "cac-payback",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\cac-payback.md",
+    "userTask": "用每账户月毛利计算CAC回收月数，并识别静态模型忽略的流失与爬坡。",
+    "distinctFrom": [
+      {
+        "slug": "cac",
+        "responsibility": "负责单客获客成本；本页计算回收时间。"
+      },
+      {
+        "slug": "ltv",
+        "responsibility": "负责生命周期总毛利。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "return the cash spent to win the account.",
+        "problem": "毛利回收并非现金回收；工具253-261按CAC/(ARPA×毛利率)，没有收付款时点、流失或爬坡。"
+      },
+      {
+        "quote": "the deeper question is how much acquisition spend the model can support at all.",
+        "problem": "Break Even CAC用月毛利×目标月数；churn仅参与附带LTV，不参与breakEvenCac。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "return the cash spent to win the account.",
+        "newText": "recover acquisition cost in gross-profit terms. Simple payback months = CAC / (monthly ARPA × gross margin as a decimal). It assumes a constant run rate and does not model ramp, churn, or cash timing."
+      },
+      {
+        "oldText": "the deeper question is how much acquisition spend the model can support at all.",
+        "newText": "the question is the budget implied by monthly gross profit × target payback months. Its break-even CAC output is not survival-adjusted; churn affects only its separate LTV outputs."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical segment has CAC $1,200, monthly ARPA $200, and gross margin 75%. Monthly gross profit is $200 × 0.75 = $150; simple payback is $1,200 / $150 = 8 months. With a six-month target, the Break Even CAC Calculator returns $150 × 6 = $900. Changing its churn input does not change $900. If onboarding produces zero gross profit for two months and then $150 monthly, recovery occurs after ten elapsed months, assuming the customer remains. That ramp schedule is outside both calculators. At positive CAC and zero monthly gross profit, there is no payback.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "8aac5d602c69fa1681533924549c0f89c5ef5bd3eba84b4c5e6beb898c51be97",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "cac",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\cac.md",
+    "userTask": "用同范围获客费用除以新付费客户数，建立可用于回收和LTV比较的单客CAC。",
+    "distinctFrom": [
+      {
+        "slug": "cac-payback",
+        "responsibility": "负责回收月数；本页负责费用范围、归因和新客户分母。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "CAC is the total sales and marketing cost required to acquire a new customer over a defined period.",
+        "problem": "缺少成本总额除以新增客户数的明确计算，容易把期间费用总额当作单客CAC。"
+      },
+      {
+        "quote": "Leaving out salaries, tools, or paid campaigns from the denominator.",
+        "problem": "严重公式错误：工资、工具和广告属于分子费用；分母是匹配范围的新客户数。"
+      },
+      {
+        "quote": "the model can support at all.",
+        "problem": "Break Even CAC只是月毛利×目标回收月数，不代表完整现金、流失、资本约束下的预算。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "CAC is the total sales and marketing cost required to acquire a new customer over a defined period.",
+        "newText": "Customer acquisition cost (CAC) is acquisition-related sales and marketing expense divided by the number of new paying customers acquired within a matching scope. State the period, segment, included costs, and attribution lag; do not divide by all existing customers."
+      },
+      {
+        "oldText": "Leaving out salaries, tools, or paid campaigns from the denominator.",
+        "newText": "Leaving acquisition-related salaries, tools, or paid campaigns out of the numerator. The denominator is the matching count of new paying customers; zero new customers makes CAC undefined."
+      },
+      {
+        "oldText": "the model can support at all.",
+        "newText": "is implied by monthly ARPA × gross margin × target payback months. This budget is not adjusted for churn; its separate LTV output is."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical acquisition cohort has $30,000 in attributable salaries, $5,000 in tools, and $15,000 in campaigns. Assume costs and attribution timing match 100 new paying customers. CAC = ($30,000 + $5,000 + $15,000) / 100 = $500 per customer. Salaries belong in the numerator. If the business also has 900 existing customers, dividing by all 1,000 would yield $50 and understate acquisition cost. With monthly ARPA $100 and 80% gross margin, the CAC Payback Period Calculator gives $500 / ($100 × 0.80) = 6.25 months. With zero new customers, CAC is undefined rather than zero.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "8c76de9e40312186c854df798adaa1c13d7c2cf64c5929acc6da407f65616551",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "cdn",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\cdn.md",
+    "userTask": "区分CDN交付、源站回源和请求费用，汇总不重复的月成本。",
+    "distinctFrom": [
+      {
+        "slug": "egress",
+        "responsibility": "定义出站传输；本页解释缓存与源站成本层。"
+      },
+      {
+        "slug": "cdn-cost-pass-through",
+        "responsibility": "指南负责商业转嫁政策。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to estimate whether delivered traffic\nstill clears margin once CDN cost is included.",
+        "problem": "工具无现售价格、缓存命中、回源或地区输入，按外部汇总成本推目标收入，不能检验现售毛利。"
+      },
+      {
+        "quote": "so storage and delivery cost are not accidentally\ncollapsed into one vague number.",
+        "problem": "两个工具均可分摊固定成本，未提示重复计费；Storage有存储及请求输入，没有自动识别CDN/源站费用的能力。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to estimate whether delivered traffic\nstill clears margin once CDN cost is included.",
+        "newText": "Prepare non-overlapping CDN delivery, origin transfer, and request charges outside the Bandwidth Cost Calculator. Enter one blended cost per delivered GB plus separately allocated fixed cost to derive target-margin revenue. It does not model cache hits, regions, or actual selling price."
+      },
+      {
+        "oldText": "so storage and delivery cost are not accidentally\ncollapsed into one vague number.",
+        "newText": "for its storage and request cost assumptions. Allocate shared fixed costs once across the two models, and do not count request or origin charges again if already included in the delivery blend. Calculate actual combined margin separately."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical CDN delivers 1,000 GB at $0.02/GB. An 80% byte hit ratio leaves 200 GB fetched from origin, charged at $0.05/GB. One million CDN requests cost $0.10 per 10,000 requests. Assume these are distinct invoice charges: edge delivery $20, origin transfer $10, and requests $10, totaling $40. The blended variable delivery cost is $40 / 1,000 = $0.04 per delivered GB. With $10 fixed delivery cost and a 75% margin target, the Bandwidth Cost Calculator returns $50 cost and $50 / 0.25 = $200 required revenue. Cache and request calculations were prepared externally; the calculator receives only the resulting blend. Do not add those request fees again in a second model.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "81d405a8aee37df11bd6e14a6f875aa2481d20cf3d7d76c342872e90888a0b11",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "churn",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\churn.md",
+    "userTask": "区分客户流失率和收入流失率，并用明确分母计算损失与价格情景。",
+    "distinctFrom": [
+      {
+        "slug": "logo-churn",
+        "responsibility": "只解释客户数量流失；本页负责客户与收入口径总览。"
+      },
+      {
+        "slug": "revenue-churn",
+        "responsibility": "细分收入流失；本页不把扩张或收现等同流失。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "revenue churn (cash collected)",
+        "problem": "定义错误：revenue churn是起始同群经常性收入的损失，不是现金收取。"
+      },
+      {
+        "quote": "High revenue churn means expansion motions are inconsistent, so you may need to revisit usage caps or annual discounts.",
+        "problem": "收入流失不能诊断扩张动作不一致，更不能直接推出用量上限或折扣处方。"
+      },
+      {
+        "quote": "so you understand how a higher renewal price affects churn risk.",
+        "problem": "Price Increase接受expectedChurnPct，不预测价格对流失的响应；Churn Impact只做MRR×月流失率及其12倍，不计算扩张或复利。"
+      },
+      {
+        "quote": "Lowering early-life churn to 3% lets the team raise renewal pricing by 10% without hurting retention",
+        "problem": "无证据因果与价格弹性保证；末例还声称工具判断买方参考价，两工具均无该能力。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Churn is the rate at which customers or recurring revenue are lost, measured either as logo churn (customer count) or revenue churn (cash collected).",
+        "newText": "Churn measures customer or recurring-revenue loss over a stated period. Logo churn = customers lost / customers at period start. Gross revenue churn = churned and contracted recurring revenue / starting recurring revenue for the same cohort, excluding expansion and new business. Cash collected is a separate measure."
+      },
+      {
+        "oldText": "High logo churn means each sale must cover fewer renewals, so you may need stronger annual commitment incentives or higher renewal pricing. High revenue churn means expansion motions are inconsistent, so you may need to revisit usage caps or annual discounts.",
+        "newText": "High logo churn indicates account losses; gross revenue churn measures lost recurring revenue and can also include contraction. Neither metric identifies the cause or proves that a discount, price increase, or usage cap will improve retention. Investigate cohort and cancellation evidence before choosing a response."
+      },
+      {
+        "oldText": "Use the [Churn Impact Calculator](/saas-pricing/churn-impact-calculator/) to quantify how a delta in churn moves recurring revenue and expansion goals. Pair that with the [Pricing Increase Impact Calculator](/saas-pricing/pricing-increase-impact-calculator/) so you understand how a higher renewal price affects churn risk.",
+        "newText": "The Churn Impact Calculator multiplies supplied MRR by monthly revenue churn and multiplies that loss by 12; it does not compound losses or model expansion. The Pricing Increase Impact Calculator compares revenue using a supplied customer-loss assumption, not a predicted churn response or buyer reference price."
+      },
+      {
+        "oldText": "Model how pricing changes and renewals respond to different churn assumptions.",
+        "newText": "Compare before-and-after revenue at an assumed price increase and customer churn rate; the tool does not predict renewal behavior."
+      },
+      {
+        "oldText": "Suppose a SaaS business has 5% monthly logo churn and 6% monthly revenue churn. Lowering early-life churn to 3% lets the team raise renewal pricing by 10% without hurting retention, but only if the renewal pricing is tied to a renewed value metric and the buyer sees a clear annual commitment path. The team uses the [Churn Impact Calculator](/saas-pricing/churn-impact-calculator/) to forecast the revenue lift and the [Pricing Increase Impact Calculator](/saas-pricing/pricing-increase-impact-calculator/) to model whether renewal pricing will still land inside the buyer’s reference price. The combined insight keeps the churn story tied to real pricing motion instead of abstract KPI chasing.",
+        "newText": "Lower measured churn does not establish room for a price increase. Compare supplied revenue and customer-loss scenarios separately, and validate price sensitivity using customer evidence rather than inferring it from churn alone."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical cohort starts with 100 accounts and $10,000 MRR. Five accounts cancel, removing $600 MRR; another account contracts by $100. Logo churn is 5 / 100 = 5%; gross revenue churn is ($600 + $100) / $10,000 = 7%. Cash receipts do not enter either formula. At $10,000 MRR and 7% monthly revenue churn, the Churn Impact Calculator returns $700 monthly loss and $8,400 annualized loss, without compounding. In a separate uniform-price scenario, 100 customers pay $100 each. A 10% increase and an assumed 5% customer loss give 95 × $110 = $10,450, versus $10,000 before. The assumption does not prove that the increase will cause only 5% churn.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "d9aac601133561039e9a8455acfe7491ec1b3b83539819d88406c4f35054fe13",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "egress",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\egress.md",
+    "userTask": "按出站方向和地区费用核算传输成本，避免把存储或回源重复算进来。",
+    "distinctFrom": [
+      {
+        "slug": "bandwidth",
+        "responsibility": "区分速率与传输量；本页限定出站计费方向。"
+      },
+      {
+        "slug": "cdn",
+        "responsibility": "负责缓存与源站链路。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to check whether delivered traffic still\nclears margin once real egress exposure is included.",
+        "problem": "Bandwidth工具只按一个costPerGb和固定成本求目标收入，无实际售价、地区或请求输入，不能直接验证现售毛利。sources存在同类表述。"
+      },
+      {
+        "quote": "Egress is outbound data transfer from your infrastructure to the public internet or customer networks.",
+        "problem": "定义范围过窄；供应商也可能对跨区、跨可用区等出站链路收费，应按账单边界界定，而非仅公网或客户网络。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Egress is outbound data transfer from your infrastructure to the public internet or customer networks.",
+        "newText": "Egress is data leaving a defined service, network, or region. Billable egress may include internet, cross-region, or other transfer paths depending on the provider; identify the charged boundary and rate for each path."
+      },
+      {
+        "oldText": "Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to check whether delivered traffic still\nclears margin once real egress exposure is included.",
+        "newText": "Prepare a weighted egress cost per GB from non-overlapping invoice lines, then use the Bandwidth Cost Calculator to derive required revenue at a target margin. It does not ingest regional rates or actual selling prices. Compare actual revenue with modeled cost separately."
+      },
+      {
+        "oldText": "Use it to test whether current bandwidth pricing still protects margin after real egress exposure is included.",
+        "newText": "Derive target-margin revenue from externally prepared monthly GB, blended egress cost per GB, and fixed cost. Check actual-price margin separately."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical service transfers 800 GB on a $0.04/GB path and 200 GB on a $0.10/GB path. Assume charges are distinct and no request or storage fees are included. Egress cost is 800 × $0.04 + 200 × $0.10 = $52. The weighted rate is $52 / 1,000 = $0.052/GB. With $8 fixed delivery cost and a 70% margin target, the Bandwidth Cost Calculator returns $60 monthly cost and $200 required revenue. At an actual $150 selling price, margin is ($150 − $60) / $150 = 60%, calculated separately. The tool's target-margin output does not prove that the existing $150 price meets 70%.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "20f4043f8a5b24b86da34b729140f95ec50f6b1a4d9ed972c3a60a0d1cb5cc6f",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "feature-gating",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\feature-gating.md",
+    "userTask": "定义按套餐限制的功能权益，并以独立客户证据验证门槛效果。",
+    "distinctFrom": [
+      {
+        "slug": "packaging",
+        "responsibility": "负责整体权益组合；本页只解释功能访问门槛。"
+      },
+      {
+        "slug": "included-usage",
+        "responsibility": "负责数量配额，不是功能权限。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Use it to see whether the package structure still creates a coherent path from entry plan to higher-value tiers.",
+        "problem": "sources误称Tier Optimizer验证升级路径；其307-326只有ARPA、客户占比和价格倍数，无功能、升级或转化输入。"
+      },
+      {
+        "quote": "Use the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) to test whether the gated structure still\ncreates a logical upgrade path.",
+        "problem": "正文同样误述工具能力；Usage-Based也只算成本底价，不比较功能权益与用量模型的客户接受度。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Use it to see whether the package structure still creates a coherent path from entry plan to higher-value tiers.",
+        "newText": "Back-solve three plan prices from target ARPA, assumed plan shares, and price multipliers. It does not evaluate feature gates, conversion, or upgrade behavior."
+      },
+      {
+        "oldText": "Use the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) to test whether the gated structure still\ncreates a logical upgrade path. If the business is debating whether value should be captured through feature access or\nthrough usage, compare the logic with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/)\nand the broader [Pricing Tier Design](/guides/pricing-tier-design/) guide.",
+        "newText": "Define feature entitlements and validate customer demand outside the calculators. The Pricing Tier Optimizer derives prices from target ARPA, assumed shares, and multipliers; it does not choose gates or predict conversion. The Usage-Based Pricing Calculator derives a cost-based unit floor. Use observed customer outcomes and the Pricing Tier Design guide to assess the gate itself."
+      }
+    ],
+    "exampleMarkdown": "## Boundary example\n\nIn this hypothetical three-plan package, Basic includes exports, Pro adds audit history, and Enterprise adds organization controls. Assume customer shares of 50%, 40%, and 10%, price multipliers of 1, 2, and 5, and target monthly ARPA $90. The Pricing Tier Optimizer uses a weighted multiplier of 0.50 + 0.40 × 2 + 0.10 × 5 = 1.80. Prices are $50, $100, and $250; implied ARPA is $25 + $40 + $25 = $90. Moving exports behind the Pro gate leaves these outputs unchanged if the inputs stay fixed. The tool has no feature or conversion input, so identical arithmetic does not establish that either gate is acceptable to buyers.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "30fdeef87d6e4eea8dd8190c5d5986e39d48bcf6f9e047cf46820875a8c6c6fa",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "gb-month",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\gb-month.md",
+    "userTask": "用时间加权平均计算GB-month，并把存储、请求和检索成本分开。",
+    "distinctFrom": [
+      {
+        "slug": "bandwidth",
+        "responsibility": "负责网络传输；本页负责存储占用时间。"
+      },
+      {
+        "slug": "price-per-gb-month-explained",
+        "responsibility": "指南负责费率发布决策。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Break apart storage, request, retrieval, and overhead before trusting a simple average.",
+        "problem": "sources夸大Storage工具能力；328-345只有存储、请求、固定成本和目标毛利，无检索、复制输入，也不输出成本拆分。"
+      },
+      {
+        "quote": "split average storage from request-heavy activity, retrieval-sensitive usage,\r\nand replication overhead.",
+        "problem": "正文同类误述；Price Per GB-Month没有请求项。单位定义缺少GB/GiB、月长和采样约定。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Break apart storage, request, retrieval, and overhead before trusting a simple average.",
+        "newText": "Estimate combined storage, request, and fixed cost from supplied inputs. Prepare retrieval and replication adjustments externally; the tool does not output a component breakdown."
+      },
+      {
+        "oldText": "Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) to\r\nsplit average storage from request-heavy activity, retrieval-sensitive usage,\r\nand replication overhead. That tells you whether stored volume is really the\r\nmain cost driver or only one part of a more complex model.",
+        "newText": "Calculate time-weighted average stored GB externally, specifying GB versus GiB and the billing-period convention. The Storage Cost Calculator totals supplied storage, request, and fixed costs. It has no retrieval or replication fields; allocate those charges outside the tool without duplicate counting."
+      },
+      {
+        "oldText": "to translate the cost base into a buyer-facing rate.",
+        "newText": "to derive a storage-only target-margin rate from average GB, storage cost per GB-month, and fixed cost. It has no request-cost input and does not represent the full workload bill."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nIn this hypothetical 30-day month, an account stores 100 decimal GB for 10 days and 400 GB for 20 days. Average storage is (100 × 10 + 400 × 20) / 30 = 300 GB, representing 300 GB-month. At $0.02/GB-month, storage cost is $6. One million requests at $0.01 per 10,000 cost $1. With $3 fixed delivery cost, the Storage Cost Calculator totals $10; at 75% target margin, required revenue is $40 and effective price is $40 / 300 = $0.13333 per GB. The Price Per GB-Month Calculator with the same storage and fixed inputs gives $9 / 0.25 = $36 because it excludes requests. No retrieval or replication charges are assumed.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "9c1f2b216b607cb0bd4e2ab6383b34da76b96fdd9e487fb17169e080e553947f",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "grandfathering",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\grandfathering.md",
+    "userTask": "定义保留旧价的客户范围、期限和退出条件，比较迁移情景收入。",
+    "distinctFrom": [
+      {
+        "slug": "billing-cycle",
+        "responsibility": "定义开票周期；本页定义旧价资格。"
+      },
+      {
+        "slug": "price-increase",
+        "responsibility": "负责涨幅；本页负责适用客户与时点。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Use it to estimate whether a full migration or a grandfathered rollout creates a safer commercial trade-off.",
+        "problem": "工具无旧价资格、分批日程或合同字段，只比较单一同价群体静态收入，不能判断更安全。"
+      },
+      {
+        "quote": "[Churn Impact Calculator](/saas-pricing/churn-impact-calculator/) to estimate how much churn sensitivity the old\npricing is still offsetting.",
+        "problem": "工具不能估计旧价减少了多少流失，也不能诊断产品价值不足。"
+      },
+      {
+        "quote": "Treating grandfathering as a permanent loyalty benefit instead of a temporary transition policy.",
+        "problem": "永久保价可以是明确合同选择，并非定义错误；关键是范围、期限和成本。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Use it to estimate whether a full migration or a grandfathered rollout creates a safer commercial trade-off.",
+        "newText": "Compare one uniform-price cohort at supplied increase and churn assumptions. Model protected cohorts and rollout dates separately; the tool does not predict retention or policy safety."
+      },
+      {
+        "oldText": "Use the [Pricing Increase Impact Calculator](/saas-pricing/pricing-increase-impact-calculator/) to compare a full\nprice migration against a grandfathered path. Then use the\n[Churn Impact Calculator](/saas-pricing/churn-impact-calculator/) to estimate how much churn sensitivity the old\npricing is still offsetting.",
+        "newText": "Separate protected and migrating cohorts. The Pricing Increase Impact Calculator handles one supplied price change and assumed customer churn, not rollout schedules. Churn Impact annualizes a supplied MRR-loss rate; it cannot estimate retention caused by grandfathering."
+      },
+      {
+        "oldText": "If the numbers say grandfathering only works because the product still lacks a clear value case, the problem is bigger\nthan price timing.",
+        "newText": "Revenue scenarios do not identify whether product value or price timing caused behavior. Use contract evidence and customer research."
+      },
+      {
+        "oldText": "Treating grandfathering as a permanent loyalty benefit instead of a temporary transition policy.",
+        "newText": "Leaving eligibility, duration, renewal rules, and exit conditions undefined, whether the policy is temporary or permanent."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical business has 100 customers paying $100 monthly. Fifty retain that price until renewal; fifty migrate now to $120. Assume no losses among the protected fifty and 10% churn among the migrating fifty. Protected revenue is 50 × $100 = $5,000. Migrated revenue is 45 × $120 = $5,400. Total is $10,400, versus $10,000 before. Run only the migrating cohort through the Pricing Increase Impact Calculator: 50 customers, $100 current price, 20% increase, 10% assumed churn. Add the protected cohort externally. This one-period result does not predict churn or value later renewals, support costs, or a permanent legacy-price promise.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "69e1a91912ad2185f9268f2d0ca3c7b5a100e199c2d4e4c92dea60e573c005ba",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "gross-margin",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\gross-margin.md",
+    "userTask": "按收入与COGS计算毛利率，区分目标底价、实际售价和加价率。",
+    "distinctFrom": [
+      {
+        "slug": "unit-cost",
+        "responsibility": "负责单位成本分摊；本页负责收入分母的毛利率。"
+      },
+      {
+        "slug": "cogs",
+        "responsibility": "负责成本范围，本页负责比率与价格关系。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Test whether a candidate unit price still holds the target gross margin under realistic usage assumptions.",
+        "problem": "Usage-Based没有候选售价输入，而是根据成本和目标毛利反推售价；其回显目标毛利不构成对候选价格的验证。"
+      },
+      {
+        "quote": "to test whether expected\nrevenue and usage produce an acceptable margin.",
+        "problem": "正文同样颠倒输入输出；API Pricing也没有现售价格。Annual Discount无COGS输入，不能计算折扣后毛利。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Test whether a candidate unit price still holds the target gross margin under realistic usage assumptions.",
+        "newText": "Derive required unit price from usage, unit cost, fixed delivery cost, and a supplied margin target. Check a candidate selling price separately using (revenue − COGS) / revenue."
+      },
+      {
+        "oldText": "Start with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to test whether expected\nrevenue and usage produce an acceptable margin. If the question is about annual contract structure, the\n[Annual Discount Calculator](/saas-pricing/annual-discount-calculator/) helps show how a discount changes realized\nrevenue. For API-heavy products, the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) can expose whether\nusage and cost assumptions are strong enough to support the listed price.",
+        "newText": "Gross margin = (revenue − COGS) / revenue; it is undefined at zero revenue. The Usage-Based and API Pricing calculators derive required prices from cost and a target margin, without accepting a listed selling price. Compare actual revenue with modeled COGS separately. The Annual Discount Calculator gives discounted price and savings, not gross margin; bring matching annual COGS to that comparison. Include only delivery COGS in a gross-margin model; broader overhead produces a different planning margin."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical service delivers 1,000 units monthly at $0.20 variable COGS per unit plus $100 fixed delivery COGS. Total COGS is $300. At a 70% margin target, the Usage-Based Pricing Calculator derives revenue $300 / 0.30 = $1,000 and unit price $1. If an actual discount lowers revenue to $800, gross profit is $500 and actual gross margin is $500 / $800 = 62.5%, calculated outside the tool. A 70% markup on $300 cost instead gives revenue $510 and margin $210 / $510 = 41.18%. Markup uses cost as its denominator; gross margin uses revenue.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "645c1413dfde5da170e673ab7cf020c740b034baa8ed73936b57617e63cddaf4",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "included-usage",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\included-usage.md",
+    "userTask": "明确配额、重置与超额边界，计算配额内外账单及成本覆盖。",
+    "distinctFrom": [
+      {
+        "slug": "overage",
+        "responsibility": "负责超额后的计费；本页负责基础费包含量。"
+      },
+      {
+        "slug": "usage-based-pricing",
+        "responsibility": "负责消费计费模型总览。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "your base fee and target margin can support an allowance at all.",
+        "problem": "Usage-Based只有用量、单位成本、固定成本、目标毛利，无基础费或包含量；Tiered能算给定配额账单，但无成本和优化器。"
+      },
+      {
+        "quote": "Model where included usage should end and overage tiers should begin.",
+        "problem": "sources把给定参数算账误述为选择最佳边界。"
+      },
+      {
+        "quote": "would likely bury the real cost of heavy usage inside a base fee that no longer protects margin.",
+        "problem": "例子没有单位成本、固定成本或超额费率，仅凭配额变大不能推断毛利不足。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Start with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to understand whether\nyour base fee and target margin can support an allowance at all. Then use the\n[Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to test how much usage should be\nincluded before a customer moves into overage tiers. The point is not only to find a number. It is to see whether the\nmodel still feels forecastable once the buyer moves beyond the entry allowance.",
+        "newText": "The Usage-Based Pricing Calculator derives a cost-based unit price without a base-fee or allowance input. Use the Tiered Usage Pricing Calculator to compute bills for chosen base fees, included units, and paid-band widths. It does not choose an optimal allowance or calculate COGS. Compare bills with delivery costs externally, and specify reset timing, pooling, and unused-unit expiry."
+      },
+      {
+        "oldText": "Model where included usage should end and overage tiers should begin.",
+        "newText": "Calculate bills for supplied included units and graduated paid bands. Select allowance boundaries from usage evidence and check costs separately."
+      },
+      {
+        "oldText": "would likely bury the real cost of heavy usage inside a base fee that no longer protects margin.",
+        "newText": "would change the bill distribution, but its margin effect depends on delivery cost and overage rates rather than the allowance alone."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical monthly plan costs $100 and includes 1,000 tasks, resetting monthly without rollover. All further tasks cost $0.20 each. Enter a paid first-band width of 1,000 and set all three paid rates to $0.20 in the Tiered Usage Pricing Calculator. At 999, 1,000, and 1,001 tasks, bills are $100, $100, and $100.20. At 1,500 tasks, overage is 500 tasks and the bill is $200. Assume variable delivery COGS $0.04 per task plus $20 fixed COGS. At 1,500 tasks, cost is $80 and margin is ($200 − $80) / $200 = 60%. That margin calculation is external: the tiered tool has no cost input.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "51aa30e10a417aa5128711f20f65eae1e1de587d302b958552d4ad7b6eb69097",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "ltv",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\ltv.md",
+    "userTask": "在同群、月度流失及毛利假设下估算生命周期毛利，解释零流失边界。",
+    "distinctFrom": [
+      {
+        "slug": "cac-payback",
+        "responsibility": "负责回收时间；本页负责长期毛利估计。"
+      },
+      {
+        "slug": "cac",
+        "responsibility": "获客成本不属于本工具LTV扣减项。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "LTV is the expected gross profit from a customer over their lifetime, based on revenue per account, churn, and margin.",
+        "problem": "未给出工具使用的ARPA×毛利率/月流失率及恒定假设。"
+      },
+      {
+        "quote": "Use the [LTV Calculator](/saas-pricing/ltv-calculator/) to rebuild the revenue, margin, and churn assumptions.",
+        "problem": "工具240-251接受假设，不重建假设；无扩张、爬坡、折现或非恒定留存。零流失返回无有限估计。"
+      },
+      {
+        "quote": "cost the model can support.",
+        "problem": "Break Even CAC仅用目标月数乘月毛利，未按生存概率调整CAC输出。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "LTV is the expected gross profit from a customer over their lifetime, based on revenue per account, churn, and margin.",
+        "newText": "LTV here estimates lifetime gross profit per customer before CAC. The calculator uses monthly ARPA × gross margin as a decimal / monthly customer churn as a decimal. It assumes constant ARPA, margin, and churn, without expansion, discounting, or ramp. Zero churn has no finite estimate."
+      },
+      {
+        "oldText": "Use the [LTV Calculator](/saas-pricing/ltv-calculator/) to rebuild the revenue, margin, and churn assumptions.",
+        "newText": "Use the LTV Calculator to apply externally validated, matching monthly ARPA, gross margin, and customer-churn assumptions. It does not infer them from cohorts or fit a changing retention curve."
+      },
+      {
+        "oldText": "cost the model can support.",
+        "newText": "cost is implied by a target payback window. Its CAC output is monthly gross profit × target months; churn affects its separate LTV and LTV:CAC outputs."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical segment has monthly ARPA $100, 80% gross margin, and constant 2% monthly customer churn. Monthly gross profit is $80. The LTV Calculator gives average lifetime 1 / 0.02 = 50 months and LTV $80 / 0.02 = $4,000 before CAC. Holding other assumptions fixed at 4% churn gives 25 months and $2,000 LTV. These are constant-rate scenarios, not a fitted cohort forecast. At zero churn, the calculator reports no finite estimate rather than zero LTV. A 12-month target in the Break Even CAC Calculator gives $80 × 12 = $960 regardless of churn; it is not a survival-adjusted budget.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "dbf0c056a7007147dd0a8c9be4b84f867f73b9633393539c27808d407a0f2d22",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "minimum-commitment",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\minimum-commitment.md",
+    "userTask": "区分可抵扣最低消费与叠加基础费，明确承诺期和消耗规则。",
+    "distinctFrom": [
+      {
+        "slug": "included-usage",
+        "responsibility": "负责单位配额，不是金额承诺。"
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "responsibility": "指南负责结构选择，本页负责定义及算式。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "A minimum commitment is a contractual floor on monthly or annual spend, usually\r\npaired with a variable pricing model or a base platform fee.",
+        "problem": "未区分抵扣式max(commitment, usage charge)与基础费+用量，两者账单不同。"
+      },
+      {
+        "quote": "API offer may need a floor because burst behavior, fixed cost, or packaging\r\ncomplexity makes a pure variable rate too fragile.",
+        "problem": "API工具无突发、承诺或基础费字段；Storage无支持工作量，只能用外部成本假设求场景底价。"
+      },
+      {
+        "quote": "If the commitment is the only reason the model looks healthy, the underlying\r\npricing structure may still need work.",
+        "problem": "最低消费本可承担固定成本，纯用量项不盈利不自动构成缺陷。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "A minimum commitment is a contractual floor on monthly or annual spend, usually\r\npaired with a variable pricing model or a base platform fee.",
+        "newText": "A minimum commitment is a contractual spend floor for a defined period. If fully creditable against usage, bill = max(commitment, metered charge). An additive platform fee instead gives fee + metered charge. Specify credit eligibility, expiry, rollover, and settlement rules."
+      },
+      {
+        "oldText": "Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) when an\r\nAPI offer may need a floor because burst behavior, fixed cost, or packaging\r\ncomplexity makes a pure variable rate too fragile. Use the\r\n[Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) when storage\r\npricing looks too dependent on a low variable rate that may not recover support\r\nand platform cost across smaller accounts.",
+        "newText": "Use the API Pricing or Storage Cost calculator to derive required revenue from supplied monthly delivery costs. Neither models a creditable commitment or settlement schedule. Prepare burst and support costs externally, then compare required revenue with the complete contract bill at low, normal, and high usage."
+      },
+      {
+        "oldText": "If the commitment is the only reason the model looks healthy, the underlying\r\npricing structure may still need work.",
+        "newText": "A commitment can intentionally recover fixed cost. Judge the complete bill against delivery cost across usage scenarios rather than requiring the variable charge alone to recover every cost."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical contract has a $500 monthly commitment, fully creditable against calls at $0.01 each, without rollover. At 30,000 calls, metered charge is $300 and the invoice is max($500, $300) = $500; $200 of commitment is unused. At 80,000 calls, the invoice is $800. An additive $500 platform fee would instead produce $800 and $1,300 bills. Assume variable delivery cost $0.002 per call plus $100 fixed cost. Costs are $160 and $260, so creditable-commitment margins are 68% and 67.5%. The API Pricing Calculator can derive target revenue, but the max rule and actual margins are external calculations. These monthly rules do not describe annual pooled settlement.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "dd3b3b6fa7949cc5101a6b33f9bdde42748e0e8069c7a0110f4dd63daf1bc5bf",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "overage",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\overage.md",
+    "userTask": "按明确的包含量、费率和计费粒度复算超额账单，并与限流规则分开。",
+    "distinctFrom": [
+      {
+        "slug": "included-usage",
+        "responsibility": "负责免费增量收费前的配额。"
+      },
+      {
+        "slug": "rate-limit",
+        "responsibility": "负责吞吐拦截，付超额费不自动解除限流。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Use it to test whether the threshold, post-threshold rate, and paid escalation path stay understandable once customers move beyond included usage.",
+        "problem": "阶梯工具109-129仅计算基础费+包含量后3段累进收费，无用户理解、升级或成本模型。"
+      },
+      {
+        "quote": "That helps test whether the overage path still protects margin once heavier technical behavior appears.",
+        "problem": "API Pricing只求成本底价，无包含量、现售超额价或分段输入，不能直接检查完整超额结构毛利。"
+      },
+      {
+        "quote": "charges per 10,000 requests after that.",
+        "problem": "例子缺少费率和是否按整块向上取整；工具按连续单位分段，不实现块计费取整。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Use it to test whether the threshold, post-threshold rate, and paid escalation path stay understandable once customers move beyond included usage.",
+        "newText": "Compute bills for supplied base fee, included units, and three graduated paid bands. It does not assess understandability, upgrades, costs, or margin."
+      },
+      {
+        "oldText": "Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to test where included usage\r\nshould end and what the paid escalation path looks like after that point. The goal is not only to find a rate. It is to\r\nsee whether the threshold and the post-threshold logic still feel understandable when a normal customer turns into a\r\nheavy customer.",
+        "newText": "Use the Tiered Usage Pricing Calculator to calculate bills at chosen allowance and band boundaries. tier1Units and tier2Units are paid-band widths after subtracting included usage. Earlier units retain their rates. The tool neither chooses boundaries nor models volume repricing, block rounding, conversion, or margin."
+      },
+      {
+        "oldText": "That helps test whether the overage path still protects margin once heavier technical behavior appears.",
+        "newText": "It derives required revenue from supplied call volume and costs, without allowance or overage-rate inputs. Compare the actual tiered bill with total delivery cost separately to calculate margin."
+      },
+      {
+        "oldText": "Use it when overage depends on heavier API traffic and the business needs to verify margin protection without hiding the paid path.",
+        "newText": "Derive a cost-based revenue floor for each API-volume scenario. It does not calculate an allowance-and-overage bill or its actual margin."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical plan has a $50 base fee including 1,000 requests. The next 2,000 requests cost $0.02 each, the following 3,000 cost $0.015, and the remainder cost $0.01. Usage is 7,000 requests. The Tiered Usage Pricing Calculator subtracts 1,000 included requests, leaving 6,000 overage units. Charges are 2,000 × $0.02 + 3,000 × $0.015 + 1,000 × $0.01 = $95; total bill is $145. The first two paid bands are widths, not cumulative thresholds. Repricing all 6,000 units at $0.01 would instead produce $110 including the base fee; that volume-pricing rule is not this tool's algorithm. No block rounding or cost model is assumed.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "6cc8de869664ee90e2a469f2a7683e632b7467698a26e27453cd30ef5f2f1d56",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "packaging",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\packaging.md",
+    "userTask": "定义各套餐的权益、限额和服务组合，分清套餐结构与单价、单位。",
+    "distinctFrom": [
+      {
+        "slug": "feature-gating",
+        "responsibility": "只解释功能访问限制。"
+      },
+      {
+        "slug": "pricing-metric",
+        "responsibility": "只解释计费单位；本页负责完整可购组合。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Packaging often moves revenue more than price changes.",
+        "problem": "未经证据支持的普遍比较因果，应改为待验证的套餐影响。"
+      },
+      {
+        "quote": "Keep core plans to three unless there is strong justification.",
+        "problem": "把三档启发式写成默认规范，全文无用户选择证据；Tier Optimizer虽固定三档也不能证明三档最优，且无转化或成本输入。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Packaging often moves revenue more than price changes.",
+        "newText": "Packaging can change plan mix, conversion, and retention, but its revenue effect relative to a price change requires customer evidence or a controlled comparison."
+      },
+      {
+        "oldText": "Keep core plans to three unless there is strong justification.",
+        "newText": "Use only as many plans as distinct buyer needs justify. Three plans are a design option, not an established optimum; the Pricing Tier Optimizer assumes three tiers and supplied shares rather than predicting conversion or choosing the plan count."
+      }
+    ],
+    "exampleMarkdown": "## Boundary example\n\nIn this hypothetical package, Basic includes one workspace and exports, Pro adds ten workspaces and audit history, and Enterprise adds organization controls. Assume 100 paying accounts split 50/40/10 across the plans. At $50/$100/$250 monthly, revenue is 50 × $50 + 40 × $100 + 10 × $250 = $9,000, or $90 ARPA. These match the Pricing Tier Optimizer with target ARPA $90 and multipliers 2 and 5. If observed shares later become 70/25/5 at unchanged prices, revenue is $3,500 + $2,500 + $1,250 = $7,250, or $72.50 ARPA. The first result depended on assumed shares. It did not establish that the feature bundle would create those shares or that three plans were optimal.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "8f55353d16a9db4762e52274c756f7e2eb9e5af1ce81075ecfabfe112210e120",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "pricing-metric",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\pricing-metric.md",
+    "userTask": "选择并明确发票计费单位、计数规则和成本口径，区分客户价值与收费单位。",
+    "distinctFrom": [
+      {
+        "slug": "value-metric",
+        "responsibility": "负责客户价值信号；本页负责实际被收费的单位。"
+      },
+      {
+        "slug": "packaging",
+        "responsibility": "负责权益组合与限额。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "candidate metric can support target margin and tier design at different levels of usage.",
+        "problem": "Usage-Based只算指定单位下目标毛利底价，没有套餐档位、包含量、转化或价值适配模型。API Pricing也不能验证单位是否好卖。"
+      },
+      {
+        "quote": "active\nworkflows because the buyer can understand and forecast that number more easily.",
+        "problem": "例子断言可预测但没给active的窗口和去重规则，也没有账单复算；计数差异才是本页独有任务。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Use the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) when you want to test whether a\ncandidate metric can support target margin and tier design at different levels of usage. If the commercial model depends\non API demand, the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) helps you see whether the metric still\nworks once technical cost and traffic assumptions are added.",
+        "newText": "Define the billing unit, counting window, exclusions, and matching cost allocation first. The Usage-Based Pricing Calculator derives a unit price from supplied volume, costs, and target margin; the API Pricing Calculator does the same using calls and cost per 1,000 calls. Neither chooses a metric, designs tiers, or tests buyer acceptance. Validate those questions using metering records and customer evidence."
+      },
+      {
+        "oldText": "active\nworkflows because the buyer can understand and forecast that number more easily.",
+        "newText": "monthly active workflows, defined here as distinct workflow IDs with at least one successful run during the billing month. This rule is measurable; whether buyers can forecast it more easily still requires evidence."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical workflow service charges $2 per distinct workflow with at least one successful run in the calendar month. An account has 40 configured workflows; 25 run successfully, five of those run repeatedly, and the other 15 never succeed. Billable count is 25, not 40 and not the total number of runs. The bill is 25 × $2 = $50. Assume variable delivery cost allocated to those billable workflows is $0.40 each and fixed delivery cost is $10. At a 60% margin target, the Usage-Based Pricing Calculator derives ($0.40 + $10 / 25) / 0.40 = $2 per workflow. The count and cost allocation were external inputs; reaching that target does not establish customer value or predict conversion.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "4bb4e98376c12ffe2fc3aa8607627d9197eac82e209200cda64d7bce1cb4e5a2",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "rate-card",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\rate-card.md",
+    "userTask": "把费率表中的单位、阶梯算法、版本和折扣规则转成可复算报价。",
+    "distinctFrom": [
+      {
+        "slug": "pricing-metric",
+        "responsibility": "负责计费单位；本页负责单位对应费率与适用规则。"
+      },
+      {
+        "slug": "rate-card-quoting",
+        "responsibility": "指南负责报价审批流程。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "A rate card solves consistency.",
+        "problem": "费率表本身不保证一致性；版本、生效日期、币种、区间算法和例外审批均需明示。"
+      },
+      {
+        "quote": "A rate card is a structured list of unit prices for usage, add-ons, and services used in quoting and contracts.",
+        "problem": "定义仅为价格列表，没有价格适用条件，也没有数值例子说明累进与整量折扣。核对calculators.ts：只有Tiered可算3段累进，没有完整报价、税或折扣审批模型。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "A rate card solves consistency.",
+        "newText": "A rate card supports consistency when quotes use the same approved version and application rules. Record currency, unit, billing period, effective date, tier algorithm, minimums, and discount eligibility."
+      },
+      {
+        "oldText": "A rate card is a structured list of unit prices for usage, add-ons, and services used in quoting and contracts.",
+        "newText": "A rate card lists prices and the conditions under which each applies. State whether rates are per unit or per block and whether tiers are graduated or volume-based. The Tiered Usage Pricing Calculator handles supplied graduated bands only; taxes, discount approvals, and quote version control remain outside it."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical USD monthly rate card takes effect on January 1. It charges $0.10 each for the first 1,000 units and $0.08 for subsequent units, using graduated pricing with no base fee or allowance. At 1,500 units, list charge is 1,000 × $0.10 + 500 × $0.08 = $140. A separately approved 10% discount on usage yields $126. Set tier1Units to 1,000, tier1PricePerUnit to $0.10, and later rates to $0.08 in the Tiered Usage Pricing Calculator to reproduce the $140 list bill; apply the discount externally. Volume pricing at $0.08 on all units would yield $120 before discount, a different rule. Taxes are excluded. A quote must identify the applicable version and discount scope to be reproducible.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "a3026f2d63ad23a6f6a292360c22cf71d72f60f33f07cebd2a83b756b0765d6a",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "rate-limit",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\rate-limit.md",
+    "userTask": "明确吞吐窗口、作用范围、超限动作和重试计费，区分吞吐与月账单。",
+    "distinctFrom": [
+      {
+        "slug": "api-call",
+        "responsibility": "负责计费事件；本页负责单位时间允许量。"
+      },
+      {
+        "slug": "overage",
+        "responsibility": "负责超额费用，不代表允许突破速率上限。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Compare normal and burst traffic so the fairness rule and upgrade path remain commercially honest.",
+        "problem": "API Pricing无时间窗口、峰值、并发或限流算法输入；月用量相同时无法区分平稳与突发流量。"
+      },
+      {
+        "quote": "burst-heavy scenarios. If economics or service posture shift sharply near the\r\ncap, the problem is not only whether the limit is high enough.",
+        "problem": "工具不能模拟接近吞吐上限的服务质量或成本跃迁；须外部测量后更新成本输入。"
+      },
+      {
+        "quote": "so it can stay mostly internal.",
+        "problem": "示例把低频触发当作隐藏限制理由；实际执行的上限及超限动作仍应有文档，避免生产集成无法预判。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Compare normal and burst traffic so the fairness rule and upgrade path remain commercially honest.",
+        "newText": "Calculate target-margin prices from externally measured monthly call volumes and costs. It does not simulate burst throughput, throttling, fairness, or upgrades."
+      },
+      {
+        "oldText": "Then run the\r\n[API Pricing Calculator](/saas-pricing/api-pricing-calculator/) with normal and\r\nburst-heavy scenarios. If economics or service posture shift sharply near the\r\ncap, the problem is not only whether the limit is high enough. The problem is\r\nwhether the published package needs a clearer fairness rule.",
+        "newText": "Measure burst capacity, latency, and throttling outside the API Pricing Calculator. It only uses monthly call volume, cost per 1,000 calls, fixed cost, and target margin. Define the limit's window, scope, burst allowance, and rejected or queued behavior separately; use measured cost changes as new calculator inputs."
+      },
+      {
+        "oldText": "so it can stay mostly internal.",
+        "newText": "but its enforced value and over-limit behavior still need integration documentation, even if they are not prominent on the pricing page."
+      }
+    ],
+    "exampleMarkdown": "## Boundary example\n\nThis hypothetical API enforces a fixed-window limit of 100 accepted requests per API key per minute, with no queue or burst allowance. A key sends 120 requests in one window: 100 are accepted and 20 receive HTTP 429. Under an explicit policy, rejected requests are not billed. If all 20 retries succeed in the next window, total billable calls are 120. At $2 per 1,000 calls, charge is $0.24, not $0.28. Paying an overage fee does not override the limit. Two accounts can have the same monthly call count while producing different bursts; the API Pricing Calculator returns identical results at identical monthly volume and cost inputs because it has no rate-window model.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "f10baedced73453f7026a3c58b4cf64cddf7d1cbf5460f363764de48f3315d7a",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "seat-based-pricing",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\seat-based-pricing.md",
+    "userTask": "定义可计费座位口径和最低席位，并比较座位与用量账单。",
+    "distinctFrom": [
+      {
+        "slug": "arpa-per-seat",
+        "responsibility": "负责每座收入指标；本页负责收费规则。"
+      },
+      {
+        "slug": "usage-based-pricing",
+        "responsibility": "负责消费计费。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Use it to test whether seat pricing is still the right commercial anchor or whether the model is drifting toward usage logic.",
+        "problem": "Seat vs Usage仅算seats×seatPrice及monthlyUnits×unitPrice，无成本、价值、活跃定义、最低席位或转化数据。"
+      },
+      {
+        "quote": "to test whether the seat\nmodel still reflects customer value and delivery economics.",
+        "problem": "正文把买方账单比较当作供应方经济性判断，cheaperModel标识只表示买方成本较低。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Use it to test whether seat pricing is still the right commercial anchor or whether the model is drifting toward usage logic.",
+        "newText": "Compare a supplied seat bill with a supplied usage bill. It does not assess value, supplier cost, margin, minimum seats, or model fit."
+      },
+      {
+        "oldText": "Use the [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) to test whether the seat\nmodel still reflects customer value and delivery economics. If the comparison keeps favoring usage-based recovery, the\nproblem may be less about price level and more about model fit.",
+        "newText": "Use the Seat vs Usage Pricing Comparison to compare seats × seat price with usage units × unit price. Its cheaper-model result describes the buyer's bill, not the supplier's margin or customer value. Determine billable seats, minimums, and proration externally, and evaluate delivery cost and model fit separately."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical contract bills $20 per seat monthly with a ten-seat minimum. An account has six active users but only eight otherwise billable seats, so the contractual billable count is max(8, 10) = 10 and its seat bill is $200. A pure usage alternative charges $0.02 per task; 8,000 tasks cost $160. Enter 10 seats, $20 seat price, 8,000 units, and $0.02 unit price in the Seat vs Usage Pricing Comparison. It returns a $40 difference and Usage-based as cheaper. At 10,000 tasks the bills tie at $200. The minimum was applied outside the tool, and the cheaper buyer bill does not establish better supplier margin or a better value metric.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "c2f89779ebdb47b62d6b463e5d93fc4d575f971ae3be92de9c634a513c5ca1e8",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "time-to-value",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\time-to-value.md",
+    "userTask": "定义起点和首次有意义成果，测量TTV分布并避免由留存曲线推断因果。",
+    "distinctFrom": [
+      {
+        "slug": "activation",
+        "responsibility": "可能只是行为里程碑；本页要求有意义成果与耗时。"
+      },
+      {
+        "slug": "churn",
+        "responsibility": "负责客户或收入损失，不衡量到达价值所需时间。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "Use it to connect time to value shifts with early-life retention behavior instead of treating activation as an isolated KPI.",
+        "problem": "留存工具217-239仅按输入恒定月留存率的幂递推，没有TTV或观测数据输入，不能建立关联或因果。"
+      },
+      {
+        "quote": "Use the [Cohort Retention Curve Calculator](/saas-pricing/cohort-retention-curve-calculator/) to see how slower or\nfaster time to value shows up in early retention.",
+        "problem": "正文把假设递推当作TTV效果测量；Churn Impact只有MRR和收入流失率，也不能测量客户损失原因。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Use it to connect time to value shifts with early-life retention behavior instead of treating activation as an isolated KPI.",
+        "newText": "Project retention from a supplied constant monthly retention rate and cohort size. It has no TTV input and cannot establish TTV effects or causality."
+      },
+      {
+        "oldText": "Use the [Cohort Retention Curve Calculator](/saas-pricing/cohort-retention-curve-calculator/) to see how slower or\nfaster time to value shows up in early retention. Then use the\n[Churn Impact Calculator](/saas-pricing/churn-impact-calculator/) if a slower TTV is creating measurable downside in\ncustomer loss or renewal weakness.",
+        "newText": "Measure TTV from a defined start to a defined value event, stating the observation window and share that never reaches the event. The Cohort Retention Curve Calculator applies an assumed constant monthly retention rate; it does not measure or attribute TTV effects. Churn Impact translates a supplied revenue-churn rate into losses. Establish any TTV-retention relationship with observed cohorts or an experiment outside these tools."
+      }
+    ],
+    "exampleMarkdown": "## Boundary example\n\nIn this hypothetical cohort, TTV starts at account creation and ends at the first successful live workflow. Of 100 accounts, 80 reach that event within 14 days, with a three-day median among those 80; 20 do not reach it within the window. Report both 80% attainment and that conditional median. Separately, a 90% assumed monthly retention rate gives 100 × 0.90² = 81 users at month two and 100 × 0.90⁶ = 53.1441 expected users at month six in the Cohort Retention Curve Calculator. Changing observed median TTV from three to two days does not change those outputs unless the supplied retention assumption changes. The projection does not show that faster TTV caused retention to improve.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "de8d2bc3b51c3699b440fb667dd2c673b5daf1399246f0d15b8fcd1a3fd49c66",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "unit-cost",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\unit-cost.md",
+    "userTask": "区分边际单位成本和含固定分摊的平均单位成本，避免工具间重复分摊。",
+    "distinctFrom": [
+      {
+        "slug": "marginal-cost",
+        "responsibility": "负责增量成本；本页包括指定用量下平均分摊。"
+      },
+      {
+        "slug": "gross-margin",
+        "responsibility": "负责收入与成本的比率。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "It is the base economic input that tells you what one extra unit really costs before you decide what price\nfloor is safe.",
+        "problem": "把平均单位成本等同边际成本；后文允许固定分摊，与此定义冲突。"
+      },
+      {
+        "quote": "helps validate the underlying cost per job, call, or processing cycle.",
+        "problem": "Compute工具只有vCPU小时、内存GB小时、单价、固定成本及目标毛利；不接受job/call数量，不能直接输出每job成本。"
+      },
+      {
+        "quote": "Then plug those assumptions into the\n[Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/)",
+        "problem": "API Cost Estimator的costPerCall已包含固定成本；若整体作为unitCost又填同一固定成本，会重复分摊。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "It is the base economic input that tells you what one extra unit really costs before you decide what price\nfloor is safe.",
+        "newText": "State whether it is variable cost per unit or average cost including fixed delivery allocations. Average unit cost = total allocated cost / units at a stated volume; it need not equal the cost of one additional unit."
+      },
+      {
+        "oldText": "helps validate the underlying cost per job, call, or processing cycle.",
+        "newText": "totals supplied vCPU-hour, memory GB-hour, and fixed costs. Divide its monthly cost by an externally measured job or call count to obtain a per-job or per-call average; its effective vCPU-hour price is not a job-cost output."
+      },
+      {
+        "oldText": "Then plug those assumptions into the\n[Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/)",
+        "newText": "The API Cost Estimator's costPerCall already includes its fixed cost allocation. For the Usage-Based Pricing Calculator, pass variable unit cost and fixed cost separately, or pass an all-in average with fixed cost set to zero at the same volume; never count the allocation twice. Use that calculator"
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical API has 100,000 monthly calls, $0.30 infrastructure cost per 1,000, $0.20 vendor cost per 1,000, and $50 fixed delivery cost. The API Cost Estimator gives variable cost $50, total cost $100, and all-in average cost $0.001 per call. Variable cost per call is $0.0005. In the Usage-Based Pricing Calculator at 75% target margin, enter 100,000 units, $0.0005 variable unit cost, and $50 fixed cost: required revenue is $100 / 0.25 = $400 and price is $0.004 per call. Entering the $0.001 all-in average plus the same $50 fixed cost would incorrectly model $150 cost. The all-in average applies at this volume and is not the marginal cost of another call.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "d163b53638637d8dd03b4489450977d643b92d5b7bf4589e57f145b19e7b38df",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "usage-based-pricing",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\usage-based-pricing.md",
+    "userTask": "理解按消费计费模型，分步骤计算成本底价、真实账单和实际毛利。",
+    "distinctFrom": [
+      {
+        "slug": "included-usage",
+        "responsibility": "负责配额。"
+      },
+      {
+        "slug": "overage",
+        "responsibility": "负责超额算法；本页负责模型与计算顺序。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "the unit price still creates margin after included usage and overage are factored in.",
+        "problem": "Usage-Based没有包含量、超额费率或候选售价，输出是目标底价。"
+      },
+      {
+        "quote": "to validate that each plan’s included usage, tiers, and upgrade logic stay explainable as volume grows.",
+        "problem": "Tiered只算3段累进账单，无成本、升级、转化或理解度输入；sources有同类错误。"
+      },
+      {
+        "quote": "Suppose an analytics API charges $0.003 per call with the first 10,000 calls included and a higher overage rate thereafter.",
+        "problem": "未给基础费和所谓更高超额费率，无法复算。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Run the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) with both average and heavy cohorts to confirm\r\nthe unit price still creates margin after included usage and overage are factored in. Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/)\r\nto validate that each plan’s included usage, tiers, and upgrade logic stay explainable as volume grows.",
+        "newText": "Use the Usage-Based Pricing Calculator to derive a cost-based unit floor; it has no allowance, overage, or candidate-price input. Use the Tiered Usage Pricing Calculator to compute bills from a chosen base fee, allowance, and graduated rates. It has no COGS, margin, conversion, or upgrade model. Calculate actual margin as (bill − delivery cost) / bill separately."
+      },
+      {
+        "oldText": "Use it to verify that the chosen unit holds the target gross margin even when costs shift with usage.",
+        "newText": "Derive required unit price from supplied volume, costs, and target margin. It does not validate an existing allowance-and-overage tariff."
+      },
+      {
+        "oldText": "Confirm that the tier structure and overage paths remain explainable when the usage unit is fixed.",
+        "newText": "Compute graduated bills from supplied base fee, allowance, and paid-band widths. Assess understandability and margin separately."
+      },
+      {
+        "oldText": "Suppose an analytics API charges $0.003 per call with the first 10,000 calls included and a higher overage rate thereafter.",
+        "newText": "Suppose a hypothetical analytics API charges $100 monthly including 10,000 calls, then $0.003 per additional call across all paid bands. Assume delivery COGS of $0.0005 per total call plus $20 monthly."
+      }
+    ],
+    "exampleMarkdown": "## Worked example\n\nThis hypothetical API plan costs $100 monthly including 10,000 calls, then $0.003 per extra call. COGS is $0.0005 per total call plus $20 monthly. At 10,000 calls, bill is $100, cost $25, and margin 75%. At 100,000 calls, bill is $100 + 90,000 × $0.003 = $370; cost is $70; margin is $300 / $370 = 81.08%. Set all paid rates to $0.003 in the Tiered Usage Pricing Calculator to reproduce the bills; calculate costs and margins separately. At 100,000 units and an 80% target, the Usage-Based Pricing Calculator derives an all-units floor of ($0.0005 + $20 / 100,000) / 0.20 = $0.0035, not an overage rate for this hybrid plan.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "fa8f29ec3ca04f973a512406d39e1c684fa1bc941b68791df94ab1bc45efcf11",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  },
+  {
+    "slug": "value-metric",
+    "path": "E:\\www\\www.pricingnest.com\\src\\content\\glossary\\value-metric.md",
+    "userTask": "区分客户成果与计费单位，判断计数是否随成果而非内部活动增长。",
+    "distinctFrom": [
+      {
+        "slug": "pricing-metric",
+        "responsibility": "负责收费单位；本页负责价值关联。"
+      },
+      {
+        "slug": "packaging",
+        "responsibility": "负责套餐权益。"
+      }
+    ],
+    "findings": [
+      {
+        "quote": "you want to price on can support margin and predictable packaging.",
+        "problem": "Usage-Based无需求、价值、套餐或转化输入；API Pricing只求目标底价，不能验证value metric。"
+      },
+      {
+        "quote": "The pricing unit\nis clearer to the buyer, easier to explain on the pricing page, and easier to forecast during purchase review.",
+        "problem": "例子未验证就宣称qualified records更易理解预测，且未定义资格与去重。"
+      }
+    ],
+    "corrections": [
+      {
+        "oldText": "Start with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to test whether the unit\nyou want to price on can support margin and predictable packaging. If the unit is tied to API demand or a technical\nservice layer, the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) can show whether that value metric is\nstill workable once real request costs are included.",
+        "newText": "Validate the relationship between the unit and customer outcomes using interviews and observed behavior. The Usage-Based and API Pricing calculators derive target prices from supplied volume and costs. They do not measure value, predict demand or conversion, or establish forecastability."
+      },
+      {
+        "oldText": "The pricing unit\nis clearer to the buyer, easier to explain on the pricing page, and easier to forecast during purchase review.",
+        "newText": "Define qualification, deduplication, and treatment of unsuccessful records before billing. Whether this unit is clearer or more forecastable requires buyer evidence; more processing alone need not mean more value."
+      }
+    ],
+    "exampleMarkdown": "## Boundary example\n\nIn this hypothetical lead service, a qualified record means a distinct lead meeting published completeness criteria and successfully routed to the customer's CRM. An account processes 1,000 records but only 600 qualify. At $0.10 per qualified record, the bill is $60. Next month, processing rises to 2,000 while qualified records remain 600. The bill stays $60: doubling internal activity did not double the defined outcome. At $0.001 delivery cost per processed record and $10 fixed cost, total cost rises from $11 to $12, so margin falls from 81.67% to 80%. These are external outcome and cost calculations. Pricing calculators can apply prepared costs but cannot decide whether a qualified record is valuable to the buyer.",
+    "disposition": "retain-indexable-after-edit",
+    "status": "edited-and-validated",
+    "editedSections": [
+      "Exact corrections to definitions, model boundaries and unsupported claims",
+      "Independent hypothetical worked or boundary example",
+      "Substantive update dates"
+    ],
+    "validation": {
+      "build": "passed",
+      "nodeTests": "passed",
+      "mobileTraversal": "passed",
+      "numericalAssertions": "135 across review test suite; not every narrative statement is machine-verifiable",
+      "sourceSha256": "4947da4e9bfc9f6d19f0485a28f5c4fe00ce24d472b1893c3018f6c4c9ff188b",
+      "remaining": "Overlap decisions and backlink verification are not completed; this is not an AdSense approval determination.",
+      "migrationUpdate": "Batches 15/16 service-control, commitment, metrics and retention disclosures validated. 46 Node files/40 browser checks; external links unprovided."
+    }
+  }
+]

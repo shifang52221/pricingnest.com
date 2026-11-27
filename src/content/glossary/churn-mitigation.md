@@ -3,8 +3,8 @@ title: "Churn Mitigation"
 description: "Tactics to reduce churn, from onboarding and guardrails to pricing and packaging."
 updated: "2026-01-30"
 category: "metrics"
-guides: ["churn-reduction-playbook", "churn-survey-insights", "onboarding-to-retention"]
-glossary: ["churn","churn-cohort","retention-curve","grace-period","downgrade"]
+guides: ["churn-reduction-playbook","churn-survey-insights","retention-curve-analysis","revenue-vs-logo-churn"]
+glossary: ["churn","grace-period"]
 ---
 ## Definition
 Churn mitigation is the set of actions that reduce cancellations and revenue loss across the customer lifecycle.
@@ -27,7 +27,7 @@ Track churn by cohort, plan, and reason, and separate logo churn from revenue ch
 - Revisit packaging and pricing quarterly.
 ## Related glossary terms
 - [Churn](/glossary/churn/)
-- [Churn Cohort](/glossary/churn-cohort/)
-- [Retention Curve](/glossary/retention-curve/)
+- [Churn Cohort](/guides/retention-curve-analysis/)
+- [Retention Curve](/guides/retention-curve-analysis/)
 - [Grace Period](/glossary/grace-period/)
-- [Downgrade](/glossary/downgrade/)
+- [Downgrade](/guides/revenue-vs-logo-churn/)

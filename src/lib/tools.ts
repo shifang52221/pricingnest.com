@@ -1868,12 +1868,12 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "pricing-increase-impact-calculator",
     title: "Pricing Increase Impact Calculator",
-    name: "Price Increase Calculator for Grandfathered Plans",
+    name: "Price Increase Impact Calculator",
     description:
-      "Model revenue lift, churn risk, and break-even churn for a price increase. Compare fully grandfathered, partially grandfathered, and no-grandfathering scenarios.",
-    metaTitle: "Grandfathering Pricing Plans Calculator | PricingNest",
+      "Model revenue before and after a price increase for one customer segment. Enter an assumed incremental churn rate and find the break-even churn threshold.",
+    metaTitle: "Price Increase Calculator: Revenue and Break-Even Churn | PricingNest",
     metaDescription:
-      "Model revenue lift, churn risk, and break-even churn for a price increase. Compare fully grandfathered, partially grandfathered, and no-grandfathering scenarios.",
+      "Compare revenue before and after a price increase using customer count, current price, and assumed incremental churn. Model one affected segment at a time.",
     inputs: [
       { name: "currency", label: "Currency", type: "select", defaultValue: "USD", options: [...CURRENCY_OPTIONS] },
       { name: "currentPrice", label: "Current price (monthly)", type: "number", defaultValue: "49", min: "0", step: "0.01" },
@@ -3219,10 +3219,10 @@ export const TOOLS: ToolDefinition[] = [
     title: "Storage Cost Calculator",
     name: "Storage Cost Calculator",
     description:
-      "Set a storage price floor from GB stored, request volume, retrieval behavior, fixed overhead, and target margin. Compare archive-heavy and access-heavy scenarios before you choose one public rate or separate packaging.",
+      "Estimate monthly storage and request costs from your own rates, then calculate a selling-price floor at a target margin. Retrieval and egress need to be accounted for separately.",
     metaTitle: "Storage Cost Calculator: Set a GB-Month Price Floor | PricingNest",
     metaDescription:
-      "Estimate a margin-safe storage price from GB stored, request volume, retrieval behavior, overhead, and target margin. Decide whether one GB-month rate is enough or whether the packaging needs a fee or minimum commitment.",
+      "Model stored GB, request costs, and fixed overhead using your own rates. Calculate a monthly selling-price floor and an allocated price per GB; add retrieval and egress separately.",
     reviewedBy: "PricingNest Editorial Team",
     reviewed: "2026-04-02",
     sources: [

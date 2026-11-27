@@ -2,129 +2,18 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { getGuideRobots } from "../../lib/content-governance";
-
-const siteName = import.meta.env.PUBLIC_SITE_NAME ?? "PricingNest";
-const entries = await getCollection("guides");
-const indexedEntries = entries.filter((entry) => getGuideRobots(entry.slug) === "index,follow");
-const guideMap = new Map(
-  indexedEntries.map((entry) => [
-    entry.slug,
-    { slug: entry.slug, href: `/guides/${entry.slug}/`, title: entry.data.title, description: entry.data.description }
-  ])
-);
-
-function pickGuides(slugs: string[]) {
-  return slugs.map((slug) => guideMap.get(slug)).filter(Boolean);
-}
-
-const featuredDecisionGuides = pickGuides([
-  "usage-based-pricing-examples",
-  "api-cost-estimation",
-  "storage-costs-and-pricing",
-  "compute-cost-modeling"
-]);
-
-const usagePathGuides = pickGuides([
-  "usage-based-pricing-examples",
-  "value-metric-selection",
-  "minimum-commitment-model"
-]);
-
-const apiPathGuides = pickGuides([
-  "api-cost-estimation",
-  "api-pricing-model",
-  "value-metric-selection"
-]);
-
-const storagePathGuides = pickGuides([
-  "storage-costs-and-pricing",
-  "price-per-gb-month-explained",
-  "storage-retrieval-fees"
-]);
-
-const computePathGuides = pickGuides([
-  "compute-cost-modeling",
-  "saas-gross-margin-targets",
-  "minimum-commitment-model"
-]);
-
+const entries = (await getCollection("guides")).filter(entry => getGuideRobots(entry.slug) === "index,follow");
+const groups = [
+  { title: "Billing and commercial terms", slugs: ["annual-prepay-discount", "minimum-commitment-model", "discount-guardrails", "pricing-page-trust-elements"] },
+  { title: "Usage and API pricing", slugs: ["value-metric-selection", "usage-based-pricing-examples", "api-cost-estimation", "api-pricing-model", "tiered-usage-pricing", "overage-policy-design", "platform-fee-strategy"] },
+  { title: "Infrastructure cost recovery", slugs: ["storage-costs-and-pricing", "price-per-gb-month-explained", "storage-retrieval-fees", "compute-cost-modeling", "bandwidth-pricing-guide", "bandwidth-pricing-guardrails", "cdn-cost-pass-through", "saas-gross-margin-targets"] }
+];
+const selected = new Set(groups.flatMap(group => group.slugs));
+const remaining = entries.filter(entry => !selected.has(entry.slug)).sort((a,b) => a.data.title.localeCompare(b.data.title));
 ---
-<BaseLayout
-  title={`Guides | ${siteName}`}
-  description="Curated SaaS pricing guides for packaging, pricing page decisions, unit economics, and cost recovery."
->
-  <section class="hero">
-    <h1>Guides</h1>
-    <p>
-      Start with the path that matches the pricing decision you are making. This hub is meant to push one retained
-      guide path first, not send you browsing a larger guide library.
-    </p>
-  </section>
-
-  <div class="grid">
-    <section class="card col8">
-      <h2>Four retained guide paths</h2>
-      <p class="muted">Open one path first, then follow only the retained support guides that sharpen the next decision.</p>
-      <div class="tools" style="margin-top: 0.9rem;">
-        {featuredDecisionGuides.map((guide) => (
-          <a class="tool" href={guide.href}>
-            <strong>{guide.title}</strong>
-            <span>{guide.description}</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="feature-grid" style="margin-top: 1rem;">
-        <div class="feature col6">
-          <h3>Usage pricing path</h3>
-          <ul class="list">
-            {usagePathGuides.map((guide) => (
-              <li><a href={guide.href}>{guide.title}</a></li>
-            ))}
-          </ul>
-        </div>
-        <div class="feature col6">
-          <h3>API pricing path</h3>
-          <ul class="list">
-            {apiPathGuides.map((guide) => (
-              <li><a href={guide.href}>{guide.title}</a></li>
-            ))}
-          </ul>
-        </div>
-        <div class="feature col6">
-          <h3>Storage pricing path</h3>
-          <ul class="list">
-            {storagePathGuides.map((guide) => (
-              <li><a href={guide.href}>{guide.title}</a></li>
-            ))}
-          </ul>
-        </div>
-        <div class="feature col6">
-          <h3>Compute pricing path</h3>
-          <ul class="list">
-            {computePathGuides.map((guide) => (
-              <li><a href={guide.href}>{guide.title}</a></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <aside class="card col4">
-      <h2>Start here</h2>
-      <ul class="list">
-        <li><a href="/saas-pricing/">All calculators</a></li>
-        <li><a href="/glossary/">Core glossary terms</a></li>
-        <li><a href="/about/">About the methodology</a></li>
-      </ul>
-
-      <h2 style="margin-top: 1.25rem;">How to use this hub</h2>
-      <ul class="list">
-        <li>Start with one retained guide path instead of browsing the whole inventory.</li>
-        <li>Choose the path that matches usage, API, storage, or compute pricing before opening supporting reads.</li>
-        <li>Run the linked calculator once you know the pricing question you are solving.</li>
-        <li>Use glossary terms only when you need to clarify one concept that blocks the next decision.</li>
-      </ul>
-    </aside>
-  </div>
+<BaseLayout title="SaaS Pricing Guides: Worked Models and Billing Decisions | PricingNest" description="Understand SaaS billing choices, usage pricing, cost recovery and unit economics. Start with a practical question, then use a calculator to check your assumptions.">
+  <header class="page-intro compact-intro"><p class="eyebrow">Understand the decision</p><h1>Pricing guides</h1><p>Use these guides to understand the choices around a calculation: what to charge for, how to bill it, and where a simplified model stops being useful.</p><a class="text-link" href="/saas-pricing/">Need a number first? Explore the calculators →</a></header>
+  {groups.map(group => <section class="directory-group"><h2>{group.title}</h2><div class="directory-grid">{group.slugs.map(slug => {const entry=entries.find(item => item.slug === slug); return entry ? <a class="tool" href={`/guides/${entry.slug}/`}><strong>{entry.data.title}</strong><span>{entry.data.description}</span></a> : null;})}</div></section>)}
+  {remaining.length > 0 ? <section class="directory-group"><h2>More pricing and unit-economics questions</h2><div class="directory-grid">{remaining.map(entry => <a class="tool" href={`/guides/${entry.slug}/`}><strong>{entry.data.title}</strong><span>{entry.data.description}</span></a>)}</div></section> : null}
+  <p class="editorial-note">Need a definition? Open the <a href="/glossary/">pricing glossary</a>. For assumptions and correction requests, see <a href="/methodology/">our methodology</a>.</p>
 </BaseLayout>

@@ -1,341 +1,8 @@
+import { compute } from "./calculators";
+
 function toNumber(value) {
-  const trimmed = String(value ?? "").trim();
-  if (!trimmed) return 0;
-  const parsed = Number(trimmed);
-  return Number.isFinite(parsed) ? parsed : 0;
-}
-
-function clampPercent(percent) {
-  if (!Number.isFinite(percent)) return 0;
-  return Math.min(99.9, Math.max(0, percent));
-}
-
-function compute(slug, inputs) {
-  switch (slug) {
-    case "usage-based-pricing-calculator": {
-      const monthlyUnits = Math.max(0, toNumber(inputs.monthlyUnits));
-      const unitCost = Math.max(0, toNumber(inputs.unitCost));
-      const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
-      const targetGrossMarginPct = clampPercent(toNumber(inputs.targetGrossMarginPct));
-      const margin = targetGrossMarginPct / 100;
-
-      const fixedPerUnit = monthlyUnits > 0 ? monthlyFixedCost / monthlyUnits : 0;
-      const costPerUnitAllIn = unitCost + fixedPerUnit;
-      const requiredUnitPrice = margin >= 1 ? 0 : costPerUnitAllIn / (1 - margin);
-
-      const monthlyRevenue = requiredUnitPrice * monthlyUnits;
-      const monthlyCost = unitCost * monthlyUnits + monthlyFixedCost;
-      const monthlyGrossProfit = monthlyRevenue - monthlyCost;
-      const grossMarginPct = monthlyRevenue > 0 ? (monthlyGrossProfit / monthlyRevenue) * 100 : 0;
-
-      return { requiredUnitPrice, monthlyRevenue, monthlyGrossProfit, grossMarginPct };
-    }
-    case "seat-vs-usage-pricing-comparison": {
-      const seats = Math.max(0, toNumber(inputs.seats));
-      const seatPrice = Math.max(0, toNumber(inputs.seatPrice));
-      const monthlyUnits = Math.max(0, toNumber(inputs.monthlyUnits));
-      const unitPrice = Math.max(0, toNumber(inputs.unitPrice));
-
-      const seatModelCost = seats * seatPrice;
-      const usageModelCost = monthlyUnits * unitPrice;
-      const difference = seatModelCost - usageModelCost;
-      const cheaperModel =
-        seatModelCost === usageModelCost ? "Same" : seatModelCost < usageModelCost ? "Seat-based" : "Usage-based";
-
-      return { seatModelCost, usageModelCost, difference, cheaperModel };
-    }
-    case "api-pricing-calculator": {
-      const callsPerMonth = Math.max(0, toNumber(inputs.callsPerMonth));
-      const infraCostPer1kCalls = Math.max(0, toNumber(inputs.infraCostPer1kCalls));
-      const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
-      const targetGrossMarginPct = clampPercent(toNumber(inputs.targetGrossMarginPct));
-      const margin = targetGrossMarginPct / 100;
-
-      const variableCost = (callsPerMonth / 1000) * infraCostPer1kCalls;
-      const monthlyCost = variableCost + monthlyFixedCost;
-      const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const pricePer1kCalls = callsPerMonth > 0 ? (recommendedMonthlyPrice / callsPerMonth) * 1000 : 0;
-      const grossMarginPct =
-        recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
-
-      return { monthlyCost, recommendedMonthlyPrice, pricePer1kCalls, grossMarginPct };
-    }
-    case "api-cost-estimator": {
-      const callsPerMonth = Math.max(0, toNumber(inputs.callsPerMonth));
-      const infraCostPer1kCalls = Math.max(0, toNumber(inputs.infraCostPer1kCalls));
-      const vendorCostPer1kCalls = Math.max(0, toNumber(inputs.vendorCostPer1kCalls));
-      const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
-
-      const monthlyInfraCost = (callsPerMonth / 1000) * infraCostPer1kCalls;
-      const monthlyVendorCost = (callsPerMonth / 1000) * vendorCostPer1kCalls;
-      const monthlyVariableCost = monthlyInfraCost + monthlyVendorCost;
-      const monthlyTotalCost = monthlyVariableCost + monthlyFixedCost;
-
-      const costPerCall = callsPerMonth > 0 ? monthlyTotalCost / callsPerMonth : 0;
-      const costPer1kCalls = callsPerMonth > 0 ? costPerCall * 1000 : 0;
-
-      return { monthlyTotalCost, costPerCall, costPer1kCalls, monthlyVariableCost };
-    }
-    case "price-per-gb-month-calculator": {
-      const avgGbStored = Math.max(0, toNumber(inputs.avgGbStored));
-      const costPerGbMonth = Math.max(0, toNumber(inputs.costPerGbMonth));
-      const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
-      const targetGrossMarginPct = clampPercent(toNumber(inputs.targetGrossMarginPct));
-      const margin = targetGrossMarginPct / 100;
-
-      const monthlyCost = avgGbStored * costPerGbMonth + monthlyFixedCost;
-      const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const recommendedPricePerGbMonth = avgGbStored > 0 ? recommendedMonthlyPrice / avgGbStored : 0;
-      const grossMarginPct =
-        recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
-
-      return { recommendedPricePerGbMonth, recommendedMonthlyPrice, monthlyCost, grossMarginPct };
-    }
-    case "tiered-usage-pricing-calculator": {
-      const monthlyUnits = Math.max(0, toNumber(inputs.monthlyUnits));
-      const baseFee = Math.max(0, toNumber(inputs.baseFee));
-      const includedUnits = Math.max(0, toNumber(inputs.includedUnits));
-      const tier1Units = Math.max(0, toNumber(inputs.tier1Units));
-      const tier1PricePerUnit = Math.max(0, toNumber(inputs.tier1PricePerUnit));
-      const tier2Units = Math.max(0, toNumber(inputs.tier2Units));
-      const tier2PricePerUnit = Math.max(0, toNumber(inputs.tier2PricePerUnit));
-      const tier3PricePerUnit = Math.max(0, toNumber(inputs.tier3PricePerUnit));
-
-      const overageUnits = Math.max(0, monthlyUnits - includedUnits);
-      const tier1Billed = Math.min(overageUnits, tier1Units);
-      const tier2Billed = Math.min(Math.max(0, overageUnits - tier1Units), tier2Units);
-      const tier3Billed = Math.max(0, overageUnits - tier1Units - tier2Units);
-      const overageCost =
-        tier1Billed * tier1PricePerUnit + tier2Billed * tier2PricePerUnit + tier3Billed * tier3PricePerUnit;
-
-      const monthlyBill = baseFee + overageCost;
-      const blendedOverageRate = overageUnits > 0 ? overageCost / overageUnits : 0;
-      const effectivePricePerUnit = monthlyUnits > 0 ? monthlyBill / monthlyUnits : 0;
-
-      return { monthlyBill, overageUnits, blendedOverageRate, effectivePricePerUnit };
-    }
-    case "bandwidth-cost-calculator": {
-      const gbPerMonth = Math.max(0, toNumber(inputs.gbPerMonth));
-      const costPerGb = Math.max(0, toNumber(inputs.costPerGb));
-      const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
-      const targetGrossMarginPct = clampPercent(toNumber(inputs.targetGrossMarginPct));
-      const margin = targetGrossMarginPct / 100;
-
-      const variableCost = gbPerMonth * costPerGb;
-      const monthlyCost = variableCost + monthlyFixedCost;
-      const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const effectivePricePerGb = gbPerMonth > 0 ? recommendedMonthlyPrice / gbPerMonth : 0;
-      const grossMarginPct =
-        recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
-
-      return { monthlyCost, recommendedMonthlyPrice, effectivePricePerGb, grossMarginPct };
-    }
-    case "compute-cost-estimator": {
-      const vcpuHours = Math.max(0, toNumber(inputs.vcpuHours));
-      const costPerVcpuHour = Math.max(0, toNumber(inputs.costPerVcpuHour));
-      const memoryGbHours = Math.max(0, toNumber(inputs.memoryGbHours));
-      const costPerGbHour = Math.max(0, toNumber(inputs.costPerGbHour));
-      const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
-      const targetGrossMarginPct = clampPercent(toNumber(inputs.targetGrossMarginPct));
-      const margin = targetGrossMarginPct / 100;
-
-      const variableCost = vcpuHours * costPerVcpuHour + memoryGbHours * costPerGbHour;
-      const monthlyCost = variableCost + monthlyFixedCost;
-      const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const effectivePricePerVcpuHour = vcpuHours > 0 ? recommendedMonthlyPrice / vcpuHours : 0;
-      const effectivePricePerGbHour = memoryGbHours > 0 ? recommendedMonthlyPrice / memoryGbHours : 0;
-      const grossMarginPct =
-        recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
-
-      return {
-        monthlyCost,
-        recommendedMonthlyPrice,
-        effectivePricePerVcpuHour,
-        effectivePricePerGbHour,
-        grossMarginPct
-      };
-    }
-    case "monthly-cloud-cost-estimator": {
-      const computeCost = Math.max(0, toNumber(inputs.computeCost));
-      const storageCost = Math.max(0, toNumber(inputs.storageCost));
-      const bandwidthCost = Math.max(0, toNumber(inputs.bandwidthCost));
-      const otherCost = Math.max(0, toNumber(inputs.otherCost));
-      const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
-
-      const variableCost = computeCost + storageCost + bandwidthCost + otherCost;
-      const fixedCost = monthlyFixedCost;
-      const monthlyCloudCost = variableCost + fixedCost;
-
-      return { monthlyCloudCost, variableCost, fixedCost };
-    }
-    case "mrr-calculator": {
-      const startingMrr = Math.max(0, toNumber(inputs.startingMrr));
-      const newMrr = Math.max(0, toNumber(inputs.newMrr));
-      const expansionMrr = Math.max(0, toNumber(inputs.expansionMrr));
-      const contractionMrr = Math.max(0, toNumber(inputs.contractionMrr));
-      const churnedMrr = Math.max(0, toNumber(inputs.churnedMrr));
-
-      const endingMrr = startingMrr + newMrr + expansionMrr - contractionMrr - churnedMrr;
-      const netNewMrr = endingMrr - startingMrr;
-      const mrrGrowthPct = startingMrr > 0 ? (netNewMrr / startingMrr) * 100 : 0;
-
-      return { endingMrr, netNewMrr, mrrGrowthPct };
-    }
-    case "nrr-calculator": {
-      const startingMrr = Math.max(0, toNumber(inputs.startingMrr));
-      const expansionMrr = Math.max(0, toNumber(inputs.expansionMrr));
-      const contractionMrr = Math.max(0, toNumber(inputs.contractionMrr));
-      const churnedMrr = Math.max(0, toNumber(inputs.churnedMrr));
-
-      const endingMrr = startingMrr + expansionMrr - contractionMrr - churnedMrr;
-      const netRevenueDelta = endingMrr - startingMrr;
-      const nrrPct = startingMrr > 0 ? (endingMrr / startingMrr) * 100 : 0;
-
-      return { endingMrr, netRevenueDelta, nrrPct };
-    }
-    case "arr-calculator": {
-      const mrr = Math.max(0, toNumber(inputs.mrr));
-      const arr = mrr * 12;
-      return { arr };
-    }
-    case "churn-impact-calculator": {
-      const mrr = Math.max(0, toNumber(inputs.mrr));
-      const monthlyChurnPct = clampPercent(toNumber(inputs.monthlyChurnPct));
-
-      const monthlyChurnedRevenue = mrr * (monthlyChurnPct / 100);
-      const annualChurnedRevenue = monthlyChurnedRevenue * 12;
-
-      return { monthlyChurnedRevenue, annualChurnedRevenue };
-    }
-    case "cohort-retention-curve-calculator": {
-      const cohortSize = Math.max(0, toNumber(inputs.cohortSize));
-      const monthlyRetentionPct = clampPercent(toNumber(inputs.monthlyRetentionPct));
-      const rate = monthlyRetentionPct / 100;
-
-      const month1RetentionPct = Math.pow(rate, 1) * 100;
-      const month2RetentionPct = Math.pow(rate, 2) * 100;
-      const month3RetentionPct = Math.pow(rate, 3) * 100;
-      const month4RetentionPct = Math.pow(rate, 4) * 100;
-      const month5RetentionPct = Math.pow(rate, 5) * 100;
-      const month6RetentionPct = Math.pow(rate, 6) * 100;
-      const month6Users = cohortSize * Math.pow(rate, 6);
-
-      return {
-        month1RetentionPct,
-        month2RetentionPct,
-        month3RetentionPct,
-        month4RetentionPct,
-        month5RetentionPct,
-        month6RetentionPct,
-        month6Users
-      };
-    }
-    case "ltv-calculator": {
-      const arpa = Math.max(0, toNumber(inputs.arpa));
-      const grossMarginPct = clampPercent(toNumber(inputs.grossMarginPct));
-      const monthlyChurnPct = clampPercent(toNumber(inputs.monthlyChurnPct));
-
-      const churnRate = monthlyChurnPct / 100;
-      const avgLifetimeMonths = churnRate > 0 ? 1 / churnRate : 0;
-      const ltv = arpa * (grossMarginPct / 100) * avgLifetimeMonths;
-
-      return { ltv, avgLifetimeMonths };
-    }
-    case "cac-payback-period-calculator": {
-      const cac = Math.max(0, toNumber(inputs.cac));
-      const arpa = Math.max(0, toNumber(inputs.arpa));
-      const grossMarginPct = clampPercent(toNumber(inputs.grossMarginPct));
-
-      const grossProfitPerMonth = arpa * (grossMarginPct / 100);
-      const paybackMonths = grossProfitPerMonth > 0 ? cac / grossProfitPerMonth : 0;
-
-      return { paybackMonths, grossProfitPerMonth };
-    }
-    case "break-even-cac-calculator": {
-      const arpa = Math.max(0, toNumber(inputs.arpa));
-      const grossMarginPct = clampPercent(toNumber(inputs.grossMarginPct));
-      const monthlyChurnPct = clampPercent(toNumber(inputs.monthlyChurnPct));
-      const targetPaybackMonths = Math.max(0, toNumber(inputs.targetPaybackMonths));
-
-      const grossProfitPerMonth = arpa * (grossMarginPct / 100);
-      const breakEvenCac = grossProfitPerMonth * targetPaybackMonths;
-
-      const churnRate = monthlyChurnPct / 100;
-      const avgLifetimeMonths = churnRate > 0 ? 1 / churnRate : 0;
-      const ltv = arpa * (grossMarginPct / 100) * avgLifetimeMonths;
-      const ltvToCac = breakEvenCac > 0 ? ltv / breakEvenCac : 0;
-
-      return { breakEvenCac, ltv, ltvToCac };
-    }
-    case "pricing-increase-impact-calculator": {
-      const currentPrice = Math.max(0, toNumber(inputs.currentPrice));
-      const customers = Math.max(0, toNumber(inputs.customers));
-      const priceIncreasePct = clampPercent(toNumber(inputs.priceIncreasePct));
-      const expectedChurnPct = clampPercent(toNumber(inputs.expectedChurnPct));
-
-      const revenueBefore = customers * currentPrice;
-      const newPrice = currentPrice * (1 + priceIncreasePct / 100);
-      const remainingCustomers = customers * (1 - expectedChurnPct / 100);
-      const revenueAfter = remainingCustomers * newPrice;
-      const deltaRevenue = revenueAfter - revenueBefore;
-
-      const breakEvenChurnPct = newPrice > 0 ? (1 - revenueBefore / (customers * newPrice)) * 100 : 0;
-
-      return { revenueBefore, revenueAfter, deltaRevenue, breakEvenChurnPct };
-    }
-    case "annual-discount-calculator": {
-      const monthlyPrice = Math.max(0, toNumber(inputs.monthlyPrice));
-      const annualDiscountPct = clampPercent(toNumber(inputs.annualDiscountPct));
-
-      const annualPrice = monthlyPrice * 12 * (1 - annualDiscountPct / 100);
-      const effectiveMonthly = annualPrice / 12;
-      const annualSavings = monthlyPrice * 12 - annualPrice;
-
-      return { annualPrice, effectiveMonthly, annualSavings };
-    }
-    case "pricing-tier-optimizer": {
-      const targetArpa = Math.max(0, toNumber(inputs.targetArpa));
-      const basicSharePct = clampPercent(toNumber(inputs.basicSharePct));
-      const proSharePct = clampPercent(toNumber(inputs.proSharePct));
-      const enterpriseSharePct = clampPercent(toNumber(inputs.enterpriseSharePct));
-      const proMultiplier = Math.max(0, toNumber(inputs.proMultiplier));
-      const enterpriseMultiplier = Math.max(0, toNumber(inputs.enterpriseMultiplier));
-
-      const shareTotal = basicSharePct + proSharePct + enterpriseSharePct;
-      const basicShare = shareTotal > 0 ? basicSharePct / shareTotal : 0;
-      const proShare = shareTotal > 0 ? proSharePct / shareTotal : 0;
-      const enterpriseShare = shareTotal > 0 ? enterpriseSharePct / shareTotal : 0;
-      const denominator = basicShare + proShare * proMultiplier + enterpriseShare * enterpriseMultiplier;
-
-      const basicPrice = denominator > 0 ? targetArpa / denominator : 0;
-      const proPrice = basicPrice * proMultiplier;
-      const enterprisePrice = basicPrice * enterpriseMultiplier;
-      const impliedArpa = basicPrice * denominator;
-
-      return { basicPrice, proPrice, enterprisePrice, impliedArpa };
-    }
-    case "storage-cost-calculator": {
-      const avgGbStored = Math.max(0, toNumber(inputs.avgGbStored));
-      const costPerGbMonth = Math.max(0, toNumber(inputs.costPerGbMonth));
-      const requestsPerMonth = Math.max(0, toNumber(inputs.requestsPerMonth));
-      const costPer10kRequests = Math.max(0, toNumber(inputs.costPer10kRequests));
-      const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
-      const targetGrossMarginPct = clampPercent(toNumber(inputs.targetGrossMarginPct));
-      const margin = targetGrossMarginPct / 100;
-
-      const storageCost = avgGbStored * costPerGbMonth;
-      const requestCost = (requestsPerMonth / 10000) * costPer10kRequests;
-      const monthlyCost = storageCost + requestCost + monthlyFixedCost;
-      const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const effectivePricePerGb = avgGbStored > 0 ? recommendedMonthlyPrice / avgGbStored : 0;
-      const grossMarginPct =
-        recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
-
-      return { monthlyCost, recommendedMonthlyPrice, effectivePricePerGb, grossMarginPct };
-    }
-    default:
-      return {};
-  }
+  const number = Number(value);
+  return Number.isFinite(number) ? number : 0;
 }
 
 function qs(root, selector) {
@@ -392,7 +59,9 @@ function setInputsFromQuery(form) {
   const params = new URLSearchParams(window.location.search);
   for (const [key, value] of params.entries()) {
     const el = form.elements.namedItem(key);
-    if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) {
+    if (el instanceof HTMLSelectElement) {
+      if (Array.from(el.options).some(option => option.value === value)) el.value = value;
+    } else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
       el.value = value;
     }
   }
@@ -407,6 +76,7 @@ function buildShareUrl(form) {
     params.set(element.name, element.value);
   }
   url.search = params.toString();
+  url.hash = "";
   return url.toString();
 }
 
@@ -556,7 +226,7 @@ function renderInsights(root, slug, inputs, result) {
     if (margin < 50) {
       insights.push({
         level: "warn",
-        text: `Implied margin is ${formatNumber(margin)}%. Consider a base fee or higher unit price.`
+        text: `The modeled margin is ${formatNumber(margin)}%. Whether that is sufficient depends on your cost definitions and margin policy.`
       });
     }
   }
@@ -579,27 +249,23 @@ function renderInsights(root, slug, inputs, result) {
     if (ltvToCac < 2) {
       insights.push({
         level: "warn",
-        text: `LTV:CAC is ${formatNumber(ltvToCac)}. Improve retention or margin.`
+        text: `Modeled LTV:CAC is ${formatNumber(ltvToCac)}. This ratio uses constant churn and does not validate acquisition quality or cash payback.`
       });
     } else if (ltvToCac >= 3) {
       insights.push({
         level: "good",
-        text: `LTV:CAC is ${formatNumber(ltvToCac)} which is healthy for most SaaS models.`
+        text: `Modeled LTV:CAC is ${formatNumber(ltvToCac)}. A higher ratio can still hide long payback, cohort changes, or optimistic churn assumptions.`
       });
     } else {
       insights.push({
         level: "note",
-        text: `LTV:CAC is ${formatNumber(ltvToCac)}. Consider improving payback efficiency.`
+        text: `Modeled LTV:CAC is ${formatNumber(ltvToCac)}. Review cash payback and actual cohort retention separately.`
       });
     }
   }
 
-  if (insights.length === 0) {
-    insights.push({
-      level: "note",
-      text: "Adjust inputs to generate margin, payback, or efficiency insights."
-    });
-  }
+  const section = qs(root, "[data-insights-section]");
+  if (section) section.hidden = insights.length === 0;
 
   container.innerHTML = "";
   for (const insight of insights) {
@@ -613,6 +279,7 @@ function renderInsights(root, slug, inputs, result) {
 
 function formatValue(format, currency, value) {
   if (typeof value !== "number") return value == null ? "" : String(value);
+  if (!Number.isFinite(value)) return "Outside numeric range";
   if (format === "currency") return formatCurrency(currency, value);
   if (format === "percent") return formatPercent(value);
   if (format === "number") return formatNumber(value);
@@ -645,8 +312,9 @@ function saveBaseline(slug, inputs) {
   const payload = { savedAt: Date.now(), inputs };
   try {
     localStorage.setItem(getCompareKey(slug), JSON.stringify(payload));
+    return true;
   } catch {
-    return;
+    return false;
   }
 }
 
@@ -661,6 +329,14 @@ function clearBaseline(slug) {
 function renderCompare(root, slug, inputs) {
   const baseline = loadBaseline(slug);
   const note = qs(root, "[data-compare-note]");
+  if (baseline?.inputs?.currency && baseline.inputs.currency !== inputs.currency) {
+    if (note) note.textContent = "The saved baseline uses a different currency. Save a new baseline to compare; no currency conversion is performed.";
+    for (const row of qsa(root, "[data-compare-output]")) {
+      qs(row, "[data-compare-baseline]").textContent = "—";
+      qs(row, "[data-compare-delta]").textContent = "—";
+    }
+    return;
+  }
   if (!baseline || !baseline.inputs) {
     if (note) note.textContent = "Save a baseline to see deltas for every output.";
     for (const row of qsa(root, "[data-compare-output]")) {
@@ -714,8 +390,10 @@ function renderSensitivity(root, slug, inputs) {
   const delta = deltaPct / 100;
   const baseValueRaw = inputs[targetName];
   const baseValue = toNumber(baseValueRaw);
-  const lowValue = Math.max(0, baseValue * (1 - delta));
-  const highValue = Math.max(0, baseValue * (1 + delta));
+  const field = root.querySelector(`form [name="${CSS.escape(targetName)}"]`);
+  const maximum = field instanceof HTMLInputElement && field.max !== "" ? Number(field.max) : Infinity;
+  const lowValue = Math.min(maximum, Math.max(0, baseValue * (1 - delta)));
+  const highValue = Math.min(maximum, Math.max(0, baseValue * (1 + delta)));
 
   const lowInputs = { ...inputs, [targetName]: String(lowValue) };
   const highInputs = { ...inputs, [targetName]: String(highValue) };
@@ -728,7 +406,7 @@ function renderSensitivity(root, slug, inputs) {
   const note = qs(root, "[data-sensitivity-note]");
   if (note) {
     const label = inputSelect.options[inputSelect.selectedIndex]?.textContent ?? targetName;
-    note.textContent = `${label}: ${formatNumber(baseValue)} with ${deltaPct}% range.`;
+    note.textContent = `${label}: low ${formatNumber(lowValue)}, base ${formatNumber(baseValue)}, high ${formatNumber(highValue)} (±${deltaPct}%, within the field limits).`;
   }
 
   for (const row of qsa(root, "[data-sensitivity-output]")) {
@@ -763,13 +441,29 @@ function setupToolPage(root) {
   const compareClearBtn = qs(root, "button[data-compare-clear]");
   const sensitivityInput = qs(root, "select[data-sensitivity-input]");
   const sensitivityRange = qs(root, "select[data-sensitivity-range]");
-  const scenarioInput = qs(root, "select[data-scenario-input]");
-  const scenarioButtons = qsa(root, "button[data-scenario]");
+  const error = qs(root, "[data-tool-error]");
+  const status = qs(root, "[data-tool-status]");
+  let resultValid = true;
+
+  const clearInvalid = () => {
+    renderOutputs(root, "USD", Object.fromEntries(qsa(root, "[data-output]").map(row => [row.dataset.output, "—"])));
+    for (const el of qsa(root, "[data-compare-baseline], [data-compare-delta], [data-sensitivity-low], [data-sensitivity-base], [data-sensitivity-high]")) el.textContent = "—";
+    const insights = qs(root, "[data-insights-section]");
+    if (insights) insights.hidden = true;
+    if (shareLinkEl) shareLinkEl.value = "";
+  };
 
   const recompute = () => {
     const inputs = readInputs(form);
+    const fields = qsa(form, "input[type=number]");
+    resultValid = fields.every(field => field.validity.valid && Number.isFinite(Number(field.value)));
+    for (const field of fields) field.setAttribute("aria-invalid", String(!field.validity.valid));
     const currency = inputs.currency || "USD";
     const result = compute(slug, inputs);
+    resultValid = resultValid && Object.values(result).every(value => typeof value !== "number" || Number.isFinite(value));
+    if (error) { error.hidden = resultValid; error.textContent = "Enter a value in every field, within the stated limits. Use smaller values if the calculation exceeds the supported numeric range."; }
+    for (const button of [downloadBtn, copyBtn, compareSaveBtn]) if (button) button.disabled = !resultValid;
+    if (!resultValid) { clearInvalid(); return; }
     renderOutputs(root, currency, result);
     renderInsights(root, slug, inputs, result);
     renderCompare(root, slug, inputs);
@@ -786,6 +480,7 @@ function setupToolPage(root) {
 
   form.addEventListener("input", recompute);
   form.addEventListener("change", recompute);
+  form.addEventListener("submit", event => event.preventDefault());
   recompute();
 
   if (resetBtn instanceof HTMLButtonElement) {
@@ -811,6 +506,7 @@ function setupToolPage(root) {
   if (downloadBtn instanceof HTMLButtonElement) {
     downloadBtn.addEventListener("click", (e) => {
       e.preventDefault();
+      if (!resultValid) return;
       const csv = buildCsvReport(root, form);
       downloadCsv(`${slug}.csv`, csv);
     });
@@ -819,10 +515,12 @@ function setupToolPage(root) {
   if (copyBtn instanceof HTMLButtonElement) {
     copyBtn.addEventListener("click", async (e) => {
       e.preventDefault();
+      if (!resultValid) return;
       const shareUrl = buildShareUrl(form);
       try {
         await navigator.clipboard.writeText(shareUrl);
         copyBtn.textContent = "Copied";
+        if (status) status.textContent = "Share link copied.";
       } catch {
         window.prompt("Copy this link:", shareUrl);
       } finally {
@@ -836,10 +534,11 @@ function setupToolPage(root) {
   if (compareSaveBtn instanceof HTMLButtonElement) {
     compareSaveBtn.addEventListener("click", (e) => {
       e.preventDefault();
+      if (!resultValid) return;
       const inputs = readInputs(form);
-      saveBaseline(slug, inputs);
+      const saved = saveBaseline(slug, inputs);
       renderCompare(root, slug, inputs);
-      compareSaveBtn.textContent = "Baseline saved";
+      compareSaveBtn.textContent = saved ? "Baseline saved" : "Storage unavailable";
       window.setTimeout(() => {
         compareSaveBtn.textContent = "Save baseline";
       }, 1200);
@@ -862,24 +561,6 @@ function setupToolPage(root) {
     sensitivityRange.addEventListener("change", recompute);
   }
 
-  if (scenarioInput instanceof HTMLSelectElement && scenarioButtons.length > 0) {
-    for (const btn of scenarioButtons) {
-      if (!(btn instanceof HTMLButtonElement)) continue;
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const targetName = scenarioInput.value;
-        const el = form.elements.namedItem(targetName);
-        if (!(el instanceof HTMLInputElement)) return;
-        const current = Math.max(0, toNumber(el.value));
-        const scenario = btn.getAttribute("data-scenario");
-        let nextValue = current;
-        if (scenario === "p90") nextValue = current * 1.25;
-        if (scenario === "worst") nextValue = current * 0.75;
-        el.value = formatInputValue(nextValue);
-        recompute();
-      });
-    }
-  }
 }
 
 for (const root of Array.from(document.querySelectorAll("[data-tool]"))) {

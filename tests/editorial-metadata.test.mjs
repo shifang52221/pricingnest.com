@@ -25,12 +25,12 @@ for (const field of ["published", "author", "reviewedBy", "reviewed", "sources"]
 
 assertIncludes(guidesPageText, "guides page", '"@type": "Article"');
 assertIncludes(guidesPageText, "guides page", "PricingNest Editorial Team");
-assertIncludes(guidesPageText, "guides page", "Methodology and review");
+assertIncludes(guidesPageText, "guides page", "Review policy");
 assertIncludes(guidesPageText, "guides page", 'type="application/ld+json"');
 
 assertIncludes(glossaryPageText, "glossary page", '"@type": "DefinedTerm"');
 assertIncludes(glossaryPageText, "glossary page", "PricingNest Editorial Team");
-assertIncludes(glossaryPageText, "glossary page", "Methodology and review");
+assertIncludes(glossaryPageText, "glossary page", "Review policy");
 assertIncludes(glossaryPageText, "glossary page", 'type="application/ld+json"');
 
 console.log("editorial-metadata.test.mjs: OK");

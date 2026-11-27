@@ -3,7 +3,7 @@ type Inputs = Record<string, string>;
 type CalcResult = Record<string, number | string>;
 
 function toNumber(value: string): number {
-  const trimmed = value.trim();
+  const trimmed = String(value ?? "").trim();
   if (!trimmed) return 0;
   const parsed = Number(trimmed);
   return Number.isFinite(parsed) ? parsed : 0;
@@ -14,6 +14,10 @@ function clampPercent(percent: number): number {
   return Math.min(99.9, Math.max(0, percent));
 }
 
+function inclusivePercent(value: string): number {
+  return Math.min(100, Math.max(0, toNumber(value)));
+}
+
 export function compute(slug: string, inputs: Inputs): CalcResult {
   switch (slug) {
     case "usage-based-pricing-calculator": {
@@ -22,6 +26,13 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
       const monthlyFixedCost = Math.max(0, toNumber(inputs.monthlyFixedCost));
       const targetGrossMarginPct = clampPercent(toNumber(inputs.targetGrossMarginPct));
       const margin = targetGrossMarginPct / 100;
+
+      if (monthlyUnits === 0) return {
+        requiredUnitPrice: "Not defined at zero usage",
+        monthlyRevenue: "No unit price to apply",
+        monthlyGrossProfit: "No unit price to apply",
+        grossMarginPct: "Not defined at zero revenue"
+      };
 
       const fixedPerUnit = monthlyUnits > 0 ? monthlyFixedCost / monthlyUnits : 0;
       const costPerUnitAllIn = unitCost + fixedPerUnit;
@@ -58,7 +69,7 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
       const variableCost = (callsPerMonth / 1000) * infraCostPer1kCalls;
       const monthlyCost = variableCost + monthlyFixedCost;
       const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const pricePer1kCalls = callsPerMonth > 0 ? (recommendedMonthlyPrice / callsPerMonth) * 1000 : 0;
+      const pricePer1kCalls = callsPerMonth > 0 ? (recommendedMonthlyPrice / callsPerMonth) * 1000 : "Not defined at zero calls";
       const grossMarginPct =
         recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
 
@@ -75,8 +86,8 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
       const monthlyVariableCost = monthlyInfraCost + monthlyVendorCost;
       const monthlyTotalCost = monthlyVariableCost + monthlyFixedCost;
 
-      const costPerCall = callsPerMonth > 0 ? monthlyTotalCost / callsPerMonth : 0;
-      const costPer1kCalls = callsPerMonth > 0 ? costPerCall * 1000 : 0;
+      const costPerCall = callsPerMonth > 0 ? monthlyTotalCost / callsPerMonth : "Not defined at zero calls";
+      const costPer1kCalls = callsPerMonth > 0 ? (monthlyTotalCost / callsPerMonth) * 1000 : "Not defined at zero calls";
 
       return { monthlyTotalCost, costPerCall, costPer1kCalls, monthlyVariableCost };
     }
@@ -89,7 +100,7 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
 
       const monthlyCost = avgGbStored * costPerGbMonth + monthlyFixedCost;
       const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const recommendedPricePerGbMonth = avgGbStored > 0 ? recommendedMonthlyPrice / avgGbStored : 0;
+      const recommendedPricePerGbMonth = avgGbStored > 0 ? recommendedMonthlyPrice / avgGbStored : "Not defined at zero storage";
       const grossMarginPct =
         recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
 
@@ -113,7 +124,7 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
 
       const monthlyBill = baseFee + overageCost;
       const blendedOverageRate = overageUnits > 0 ? overageCost / overageUnits : 0;
-      const effectivePricePerUnit = monthlyUnits > 0 ? monthlyBill / monthlyUnits : 0;
+      const effectivePricePerUnit = monthlyUnits > 0 ? monthlyBill / monthlyUnits : "Not defined at zero usage";
 
       return { monthlyBill, overageUnits, blendedOverageRate, effectivePricePerUnit };
     }
@@ -127,7 +138,7 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
       const variableCost = gbPerMonth * costPerGb;
       const monthlyCost = variableCost + monthlyFixedCost;
       const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const effectivePricePerGb = gbPerMonth > 0 ? recommendedMonthlyPrice / gbPerMonth : 0;
+      const effectivePricePerGb = gbPerMonth > 0 ? recommendedMonthlyPrice / gbPerMonth : "Not defined at zero transfer";
       const grossMarginPct =
         recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
 
@@ -145,7 +156,7 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
       const variableCost = vcpuHours * costPerVcpuHour + memoryGbHours * costPerGbHour;
       const monthlyCost = variableCost + monthlyFixedCost;
       const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const effectivePricePerVcpuHour = vcpuHours > 0 ? recommendedMonthlyPrice / vcpuHours : 0;
+      const effectivePricePerVcpuHour = vcpuHours > 0 ? recommendedMonthlyPrice / vcpuHours : "Not defined at zero vCPU-hours";
       const grossMarginPct =
         recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
 
@@ -196,7 +207,7 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
     }
     case "churn-impact-calculator": {
       const mrr = Math.max(0, toNumber(inputs.mrr));
-      const monthlyChurnPct = clampPercent(toNumber(inputs.monthlyChurnPct));
+      const monthlyChurnPct = inclusivePercent(inputs.monthlyChurnPct);
 
       const monthlyChurnedRevenue = mrr * (monthlyChurnPct / 100);
       const annualChurnedRevenue = monthlyChurnedRevenue * 12;
@@ -205,7 +216,7 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
     }
     case "cohort-retention-curve-calculator": {
       const cohortSize = Math.max(0, toNumber(inputs.cohortSize));
-      const monthlyRetentionPct = clampPercent(toNumber(inputs.monthlyRetentionPct));
+      const monthlyRetentionPct = inclusivePercent(inputs.monthlyRetentionPct);
       const rate = monthlyRetentionPct / 100;
 
       const month1RetentionPct = Math.pow(rate, 1) * 100;
@@ -228,8 +239,10 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
     }
     case "ltv-calculator": {
       const arpa = Math.max(0, toNumber(inputs.arpa));
-      const grossMarginPct = clampPercent(toNumber(inputs.grossMarginPct));
-      const monthlyChurnPct = clampPercent(toNumber(inputs.monthlyChurnPct));
+      const grossMarginPct = inclusivePercent(inputs.grossMarginPct);
+      const monthlyChurnPct = inclusivePercent(inputs.monthlyChurnPct);
+
+      if (monthlyChurnPct === 0) return { ltv: "No finite estimate at zero churn", avgLifetimeMonths: "No finite estimate at zero churn" };
 
       const churnRate = monthlyChurnPct / 100;
       const avgLifetimeMonths = churnRate > 0 ? 1 / churnRate : 0;
@@ -240,21 +253,23 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
     case "cac-payback-period-calculator": {
       const cac = Math.max(0, toNumber(inputs.cac));
       const arpa = Math.max(0, toNumber(inputs.arpa));
-      const grossMarginPct = clampPercent(toNumber(inputs.grossMarginPct));
+      const grossMarginPct = inclusivePercent(inputs.grossMarginPct);
 
       const grossProfitPerMonth = arpa * (grossMarginPct / 100);
-      const paybackMonths = grossProfitPerMonth > 0 ? cac / grossProfitPerMonth : 0;
+      const paybackMonths = grossProfitPerMonth > 0 ? cac / grossProfitPerMonth : cac === 0 ? 0 : "No payback at zero gross profit";
 
       return { paybackMonths, grossProfitPerMonth };
     }
     case "break-even-cac-calculator": {
       const arpa = Math.max(0, toNumber(inputs.arpa));
-      const grossMarginPct = clampPercent(toNumber(inputs.grossMarginPct));
-      const monthlyChurnPct = clampPercent(toNumber(inputs.monthlyChurnPct));
+      const grossMarginPct = inclusivePercent(inputs.grossMarginPct);
+      const monthlyChurnPct = inclusivePercent(inputs.monthlyChurnPct);
       const targetPaybackMonths = Math.max(0, toNumber(inputs.targetPaybackMonths));
 
       const grossProfitPerMonth = arpa * (grossMarginPct / 100);
       const breakEvenCac = grossProfitPerMonth * targetPaybackMonths;
+
+      if (monthlyChurnPct === 0) return { breakEvenCac, ltv: "No finite estimate at zero churn", ltvToCac: "Not defined" };
 
       const churnRate = monthlyChurnPct / 100;
       const avgLifetimeMonths = churnRate > 0 ? 1 / churnRate : 0;
@@ -266,8 +281,8 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
     case "pricing-increase-impact-calculator": {
       const currentPrice = Math.max(0, toNumber(inputs.currentPrice));
       const customers = Math.max(0, toNumber(inputs.customers));
-      const priceIncreasePct = clampPercent(toNumber(inputs.priceIncreasePct));
-      const expectedChurnPct = clampPercent(toNumber(inputs.expectedChurnPct));
+      const priceIncreasePct = Math.max(0, toNumber(inputs.priceIncreasePct));
+      const expectedChurnPct = inclusivePercent(inputs.expectedChurnPct);
 
       const revenueBefore = customers * currentPrice;
       const newPrice = currentPrice * (1 + priceIncreasePct / 100);
@@ -275,13 +290,13 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
       const revenueAfter = remainingCustomers * newPrice;
       const deltaRevenue = revenueAfter - revenueBefore;
 
-      const breakEvenChurnPct = newPrice > 0 ? (1 - revenueBefore / (customers * newPrice)) * 100 : 0;
+      const breakEvenChurnPct = newPrice > 0 && customers > 0 ? (1 - revenueBefore / (customers * newPrice)) * 100 : "Not defined without starting revenue";
 
       return { revenueBefore, revenueAfter, deltaRevenue, breakEvenChurnPct };
     }
     case "annual-discount-calculator": {
       const monthlyPrice = Math.max(0, toNumber(inputs.monthlyPrice));
-      const annualDiscountPct = clampPercent(toNumber(inputs.annualDiscountPct));
+      const annualDiscountPct = Math.min(100, Math.max(0, toNumber(inputs.annualDiscountPct)));
 
       const annualPrice = monthlyPrice * 12 * (1 - annualDiscountPct / 100);
       const effectiveMonthly = annualPrice / 12;
@@ -323,7 +338,7 @@ export function compute(slug: string, inputs: Inputs): CalcResult {
       const requestCost = (requestsPerMonth / 10000) * costPer10kRequests;
       const monthlyCost = storageCost + requestCost + monthlyFixedCost;
       const recommendedMonthlyPrice = margin >= 1 ? 0 : monthlyCost / (1 - margin);
-      const effectivePricePerGb = avgGbStored > 0 ? recommendedMonthlyPrice / avgGbStored : 0;
+      const effectivePricePerGb = avgGbStored > 0 ? recommendedMonthlyPrice / avgGbStored : "Not defined at zero storage";
       const grossMarginPct =
         recommendedMonthlyPrice > 0 ? ((recommendedMonthlyPrice - monthlyCost) / recommendedMonthlyPrice) * 100 : 0;
 

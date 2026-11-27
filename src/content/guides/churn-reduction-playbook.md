@@ -4,7 +4,8 @@ description: "Use retention data to prioritize churn reduction levers."
 updated: "2026-01-31"
 tags: ["retention", "metrics"]
 tools: ["churn-impact-calculator", "cohort-retention-curve-calculator", "nrr-calculator"]
-glossary: ["churn", "churn-mitigation", "retention-curve", "nrr"]
+glossary: ["churn","churn-mitigation"]
+guides: ["retention-curve-analysis","grr-vs-nrr"]
 ---
 
 ## Quick checklist
@@ -39,5 +40,5 @@ glossary: ["churn", "churn-mitigation", "retention-curve", "nrr"]
 ## Related glossary terms
 - [Churn](/glossary/churn/)
 - [Churn Mitigation](/glossary/churn-mitigation/)
-- [Retention Curve](/glossary/retention-curve/)
-- [NRR](/glossary/nrr/)
+- [Retention Curve](/guides/retention-curve-analysis/)
+- [NRR](/guides/grr-vs-nrr/)

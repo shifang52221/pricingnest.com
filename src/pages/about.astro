@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const siteName = import.meta.env.PUBLIC_SITE_NAME ?? "PricingNest";
-const lastReviewed = "2026-03-30";
+const lastReviewed = "2026-11-21";
 const siteUrl = (Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? "https://pricingnest.com").replace(/\/$/, "");
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
 const jsonLd = {
@@ -32,7 +32,7 @@ const jsonLd = {
       plain-English guidance, and reviewable assumptions.
     </p>
     <p class="muted">
-      {siteName} is a maintained editorial toolkit, not a bulk content directory.
+      The calculators use your own rates and assumptions. They do not fetch live cloud-provider prices or validate a contract.
     </p>
     <p class="muted">
       For the full methodology and review policy, see <a href="/methodology/">Methodology</a>.
@@ -76,7 +76,7 @@ const jsonLd = {
       <h2 id="editorial-team" style="margin-top: 1.25rem;">Editorial responsibility</h2>
       <p class="muted">
         PricingNest content is maintained by the <strong>PricingNest Editorial Team</strong>. The team is responsible for
-        calculator inputs, explanatory copy, retained guides, glossary definitions, and update decisions across the site.
+        calculator inputs, explanatory copy, guides, glossary definitions, and update decisions across the site.
         The goal is to make each page clear enough for a founder, operator, or finance partner to review the assumptions
         without relying on black-box output.
       </p>
@@ -84,7 +84,7 @@ const jsonLd = {
       <h2 style="margin-top: 1.25rem;">Who maintains the site</h2>
       <p class="muted">
         PricingNest is maintained as an editorial product rather than an open directory. The <strong>PricingNest Editorial
-        Team</strong> is responsible for retained tool pages, methodology updates, linked glossary terms, and correction
+        Team</strong> is responsible for calculator pages, methodology updates, linked glossary terms, and correction
         handling. When a page is marked reviewed, the editorial team is saying that the formulas, assumptions, and next-step
         guidance were checked together as one decision-support surface.
       </p>
@@ -96,10 +96,7 @@ const jsonLd = {
         operating goal is to keep the strongest tools, supporting guides, and core glossary definitions aligned enough to
         be useful together.
       </p>
-      <p class="muted">
-        That is also why the site is not a bulk content directory. We would rather keep a smaller set of pages with
-        reviewable assumptions than expand the index surface with thin pages that do not help real pricing work.
-      </p>
+      <p class="muted">Published examples are hypothetical unless labeled otherwise. The editorial name identifies responsibility for this site; it does not imply independent certification or professional credentials.</p>
 
       <h2 id="how-calculators-are-built" style="margin-top: 1.25rem;">How calculators are built</h2>
       <ul class="list">
@@ -112,7 +109,7 @@ const jsonLd = {
       <h2 id="review-policy" style="margin-top: 1.25rem;">How pages are reviewed</h2>
       <ul class="list">
         <li>Core pages are reviewed for clarity, output usefulness, and consistency with related guides and glossary terms.</li>
-        <li>We surface who reviewed a page and when it was last reviewed on retained guides and glossary entries.</li>
+        <li>We surface who reviewed a page and when it was last reviewed on guides and glossary entries.</li>
         <li>Tool pages are reviewed for formula clarity, input usefulness, and whether the next-step links still support the main decision.</li>
         <li>We treat a meaningful update as a change to formulas, assumptions, examples, guidance, or trust-critical wording, not a cosmetic edit.</li>
         <li>What counts as a reviewed update includes a formula change, a modeling assumption change, a revised default example, a rewritten interpretation block, or a trust-critical wording fix.</li>
@@ -170,7 +167,7 @@ const jsonLd = {
       </p>
       <p class="muted">
         For operational questions, correction requests, or page-quality concerns, use the <a href="/contact/">Contact</a>
-        page so we can route the issue through the same review path used for retained content.
+        page with the affected URL and a small reproducible example.
       </p>
     </section>
 

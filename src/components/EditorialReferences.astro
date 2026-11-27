@@ -1,0 +1,10 @@
+---
+type Source = { label: string; kind: "internal-input" | "supporting-page" | "external-reference"; href?: string; note?: string };
+const { sources = [] } = Astro.props as { sources?: Source[] };
+const external = sources.filter(source => source.kind === "external-reference" && /^https?:\/\//.test(source.href ?? ""));
+const assumptions = sources.filter(source => source.kind === "internal-input");
+// Supporting pages are navigation, not independent evidence. Their links are
+// already curated in the article's related-resource area.
+---
+{external.length > 0 ? <section class="article-references" aria-label="External references"><h2>External references</h2><ul>{external.map(source => <li><a href={source.href} rel="noopener noreferrer">{source.label}</a>{source.note ? <p>{source.note}</p> : null}</li>)}</ul></section> : null}
+{assumptions.length > 0 ? <details class="article-assumptions"><summary>Model inputs and checks</summary><p>These are assumptions or checks for this model, not independent sources or evidence of customer results.</p><ul>{assumptions.map(source => <li><strong>{source.label}</strong>{source.note ? <p>{source.note}</p> : null}</li>)}</ul></details> : null}

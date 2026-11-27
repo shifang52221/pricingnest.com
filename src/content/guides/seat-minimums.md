@@ -4,7 +4,7 @@ description: "Set minimum seat counts to protect revenue while keeping plans fle
 updated: "2026-01-31"
 tags: ["pricing", "packaging"]
 tools: ["seat-vs-usage-pricing-comparison", "pricing-tier-optimizer", "mrr-calculator"]
-glossary: ["per-seat", "tiers", "minimum-commitment", "arpa-per-seat"]
+glossary: ["seat-based-pricing","tiers","minimum-commitment","arpa-per-seat"]
 ---
 
 ## Quick checklist
@@ -37,7 +37,7 @@ glossary: ["per-seat", "tiers", "minimum-commitment", "arpa-per-seat"]
 - [MRR Calculator](/saas-pricing/mrr-calculator/)
 
 ## Related glossary terms
-- [Per Seat](/glossary/per-seat/)
+- [Per Seat](/glossary/seat-based-pricing/)
 - [Tiers](/glossary/tiers/)
 - [Minimum Commitment](/glossary/minimum-commitment/)
 - [ARPA per Seat](/glossary/arpa-per-seat/)

@@ -1,13 +1,13 @@
 ---
 title: "Compute Cost Modeling Guide"
 description: "Build a clean compute cost model for vCPU and memory usage, then translate it into a margin-safe price."
-updated: "2026-03-30"
+updated: "2026-11-27"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-03-30"
+reviewed: "2026-11-27"
 tags: ["cloud-costs", "unit-economics"]
 tools: ["compute-cost-estimator", "monthly-cloud-cost-estimator", "usage-based-pricing-calculator"]
-glossary: ["cogs", "gross-margin", "unit-cost"]
+glossary: ["cogs","gross-margin","unit-cost"]
 sources:
   - kind: "internal-input"
     label: "Cloud billing export and workload mix review"
@@ -25,6 +25,23 @@ sources:
     href: "/glossary/unit-cost/"
     note: "Keep the pricing model anchored to a consistent unit-cost definition across finance and product teams."
 ---
+
+## Worked example: why an allocated CPU price includes more than CPU
+
+Assume 1,000 vCPU-hours at $0.03 each, 2,000 memory GB-hours at $0.004 each, and $12 of fixed monthly overhead. These are hypothetical blended rates.
+
+| Cost | Calculation | Amount |
+| --- | --- | ---: |
+| CPU | 1,000 × $0.03 | $30 |
+| Memory | 2,000 × $0.004 | $8 |
+| Fixed overhead | Monthly allocation | $12 |
+| Total | $30 + $8 + $12 | $50 |
+
+At a 75% modeled margin, required monthly revenue is $50 / 0.25 = **$200**. Dividing that by 1,000 vCPU-hours produces an allocated selling price of **$0.20 per vCPU-hour**. This allocation includes memory and overhead; it is not a CPU-only cost or a cloud provider quote.
+
+If memory usage doubles to 4,000 GB-hours while CPU usage is unchanged, cost becomes $58 and the revenue floor becomes $232. The allocated CPU price rises to $0.232 even though the CPU rate did not change. This is why workload shape matters when one public metric is asked to recover multiple cost drivers.
+
+Keep the original $0.20 selling price for the memory-heavy case and revenue stays $200. Margin falls to ($200 − $58) / $200 = **71%**, not 75%. The $232 floor answers what revenue would restore the target, not what the customer actually pays. At zero vCPU-hours the per-vCPU allocation is undefined even if memory costs remain.
 
 ## When compute should be priced explicitly
 
@@ -97,8 +114,8 @@ workload-specific surcharge may be more honest than pretending every compute pat
 
 The compute tools should help you decide on structure, not just produce a number:
 
-- Use the [Compute Cost Estimator](/saas-pricing/compute-cost-estimator/) to see whether your candidate price still
-  supports the target gross margin under both base and heavy scenarios.
+- Use the [Compute Cost Estimator](/saas-pricing/compute-cost-estimator/) to derive a revenue floor from supplied CPU,
+  memory and fixed-cost assumptions. It does not accept a candidate selling price; calculate its actual margin separately.
 - Compare the fixed-cost share of total cost. If fixed overhead is too large, a base fee is probably safer than trying
   to hide everything in one unit price.
 - If the implied per-unit price looks high, check whether you are pricing a storage or bandwidth problem as if it were a
@@ -111,6 +128,18 @@ The output is most useful when it tells you which packaging decision to make nex
 price table.
 
 ## Next steps
+
+### Establish a workload baseline before assigning a unit price
+
+Measure CPU-hours and memory GB-hours over a representative service period, and use effective rates after applicable
+commitments or discounts. Record standby, redundancy and support allocations explicitly rather than assuming that
+idle capacity costs nothing. Reconcile the measured components against invoices and keep compute distinct from storage
+and delivery when those charges are already modeled elsewhere.
+
+For a hypothetical baseline, 1,000 jobs consume 500 vCPU-hours at $0.04 and 1,000 memory GB-hours at $0.005, with $15
+fixed expense. Total cost is $20 + $5 + $15 = $40; manually allocated average cost is $0.04 per job. The compute tool
+does not receive job count. A measured peak or a chosen safety buffer must be labeled separately, and does not by
+itself require segmentation or a platform fee. Review how each workload and commitment affects the proposed tariff.
 
 - Re-run the model using average and heavy usage assumptions so you can compare steady-state and bursty workloads.
 - Separate CPU, memory, and fixed support cost before discussing final packaging.

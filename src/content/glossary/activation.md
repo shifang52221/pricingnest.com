@@ -3,8 +3,8 @@ title: "Activation"
 description: "The moment a user experiences core value; the hinge point between signup and habit."
 updated: "2026-01-30"
 category: "metrics"
-guides: ["trial-to-paid-pricing", "arrr-funnel-pricing", "onboarding-to-retention"]
-glossary: ["time-to-value","arrr","retention-curve"]
+guides: ["trial-to-paid-pricing","arrr-funnel-pricing","onboarding-to-retention","retention-curve-analysis"]
+glossary: ["time-to-value","arrr"]
 ---
 ## Definition
 Activation is the moment a user reaches a first meaningful outcome that signals product value.
@@ -28,4 +28,4 @@ Define one primary activation event, then measure activation rate and time-to-ac
 ## Related glossary terms
 - [Time To Value](/glossary/time-to-value/)
 - [ARRR Funnel](/glossary/arrr/)
-- [Retention Curve](/glossary/retention-curve/)
+- [Retention Curve](/guides/retention-curve-analysis/)

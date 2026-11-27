@@ -1,0 +1,649 @@
+[
+  {
+    "collection": "glossary",
+    "slug": "arpa",
+    "status": "reviewed-rewritten-validated-noindex",
+    "userTask": "Define average recurring revenue per account with the same account population and reporting period as CAC and LTV inputs.",
+    "reason": "Account and user denominators differ from seats; ARPA is not equivalent to ARPA per seat. None of the existing dedicated definitions supplies the full account-versus-user counting task.",
+    "findings": [
+      "Title mixes ARPA and ARPU without separate denominators.",
+      "Revenue per account alone does not establish customer value or willingness to pay.",
+      "Same-cohort and paid/free account policy require a complete example."
+    ],
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Rewritten with distinct account/user definitions, matching periods and populations, numerical denominator examples and actual calculator limits. Existing noindex preserved.",
+    "sourceSha256": "51505ab7b639c72162cf1c4b924abca1427490b7b6c2c0ff298ed6949af78e44",
+    "validation": {
+      "node": "passed",
+      "browser": "independent route, noindex, mobile width and examples passed",
+      "indexing": "unchanged"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "arpu",
+    "status": "reviewed-rewritten-validated-noindex",
+    "userTask": "Define average revenue per user, state paid versus all-user denominators and distinguish it from account-level ARPA.",
+    "reason": "A user is not necessarily a billable seat or customer account; redirecting to the seat metric would change the question. Review merging with a rewritten ARPA/ARPU definition only after both denominators and examples are covered.",
+    "findings": [
+      "Flat ARPU with growing usage does not alone prove missed customer value.",
+      "Consumer-app generalization lacks a stated evidence source.",
+      "Needs explicit cohort, period, paid/free and recurring-revenue scope."
+    ],
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Rewritten with distinct account/user definitions, matching periods and populations, numerical denominator examples and actual calculator limits. Existing noindex preserved.",
+    "sourceSha256": "9bd10c70397f1d4c92c06d6af830d875718392d46938d53f09b5c343e0e33f53",
+    "validation": {
+      "node": "passed",
+      "browser": "independent route, noindex, mobile width and examples passed",
+      "indexing": "unchanged"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "renewal-forecasting",
+    "userTask": "Estimate renewal-period outcomes from account dates, probabilities, expansion and contraction assumptions.",
+    "reason": "A forecast is not equivalent to an annual discount explanation or a static MRR bridge. No current destination fully covers probability calibration, uncertainty and due-date ledgers.",
+    "findings": [
+      "The MRR tool does not normalize or forecast contracts.",
+      "Needs a worked probability-weighted renewal ledger and comparison with actuals."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Rewritten as a distinct planning or operating model with explicit inputs, period/event definitions, hypothetical complete example and actual tool limits.",
+    "sourceSha256": "6cc81776304cc4f291fd61d18200702fee958461678590255502f130e24ef73c",
+    "validation": {
+      "node": "43 test files passed including planning ledger and boundary arithmetic",
+      "browser": "37 tests passed including retained route, noindex, mobile examples and anchor targets",
+      "indexing": "unchanged"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "ramp-pricing",
+    "userTask": "Specify a staged onboarding-price schedule and calculate period costs, transition invoices and customer obligations.",
+    "reason": "A multi-period ramp tariff is not equivalent to one price increase or a static LTV estimate. Preserve until the complete schedule and boundaries are rewritten.",
+    "findings": [
+      "Price-change and churn tools do not infer ramp-end loss risk.",
+      "Needs explicit eligibility, milestones, transition dates, costs and invoice examples."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Rewritten as a distinct planning or operating model with explicit inputs, period/event definitions, hypothetical complete example and actual tool limits.",
+    "sourceSha256": "9103b3207e65a6238e93bfc81bc628b3e0d43bea0259b4385ca5d2ef4e184fb0",
+    "validation": {
+      "node": "43 test files passed including planning ledger and boundary arithmetic",
+      "browser": "37 tests passed including retained route, noindex, mobile examples and anchor targets",
+      "indexing": "unchanged"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "ramp",
+    "userTask": "Measure time-varying paid adoption and its effect on realized gross-profit recovery.",
+    "reason": "Observed adoption ramp is not the same task as a temporary discounted tariff or time-to-first-value definition.",
+    "findings": [
+      "Slow ramp alone does not prescribe longer trials or cheaper entry pricing.",
+      "Needs a time-series example distinguishing adoption, revenue and gross profit."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Rewritten as a distinct planning or operating model with explicit inputs, period/event definitions, hypothetical complete example and actual tool limits.",
+    "sourceSha256": "0b88a7a9743a33e391944b6aab72e8083c146e4fd2f4acd084867c4ef473ff51",
+    "validation": {
+      "node": "43 test files passed including planning ledger and boundary arithmetic",
+      "browser": "37 tests passed including retained route, noindex, mobile examples and anchor targets",
+      "indexing": "unchanged"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "grace-period",
+    "userTask": "Define delayed enforcement after payment failure or a service limit, including eligible recovery and expiry conditions.",
+    "reason": "A payment-failure grace window cannot redirect to a tier-overage policy without losing collection and access rules. Retain while separating the two cases.",
+    "findings": [
+      "No fixed grace length guarantees lower churn.",
+      "Needs payment retries, billable continuation, admin notices, expiry, restrictions and restoration examples."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Rewritten as a distinct planning or operating model with explicit inputs, period/event definitions, hypothetical complete example and actual tool limits.",
+    "sourceSha256": "624e47a1876d36f23a87b0877cd5f32560375057445af603803fde3309ddaf75",
+    "validation": {
+      "node": "43 test files passed including planning ledger and boundary arithmetic",
+      "browser": "37 tests passed including retained route, noindex, mobile examples and anchor targets",
+      "indexing": "unchanged"
+    }
+  },
+  {
+    "slug": "api-free-tier-guardrails",
+    "userTask": "Control no-charge API service exposure using explicit eligibility, free call window, abuse protections and authorized paid transition.",
+    "reason": "A free API offer has unpaid account and failed-attempt costs and abuse/identity controls; a paid included allowance does not fully answer those questions.",
+    "findings": [
+      "Short evaluation windows are not demonstrated to cause paid upgrades.",
+      "Needs distinct billable and nonbillable API cost example, aggregate free-account budget and abuse/enforcement checks."
+    ],
+    "collection": "guides",
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with an independently checked hypothetical ledger, explicit population/event/period definitions and actual calculator limits; original independent URL and noindex preserved.",
+    "sourceSha256": "6065ad5133a061b6a5e16090947f115911569d4a50a3086ad70a1f03e8ba777a",
+    "validation": {
+      "node": "44 test files passed, including free/trial/credit numeric and UTC boundaries",
+      "browser": "38 tests passed, including independent noindex routes, ledgers, mobile overflow and heading targets",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "slug": "free-tier-modeling",
+    "userTask": "Calculate the aggregate service budget and conversion assumptions for ongoing free accounts without presenting simulated paid uptake as evidence.",
+    "reason": "A free portfolio budget differs from a single paid allowance invoice. Retain until explicit account activity, support and nonpaying cost scenarios are written.",
+    "findings": [
+      "No tool predicts free-to-paid conversion.",
+      "Needs total eligible-account cost, fixed/variable allocation and an uncertainty example rather than generic generosity claims."
+    ],
+    "collection": "guides",
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with an independently checked hypothetical ledger, explicit population/event/period definitions and actual calculator limits; original independent URL and noindex preserved.",
+    "sourceSha256": "e5cbffbe2bcf21cf20c69b9c283b541bbe26583f8b2ab1d11745752eb8fbd80d",
+    "validation": {
+      "node": "44 test files passed, including free/trial/credit numeric and UTC boundaries",
+      "browser": "38 tests passed, including independent noindex routes, ledgers, mobile overflow and heading targets",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "slug": "trial-to-paid-pricing",
+    "userTask": "Specify trial expiration, eligible attainment, authorization and first paid invoice, with measured conversion opportunity windows.",
+    "reason": "The contractual trial-to-paid transition is not the same task as time to a useful product event; it needs its own acceptance, charge and cancellation example.",
+    "findings": [
+      "Tier optimizer and MRR calculator do not predict conversion.",
+      "Needs eligible denominator, incomplete trials, consent, charge date and observed retention after transition."
+    ],
+    "collection": "guides",
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with an independently checked hypothetical ledger, explicit population/event/period definitions and actual calculator limits; original independent URL and noindex preserved.",
+    "sourceSha256": "e237d2d295a8d610d23f32349af75ea2be7f067d55671ca6cfaaffc5d5999699",
+    "validation": {
+      "node": "44 test files passed, including free/trial/credit numeric and UTC boundaries",
+      "browser": "38 tests passed, including independent noindex routes, ledgers, mobile overflow and heading targets",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "slug": "usage-credit-expiration-policy",
+    "userTask": "Track purchased/promotional credit balances, consumption order, expiry, transfers and customer notice against a versioned rate card.",
+    "reason": "Prepaid credit units, eligible services and monetary liabilities cannot be treated as a monthly included allowance or generic overage rule.",
+    "findings": [
+      "No universal minimum 30-day validity or 30/7 reminder schedule is justified here.",
+      "Needs a balance ledger, conversion, expiry/restoration and refund/accounting boundaries with provider and jurisdiction checks."
+    ],
+    "collection": "guides",
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with an independently checked hypothetical ledger, explicit population/event/period definitions and actual calculator limits; original independent URL and noindex preserved.",
+    "sourceSha256": "8c03bd8506e708642fc5f7aefd2073f386992256daa034af89157028bc7ee41a",
+    "validation": {
+      "node": "44 test files passed, including free/trial/credit numeric and UTC boundaries",
+      "browser": "38 tests passed, including independent noindex routes, ledgers, mobile overflow and heading targets",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "slug": "expansion-forecasting",
+    "userTask": "Forecast future existing-account changes from explicit opportunities, dates, conditional recurring amounts and scenario probabilities.",
+    "reason": "A historical NRR bridge and a renewal-only probability ledger do not cover all midterm cross-sell, adoption and expansion opportunities. Retain for a full pipeline and downside ledger.",
+    "findings": [
+      "NRR/MRR tools reconcile supplied amounts and do not estimate future expansion.",
+      "Needs probabilities, eligibility, duplicate opportunity controls, concentration and calibration against completed opportunities."
+    ],
+    "collection": "guides",
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with distinct opportunity, seat-population or alternative channel-settlement ledgers, independently checked arithmetic, explicit assumptions and actual calculator boundaries. Original URL and noindex preserved.",
+    "sourceSha256": "e950228521f58e13bfe17d078d4ca9d5fb5a2615386c1d8d515955177e717cbb",
+    "validation": {
+      "node": "45 test files passed including opportunity expectations, seat bills and returns/commission arithmetic",
+      "browser": "39 tests passed including independent routes, noindex, mobile tables, heading targets and page-error checks",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "slug": "seat-utilization-forecast",
+    "userTask": "Forecast distinct active and paid seat counts over a defined window and compare the resulting contractual bill and adoption assumptions.",
+    "reason": "A current seat-count definition does not answer a future utilization distribution or seasonal seat-path task. Preserve until a measured baseline and forecast-error example are complete.",
+    "findings": [
+      "No universal 80% utilization prompt or three-month forecasting window is justified.",
+      "Needs purchased/active/billable seat definitions, future scenario paths, minimums, error and rollout evidence."
+    ],
+    "collection": "guides",
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with distinct opportunity, seat-population or alternative channel-settlement ledgers, independently checked arithmetic, explicit assumptions and actual calculator boundaries. Original URL and noindex preserved.",
+    "sourceSha256": "d35d6bba5fdb998f514d28fb359377a541fe922bde2fb8d7e2203d7cf2de8c83",
+    "validation": {
+      "node": "45 test files passed including opportunity expectations, seat bills and returns/commission arithmetic",
+      "browser": "39 tests passed including independent routes, noindex, mobile tables, heading targets and page-error checks",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "slug": "partner-reseller-pricing",
+    "userTask": "Reconcile partner sell-through, purchase discount, commissions, refunds, tax and renewal obligations to supplier net economics.",
+    "reason": "A public rate card and direct quote process omit partner settlement, channel responsibility and transfer-pricing terms. Redirecting would lose the principal channel task.",
+    "findings": [
+      "Price back-solving does not model partner margin, channel conflict or negotiated settlements.",
+      "Needs separate supplier/partner/customer cash and revenue ledger, discount versus commission, returns and renewal scenarios."
+    ],
+    "collection": "guides",
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with distinct opportunity, seat-population or alternative channel-settlement ledgers, independently checked arithmetic, explicit assumptions and actual calculator boundaries. Original URL and noindex preserved.",
+    "sourceSha256": "7ce4c01b097e7d241c02991967c2389d3b531938e18f26be3faeb2bf226e737c",
+    "validation": {
+      "node": "45 test files passed including opportunity expectations, seat bills and returns/commission arithmetic",
+      "browser": "39 tests passed including independent routes, noindex, mobile tables, heading targets and page-error checks",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "capacity-planning-pricing",
+    "userTask": "Translate observed time-window demand, headroom and capacity step changes into explicit workload-cost scenarios.",
+    "reason": "A monthly resource total does not cover concurrency, queues, capacity reservation and failure/recovery evidence. Retain until a step-cost ledger and service-capacity acceptance tests are written.",
+    "findings": [
+      "A monthly P90 account volume is not a per-second peak capacity requirement.",
+      "Needs threshold/standby/reservation assumptions, total cost and unchanged-tariff scenarios; tools do not simulate scaling."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with forecast-origin/error, capacity-step or versioned conversion ledger, independently checked numerical examples and actual calculator limits; existing URL and noindex retained.",
+    "sourceSha256": "b821dd0c21f11d0a814b03d70fd0595e878e8c165b35af48003549173c73f301",
+    "validation": {
+      "node": "47 test files passed including forecast errors, service-capacity steps, credit operation mix and token category/rounding arithmetic",
+      "browser": "41 tests passed including independent noindex routes, sample tables, mobile overflow, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "usage-forecasting-pricing",
+    "userTask": "Estimate future billable quantity distributions and timing, compare forecast errors, and translate a fixed tariff into scenario invoices.",
+    "reason": "Static worked bills and metering validation do not establish a forecasting method, time-series population, calibration or seasonal uncertainty.",
+    "findings": [
+      "The unit-floor calculator solves a target price rather than validating a supplied tariff or predicting use.",
+      "Needs forecast origin, observed history, assumptions, seasonality, error and completed-period evaluation."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with forecast-origin/error, capacity-step or versioned conversion ledger, independently checked numerical examples and actual calculator limits; existing URL and noindex retained.",
+    "sourceSha256": "a03e8089da5c8aee535d4536cb52734c7429500e81143b9671f341709d5c21f4",
+    "validation": {
+      "node": "47 test files passed including forecast errors, service-capacity steps, credit operation mix and token category/rounding arithmetic",
+      "browser": "41 tests passed including independent noindex routes, sample tables, mobile overflow, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "usage-forecast",
+    "userTask": "Define future-use forecasts separately from observations and selected scenarios, including time unit and uncertainty.",
+    "reason": "A usage projection is not a measurement definition, pricing threshold or static floor. Keep while reconciling its future role with a rewritten forecasting guide.",
+    "findings": [
+      "Growth or variance alone does not mandate tiered pricing, minimums or caps.",
+      "Needs a stated horizon, measured baseline, scenario-versus-percentile distinction and forecast/actual example."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with forecast-origin/error, capacity-step or versioned conversion ledger, independently checked numerical examples and actual calculator limits; existing URL and noindex retained.",
+    "sourceSha256": "94a6e61e7f67a13dd68d15ec06c2a25b484246d7cb81416aab23b0042362634f",
+    "validation": {
+      "node": "47 test files passed including forecast errors, service-capacity steps, credit operation mix and token category/rounding arithmetic",
+      "browser": "41 tests passed including independent noindex routes, sample tables, mobile overflow, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "unit-test-scenario",
+    "userTask": "Specify transparent hypothetical price/cost cases and compare them with measured distribution quantiles.",
+    "reason": "Scenario modeling is a separate methodological task from one metric definition. The old slug and current generic page need an explicit publication/migration decision after a complete rewritten example.",
+    "findings": [
+      "Best/base/worst scenarios are not automatically P50/P90.",
+      "Needs changed assumptions, fixed public tariff, result ranges and evidence limits rather than prescribing all high scenarios as margin protection."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with sample population, period, explicit quantile convention, ties/empty cases or unchanged-tariff scenarios; NIST method reference verified for percentile definitions. No index or URL change.",
+    "validation": {
+      "node": "46 files passed including percentile and fixed-tariff numerical checks",
+      "browser": "40 tests passed including independent noindex, mobile samples, reference links and heading targets",
+      "reviewDate": "2026-11-23",
+      "indexing": "unchanged"
+    },
+    "sourceSha256": "d4f10a25d8ff40c314902f093b6db4e6f03cfd46c03ec9ab1dff4164564cae04"
+  },
+  {
+    "collection": "guides",
+    "slug": "credit-based-pricing-model",
+    "userTask": "Define a versioned conversion from product usage to purchased credit consumption and assess the resulting tariff and cost at different workloads.",
+    "reason": "Credit pricing and currency/unit conversion are distinct from credit lot expiry; the existing expiry ledger remains noindex and is not a complete substitute for selecting and publishing a conversion.",
+    "findings": [
+      "A named credit does not automatically track customer value or stable cost.",
+      "Needs multi-operation conversion example, unchanged tariff/cost comparison, rounding, conversion-version and buyer estimate checks."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "resolution": "Full rewrite with forecast-origin/error, capacity-step or versioned conversion ledger, independently checked numerical examples and actual calculator limits; existing URL and noindex retained.",
+    "sourceSha256": "8aa813587ab423127815a942adfc22d9b076cca2c797c5d55733c7da39c766c1",
+    "validation": {
+      "node": "47 test files passed including forecast errors, service-capacity steps, credit operation mix and token category/rounding arithmetic",
+      "browser": "41 tests passed including independent noindex routes, sample tables, mobile overflow, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "acv",
+    "userTask": "Annualize a defined eligible contract amount and separate recurring ACV from one-time amounts.",
+    "reason": "Annualization policy and committed term differ from ARR multiplication; retain until a complete multi-year ledger with explicit inclusions is written.",
+    "findings": [
+      "Annualization policy and committed term differ from ARR multiplication; retain until a complete multi-year ledger with explicit inclusions is written."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-23",
+    "resolution": "Full rewrite using consistent hypothetical two-year accepted lines, explicit recurring/one-time eligibility, optional and variable exclusions, activity/amendment policy and invoice/collection reconciliation. Operational metrics are not accounting recognition; existing URL and noindex preserved.",
+    "sourceSha256": "f4ac9a10c5e81a83c71970b485fcee9307e484f7e9410b8dc42f9b11688b029f",
+    "validation": {
+      "node": "48 test files passed including scoped totals, annualization, amendments, invoice/collection and recurring bridge",
+      "browser": "42 tests passed including independent noindex routes, sample amounts, mobile width, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "bookings",
+    "userTask": "Report signed contract amounts under a declared booking policy separately from cash, invoices and recurring run rate.",
+    "reason": "Bookings can include eligible one-time items; the old instruction to normalize all bookings to ARR is not valid. Needs signed, cancelable and usage-estimate examples.",
+    "findings": [
+      "Bookings can include eligible one-time items; the old instruction to normalize all bookings to ARR is not valid. Needs signed, cancelable and usage-estimate examples."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-23",
+    "resolution": "Full rewrite using consistent hypothetical two-year accepted lines, explicit recurring/one-time eligibility, optional and variable exclusions, activity/amendment policy and invoice/collection reconciliation. Operational metrics are not accounting recognition; existing URL and noindex preserved.",
+    "sourceSha256": "8239bb8b79834f7c0f21b10e1ea72c38b43861d944f1643a82c7d2424ee1b43a",
+    "validation": {
+      "node": "48 test files passed including scoped totals, annualization, amendments, invoice/collection and recurring bridge",
+      "browser": "42 tests passed including independent noindex routes, sample amounts, mobile width, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "contract-value",
+    "userTask": "Distinguish full-term committed contract value, annualized conventions, variable usage and optional renewals.",
+    "reason": "Generic quote totals do not define an organization?s TCV/ACV or cancellation rules. Needs a declared policy and reconciled contract example.",
+    "findings": [
+      "Generic quote totals do not define an organization?s TCV/ACV or cancellation rules. Needs a declared policy and reconciled contract example."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-23",
+    "resolution": "Full rewrite using consistent hypothetical two-year accepted lines, explicit recurring/one-time eligibility, optional and variable exclusions, activity/amendment policy and invoice/collection reconciliation. Operational metrics are not accounting recognition; existing URL and noindex preserved.",
+    "sourceSha256": "43b552c16cee0cd6c68822cf32a5c823fcbdc5702be0b6f7805db1d751d0a3c1",
+    "validation": {
+      "node": "48 test files passed including scoped totals, annualization, amendments, invoice/collection and recurring bridge",
+      "browser": "42 tests passed including independent noindex routes, sample amounts, mobile width, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "tcv",
+    "userTask": "Sum eligible consideration over a stated committed term with recurring and nonrecurring components separated.",
+    "reason": "Long-term totals cannot be treated as ARR, collection or recognized revenue; retain while term/cancellation/usage conventions are modeled.",
+    "findings": [
+      "Long-term totals cannot be treated as ARR, collection or recognized revenue; retain while term/cancellation/usage conventions are modeled."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-23",
+    "resolution": "Full rewrite using consistent hypothetical two-year accepted lines, explicit recurring/one-time eligibility, optional and variable exclusions, activity/amendment policy and invoice/collection reconciliation. Operational metrics are not accounting recognition; existing URL and noindex preserved.",
+    "sourceSha256": "3939a372b77dee839ee6564e9ff568ec9baf38fac4c3b415e1af2bc34d4031f4",
+    "validation": {
+      "node": "48 test files passed including scoped totals, annualization, amendments, invoice/collection and recurring bridge",
+      "browser": "42 tests passed including independent noindex routes, sample amounts, mobile width, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "revenue-recognition",
+    "userTask": "Explain performance-based accounting revenue separately from contract, invoice, cash and recurring metrics.",
+    "reason": "Recognition is not always straight-line and invoicing does not determine satisfaction of obligations. Needs appropriate primary guidance and explicitly limited illustration.",
+    "findings": [
+      "Recognition is not always straight-line and invoicing does not determine satisfaction of obligations. Needs appropriate primary guidance and explicitly limited illustration."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-27",
+    "resolution": "Compared equal advance payments with different transfer evidence and contract liabilities under stated IFRS 15 assumptions.",
+    "sourceSha256": "2123242837793db3400dfd9f1ab32a574b30eb65ae11db42e2622e3d06effc74",
+    "validation": {
+      "node": "50 test files passed including rendered schedule reconciliation",
+      "browser": "44 tests passed including mobile route, example, source and width checks",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-27"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "contract-value-modeling",
+    "userTask": "Build a dated multi-year contract ledger with eligibility, concessions, committed amounts and optional/variable components.",
+    "reason": "ARR times years plus a minimum can double count included commitments; needs a full term and scope example rather than merging into a rate-card definition.",
+    "findings": [
+      "ARR times years plus a minimum can double count included commitments; needs a full term and scope example rather than merging into a rate-card definition."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-23",
+    "resolution": "Full rewrite using consistent hypothetical two-year accepted lines, explicit recurring/one-time eligibility, optional and variable exclusions, activity/amendment policy and invoice/collection reconciliation. Operational metrics are not accounting recognition; existing URL and noindex preserved.",
+    "sourceSha256": "ade63d7e4c8876b9f0002559cf871227f1e1f495b1fe75662cb0690344a9d3d1",
+    "validation": {
+      "node": "48 test files passed including scoped totals, annualization, amendments, invoice/collection and recurring bridge",
+      "browser": "42 tests passed including independent noindex routes, sample amounts, mobile width, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "revenue-recognition-basics",
+    "userTask": "Illustrate contract obligations, transaction-price allocation and timing without turning operational MRR into accounting revenue.",
+    "reason": "Current generic checklist cannot support professional accounting claims. Retain for verified guidance, clear jurisdiction/framework scope and a simple conditional example.",
+    "findings": [
+      "Current generic checklist cannot support professional accounting claims. Retain for verified guidance, clear jurisdiction/framework scope and a simple conditional example."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-27",
+    "resolution": "Allocated a fixed bundle by relative stand-alone prices; reconciled period revenue, cash, receivable and contract liability including delayed training.",
+    "sourceSha256": "21721ea10c1a2903c09dceecaebe003744285a763a2314aa348ea553cae66016",
+    "validation": {
+      "node": "50 test files passed including rendered schedule reconciliation",
+      "browser": "44 tests passed including mobile route, example, source and width checks",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-27"
+    }
+  },
+  {
+    "collection": "glossary",
+    "slug": "p50",
+    "userTask": "Calculate and interpret the median for a specified population, time window and quantile convention.",
+    "reason": "With ties it is not always true that half use strictly less and half strictly more; a measured median does not select an optimal allowance.",
+    "findings": [
+      "With ties it is not always true that half use strictly less and half strictly more; a measured median does not select an optimal allowance."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-23",
+    "resolution": "Full rewrite with sample population, period, explicit quantile convention, ties/empty cases or unchanged-tariff scenarios; NIST method reference verified for percentile definitions. No index or URL change.",
+    "validation": {
+      "node": "46 files passed including percentile and fixed-tariff numerical checks",
+      "browser": "40 tests passed including independent noindex, mobile samples, reference links and heading targets",
+      "reviewDate": "2026-11-23",
+      "indexing": "unchanged"
+    },
+    "sourceSha256": "b48e37316933f0ad472c524fa47d165cd172d5b305cae2ac8df9230d9e4291dd"
+  },
+  {
+    "collection": "glossary",
+    "slug": "p90",
+    "userTask": "Calculate and interpret a 90th percentile using a stated convention and measured sample.",
+    "reason": "Ties, interpolation and finite samples matter; P90 is neither a chosen +25% scenario nor a prescription for higher prices.",
+    "findings": [
+      "Ties, interpolation and finite samples matter; P90 is neither a chosen +25% scenario nor a prescription for higher prices."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-23",
+    "resolution": "Full rewrite with sample population, period, explicit quantile convention, ties/empty cases or unchanged-tariff scenarios; NIST method reference verified for percentile definitions. No index or URL change.",
+    "validation": {
+      "node": "46 files passed including percentile and fixed-tariff numerical checks",
+      "browser": "40 tests passed including independent noindex, mobile samples, reference links and heading targets",
+      "reviewDate": "2026-11-23",
+      "indexing": "unchanged"
+    },
+    "sourceSha256": "58a75cc00bb480a5047bde1357bc7b9401313f1ac5f48e79442a7693435dac62"
+  },
+  {
+    "collection": "glossary",
+    "slug": "token-pricing",
+    "userTask": "Map model-specific input/output/cache token measurements to a versioned tariff and actual service cost.",
+    "reason": "Token-to-character ratios are not universal and tiers/minimums are not mandatory; needs a complete input/output and rounding example.",
+    "findings": [
+      "Token-to-character ratios are not universal and tiers/minimums are not mandatory; needs a complete input/output and rounding example."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-23",
+    "resolution": "Full rewrite with forecast-origin/error, capacity-step or versioned conversion ledger, independently checked numerical examples and actual calculator limits; existing URL and noindex retained.",
+    "sourceSha256": "dc8ad1339c3a15a5fed2dcaeca25434018c4a791c10391707ce3cf8a4acf9f2b",
+    "validation": {
+      "node": "47 test files passed including forecast errors, service-capacity steps, credit operation mix and token category/rounding arithmetic",
+      "browser": "41 tests passed including independent noindex routes, sample tables, mobile overflow, heading targets and page errors",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-23"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "churn-risk-scoring",
+    "userTask": "Construct and validate a pre-outcome risk score with explicit prediction horizon, eligible population and intervention limits.",
+    "reason": "No fixed four-to-six-signal or score-update rule is justified; needs leakage prevention, temporal validation, calibration and false-positive example.",
+    "findings": [
+      "No fixed four-to-six-signal or score-update rule is justified; needs leakage prevention, temporal validation, calibration and false-positive example."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-27",
+    "resolution": "Separated precision, recall and false-positive denominators; compared accuracy to the no-cancellation baseline without implying intervention impact.",
+    "sourceSha256": "37e96f4d4a592eb9273699a0f60880b6a18b7b666b5fbb60ffea7affee4e611c",
+    "validation": {
+      "node": "49 test files passed including risk, audit and dunning models",
+      "browser": "43 tests passed including independent mobile noindex routes, worked examples and heading targets",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-27"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "revenue-leakage-audit",
+    "userTask": "Reconcile metered rights, authorized tariff, invoice, credit, payment and accounting ledgers with categorized differences.",
+    "reason": "Refunds do not necessarily reduce recurring MRR; underbilling, collection and recognition timing are distinct, requiring a multi-ledger example.",
+    "findings": [
+      "Refunds do not necessarily reduce recurring MRR; underbilling, collection and recognition timing are distinct, requiring a multi-ledger example."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-27",
+    "resolution": "Reconciled a $20 underbill and $50 open balance against the $70 cash gap, keeping the authorized credit and recurring revenue separate.",
+    "sourceSha256": "d4858b34c54d459c4e42426378e62f438a1f13482b3a928e0f7d25a2f5c0c913",
+    "validation": {
+      "node": "49 test files passed including risk, audit and dunning models",
+      "browser": "43 tests passed including independent mobile noindex routes, worked examples and heading targets",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-27"
+    }
+  },
+  {
+    "collection": "guides",
+    "slug": "billing-dunning-strategy",
+    "userTask": "Operate permitted payment-recovery attempts, notices and access restoration from authoritative provider events.",
+    "reason": "Dunning is a collection workflow beyond a simple grace-period definition; needs idempotency, retries, hard failures, consent and completed-event recovery ledger.",
+    "findings": [
+      "Dunning is a collection workflow beyond a simple grace-period definition; needs idempotency, retries, hard failures, consent and completed-event recovery ledger."
+    ],
+    "status": "reviewed-rewritten-validated-noindex",
+    "finalAction": "retain-noindex",
+    "backlinks": "not-provided",
+    "reviewDate": "2026-11-27",
+    "resolution": "Reconciled duplicate and delayed events, partial settlement and credits; distinguished invoice recovery counts from the $640 cash recovery.",
+    "sourceSha256": "d2220652c82a91bc5683f42caa43b7712438c600b8e9ebdf132e5eaf771b3a8e",
+    "validation": {
+      "node": "49 test files passed including risk, audit and dunning models",
+      "browser": "43 tests passed including independent mobile noindex routes, worked examples and heading targets",
+      "indexing": "unchanged",
+      "reviewDate": "2026-11-27"
+    }
+  }
+]

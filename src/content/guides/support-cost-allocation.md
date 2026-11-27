@@ -4,7 +4,7 @@ description: "Allocate support costs to pricing tiers to protect margins."
 updated: "2026-01-31"
 tags: ["unit-economics", "pricing"]
 tools: ["usage-based-pricing-calculator", "pricing-tier-optimizer", "mrr-calculator"]
-glossary: ["support-costs", "gross-margin", "cogs", "arpa"]
+glossary: ["support-costs","gross-margin","cogs","arpa"]
 ---
 
 ## Quick checklist

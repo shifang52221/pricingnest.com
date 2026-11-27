@@ -4,7 +4,7 @@ description: "Onboard users to usage pricing with forecasts and guardrails."
 updated: "2026-01-31"
 tags: ["onboarding", "usage-based-pricing"]
 tools: ["usage-based-pricing-calculator", "tiered-usage-pricing-calculator"]
-glossary: ["usage-based-pricing", "bill-shock", "time-to-value", "activation"]
+glossary: ["usage-based-pricing","bill-shock","time-to-value","activation"]
 ---
 
 ## Quick checklist

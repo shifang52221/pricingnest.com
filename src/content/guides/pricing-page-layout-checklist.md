@@ -4,7 +4,8 @@ description: "A layout checklist that keeps pricing pages scannable, fast, and c
 updated: "2026-01-31"
 tags: ["pricing-page", "ux"]
 tools: ["pricing-tier-optimizer"]
-glossary: ["pricing-page", "tiers", "value-metric", "packaging"]
+glossary: ["pricing-page","value-metric","packaging"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -36,6 +37,6 @@ glossary: ["pricing-page", "tiers", "value-metric", "packaging"]
 
 ## Related glossary terms
 - [Pricing Page](/glossary/pricing-page/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Value Metric](/glossary/value-metric/)
 - [Packaging](/glossary/packaging/)

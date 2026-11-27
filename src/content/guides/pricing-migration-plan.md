@@ -4,7 +4,8 @@ description: "Plan a tier and packaging migration that protects revenue and limi
 updated: "2026-01-31"
 tags: ["pricing", "packaging"]
 tools: ["pricing-tier-optimizer", "pricing-increase-impact-calculator", "churn-impact-calculator"]
-glossary: ["pricing-metric", "tiers", "grandfathering", "price-increase"]
+glossary: ["pricing-metric","grandfathering","price-increase"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -38,6 +39,6 @@ glossary: ["pricing-metric", "tiers", "grandfathering", "price-increase"]
 
 ## Related glossary terms
 - [Pricing Metric](/glossary/pricing-metric/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Grandfathering](/glossary/grandfathering/)
 - [Price Increase](/glossary/price-increase/)

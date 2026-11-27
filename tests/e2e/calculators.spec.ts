@@ -34,6 +34,7 @@ test("usage-based calculator updates outputs, compare, sensitivity, and share li
   const compareDelta = page.locator('[data-compare-output="requiredUnitPrice"] [data-compare-delta]');
   await expect(compareDelta).not.toHaveText("-");
 
+  await page.locator("#sensitivity summary").click();
   await page.selectOption("select[data-sensitivity-input]", "monthlyUnits");
   await page.selectOption("select[data-sensitivity-range]", "25");
 

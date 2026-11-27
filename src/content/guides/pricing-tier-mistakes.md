@@ -4,7 +4,8 @@ description: "Common tiering mistakes that reduce ARPA and how to fix them with 
 updated: "2026-01-31"
 tags: ["pricing", "packaging"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator", "pricing-increase-impact-calculator"]
-glossary: ["pricing-metric", "packaging", "tiers", "value-metric", "arpa"]
+glossary: ["pricing-metric","packaging","value-metric","arpa"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -36,6 +37,6 @@ glossary: ["pricing-metric", "packaging", "tiers", "value-metric", "arpa"]
 ## Related glossary terms
 - [Pricing Metric](/glossary/pricing-metric/)
 - [Packaging](/glossary/packaging/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Value Metric](/glossary/value-metric/)
 - [ARPA](/glossary/arpa/)

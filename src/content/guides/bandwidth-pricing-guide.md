@@ -1,13 +1,13 @@
 ---
 title: "Bandwidth Pricing Guide (How to Price Egress and CDN Usage)"
 description: "Set a bandwidth price that reflects egress, CDN mix, burst behavior, and gross margin without turning the pricing page into infrastructure jargon."
-updated: "2026-04-03"
+updated: "2026-11-23"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-03"
+reviewed: "2026-11-23"
 tags: ["bandwidth", "usage-pricing", "cloud-cost"]
 tools: ["bandwidth-cost-calculator", "usage-based-pricing-calculator", "pricing-tier-optimizer"]
-glossary: ["egress", "gross-margin", "bandwidth", "overage"]
+glossary: ["egress","gross-margin","bandwidth","overage"]
 sources:
   - kind: "internal-input"
     label: "Bandwidth billing export and traffic-mix review"
@@ -15,7 +15,7 @@ sources:
   - kind: "supporting-page"
     label: "Bandwidth Cost Calculator"
     href: "/saas-pricing/bandwidth-cost-calculator/"
-    note: "Use it to estimate the blended per-GB floor after egress, CDN, fixed overhead, and target gross margin are included."
+    note: "Enter monthly GB, one blended delivery cost per GB prepared from invoices, fixed cost, and target margin to estimate the scenario's revenue and per-GB floor."
   - kind: "supporting-page"
     label: "Bandwidth Pricing Guardrails"
     href: "/guides/bandwidth-pricing-guardrails/"
@@ -27,7 +27,11 @@ sources:
   - kind: "supporting-page"
     label: "Usage-Based Pricing Calculator"
     href: "/saas-pricing/usage-based-pricing-calculator/"
-    note: "Use it to test whether included usage, overage, or tier design still produces a buyer-friendly pricing path."
+    note: "Calculate a target-margin unit floor from volume, unit cost, and fixed cost; it does not calculate allowances, overage bills, or buyer response."
+  - kind: "supporting-page"
+    label: "Tiered Usage Pricing Calculator"
+    href: "/saas-pricing/tiered-usage-pricing-calculator/"
+    note: "Calculate bills from a base fee, included units, and three graduated overage bands; evaluate margin and packaging separately."
 ---
 
 ## When bandwidth pricing deserves its own model
@@ -58,16 +62,45 @@ Before you publish a bandwidth rate, confirm the inputs that actually determine 
   to origin. That is why CDN mix belongs in the pricing model, not only in an ops dashboard.
 - **Regional mix.** If North America, Europe, and APAC customers carry meaningfully different delivery costs, one
   public number may hide a real pricing problem.
-- **Burst profile.** Average traffic is useful, but burst traffic often decides whether the unit still protects
-  [Gross Margin](/glossary/gross-margin/) under stress.
-- **Packaging tolerance.** Some products can support pass-through language. Others need a blended price with included
-  usage because buyers will reject a page that feels like cloud-vendor re-billing.
+- **Burst profile.** Check whether peaks incur capacity, request, or minimum-commitment charges before evaluating
+  [Gross Margin](/glossary/gross-margin/). Equal monthly GB need not have different costs unless the contract or workload makes them so.
+- **Packaging tolerance.** Ask buyers to estimate bills under blended, allowance, and pass-through offers. Use their
+  answers and acceptance evidence to choose the presentation.
 - **Fixed overhead.** Support, monitoring, delivery tooling, and account overhead may mean the right answer is not pure
   usage pricing. A small base fee or minimum commitment can still be necessary.
 
-Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) first so the team agrees on the cost
-floor. Then run the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to see whether the
-same unit still makes sense once included usage, overage, and segment differences are introduced.
+Prepare a delivery-cost worksheet before using either calculator. Record delivered GB by provider and region, the
+applicable rates, credits, and any separately billed CDN or origin charges. Divide total variable delivery cost by
+customer-delivered GB to obtain one blended cost per GB. Add each invoice line once: if a regional rate already includes
+origin fetch, do not add origin cost again. Keep fixed overhead separate and use the same GB definition throughout.
+
+Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) for monthly cost and a target-margin
+revenue floor. The [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) gives a unit-price
+floor at a specified volume; calculate allowance and overage bills separately.
+
+### Hypothetical example: from regional bills to one blended rate
+
+Assume 8,000 GB delivered in region A at $0.04/GB and 2,000 GB in region B at $0.10/GB, plus $80 monthly fixed cost.
+For this example the regional rates include all variable delivery charges, with no overlapping CDN or origin items,
+and the target gross margin is 70%.
+
+| Delivery component | Volume | Variable rate | Cost |
+| --- | --- | --- | --- |
+| Region A | 8,000 GB | $0.04/GB | $320 |
+| Region B | 2,000 GB | $0.10/GB | $200 |
+| Total variable delivery | 10,000 GB | $0.052/GB blended | $520 |
+
+The blended input is (8,000 × $0.04 + 2,000 × $0.10) / 10,000 = **$0.052/GB**. Monthly cost is
+10,000 × $0.052 + $80 = **$600**. Required revenue is $600 / (1 − 0.70) = **$2,000**, equivalent to **$0.20/GB**
+at this volume. Gross profit is $1,400, giving $1,400 / $2,000 = 70% margin.
+
+Enter 10,000 monthly GB, $0.052 cost per GB, $80 fixed cost, and 70% target margin in the Bandwidth Cost Calculator.
+Its monthly cost, recommended monthly price, and effective price per GB should be $600, $2,000, and $0.20 respectively.
+
+This is a cost floor at the assumed traffic mix, not evidence of willingness to pay. If origin is billed separately,
+add its non-overlapping cost to the $520 numerator before dividing by delivered GB. Rebuild the blend for each regional,
+cache, or burst scenario outside the tool. Contract minimums, peak-capacity fees, taxes, and changing fixed-cost
+allocation may require additional worksheet lines.
 
 ## Where bandwidth teams underprice
 
@@ -76,17 +109,16 @@ Bandwidth teams usually underprice in four ways.
 First, they use a single egress assumption and ignore regional mix. That makes the spreadsheet look clean, but it does
 not reflect what actually happens once the customer base expands.
 
-Second, they treat CDN and bandwidth as interchangeable. A strong cache hit rate can make a blended price work. A weak
-cache hit rate can turn the same price into a margin leak. If the CDN, origin, and pass-through picture is changing,
-the published rate has to account for that.
+Second, they treat CDN and bandwidth as interchangeable. Check separately billed origin fetch and request charges;
+cache changes affect cost according to the workload and provider contract. Update the blend when those costs change,
+without counting origin charges twice.
 
-Third, they price against average usage instead of heavy or bursty cohorts. The traffic spike is often what decides
-whether a bandwidth model is healthy. If the page only works under median behavior, the commercial model is too thin.
+Third, they price against average usage without checking heavy or bursty cohorts. Review those accounts' actual bills
+and any peak-capacity charges. A monthly-volume average alone cannot establish margin across different traffic patterns.
 
-Fourth, they try to simplify the pricing page by hiding every uncomfortable cost inside one broad plan. That can help
-conversion for a while, but it eventually creates a conflict between buyer clarity and gross margin protection. A
-better answer may be included usage with clear overage, a tier boundary for high-volume customers, or a pass-through
-policy for edge cases.
+Fourth, they bundle variable delivery costs without checking account-level margin. A broad plan can make the headline
+easy to read while leaving expensive accounts below target margin. Compare included usage with overage, a high-volume
+plan, or narrowly defined pass-through terms using the same cost scenarios and customer evidence.
 
 ## Pricing options and trade-offs
 
@@ -101,42 +133,55 @@ amount and the upgrade trigger.
 
 **Pass-through pricing** is better when certain CDN or delivery costs are too uneven to hide honestly inside a simple
 headline number. The risk is that pass-through language can make the page feel operational rather than commercial. Use
-the retained [CDN Cost Pass-Through](/guides/cdn-cost-pass-through/) guide when that trade-off starts to matter.
+the [CDN Cost Pass-Through](/guides/cdn-cost-pass-through/) guide when that trade-off starts to matter.
 
 **Base fee plus bandwidth pricing** helps when fixed overhead is meaningful and small accounts would otherwise fail to
 cover account costs. That model can be fair, but only if the buyer clearly understands what the platform fee buys.
 
-If you need stronger guardrails around burst traffic, enterprise exceptions, or included usage logic, use the retained
-[Bandwidth Pricing Guardrails](/guides/bandwidth-pricing-guardrails/) page before publishing the plan.
+If you need guardrails around burst traffic, enterprise exceptions, or included usage, use
+[Bandwidth Pricing Guardrails](/guides/bandwidth-pricing-guardrails/) to define thresholds and enforcement before publishing.
 
 ## How to interpret the calculator outputs
 
-The calculators should help you choose structure, not just one number.
+Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) with one externally prepared blended
+cost per GB and fixed cost per scenario. Its recommended revenue and effective per-GB price meet the entered margin
+under those assumptions. It cannot identify regional, cache, or burst causes, and its margin output does not validate
+an existing selling price.
 
-Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to see whether the blended bandwidth
-floor still holds once CDN, origin exposure, and fixed overhead are included. If the answer swings too much across
-regional mix or heavy usage, the problem is probably not only the unit price. It may be the structure itself.
+Use the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) for a unit floor. For a base
+fee, included units, and three graduated overage bands, use the
+[Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/). Compare those bills with costs in a
+worksheet to check margin at low, normal, and heavy usage. Ask customers to estimate representative bills to evaluate
+whether the terms are understandable.
 
-Use the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to test whether included usage,
-tiers, and overage rules stay understandable once the bandwidth floor is known. If the only way to protect margin is a
-messy set of exceptions, the packaging still needs work.
+The [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) back-solves prices from target ARPA, assumed plan
+shares, and price multipliers. Choose plan boundaries and enterprise eligibility separately; it does not recommend
+those boundaries or predict conversion.
 
-Use the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) when the bandwidth discussion is really a plan
-design problem. Sometimes the right fix is not a new per-GB rate but clearer plan boundaries, a stronger enterprise
-path, or a better split between standard and high-volume customers.
-
-Interpret the outputs together. A good bandwidth price is one that buyers can estimate, sales can explain, and finance
-can defend after burst traffic and pass-through exposure show up in the real world.
+Compare structures using the same cost scenarios and customer evidence. A cost floor establishes the revenue required
+for a margin target; it does not establish the offer buyers will accept.
 
 ## Next steps
 
+### Keep an egress scenario tied to an actual route and tariff
+
+Egress describes outbound transfer under the provider's defined boundary. Identify origin/CDN, region, destination,
+byte units, included volume, commitments, credits and any non-overlapping request or inter-region charges before
+forming a blend. Use realized quantities and rates rather than an isolated list-price quote. A chosen risk buffer is
+a documented assumption, not automatically a measured P90 cost or a required surcharge.
+
+Hold the proposed public tariff fixed when comparing normal, costly-region and burst scenarios. Compute invoice and
+delivery cost separately before judging margin. Graduated tiers, a minimum or alerts do not automatically cap spending
+or preserve margin. Publish any delivery charge and relevant service limit before purchase, and recheck the blend
+when actual route or contract terms change. Monthly price models do not simulate concurrency or scaling.
+
 - Pull one month of real delivery data and separate normal, bursty, and enterprise traffic before updating the pricing
   page.
-- Re-run the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) with a realistic regional mix, not
-  one default cost assumption.
-- Test included usage and overage choices in the
-  [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) before deciding whether bandwidth
-  belongs inside a broader usage plan.
+- Rebuild the blended cost per GB from provider and region invoices outside the
+  [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/), then enter one blend for each scenario.
+- Use the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) for a unit floor and the
+  [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) for allowance and overage bills.
+  Reconcile margin and test buyer understanding separately.
 - Review [Bandwidth Pricing Guardrails](/guides/bandwidth-pricing-guardrails/) and
   [CDN Cost Pass-Through](/guides/cdn-cost-pass-through/) so the public pricing language matches the real operational
   constraints.

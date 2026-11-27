@@ -1,14 +1,14 @@
 ---
 title: "GB-Month"
 description: "Decide when GB-month is an honest buyer-facing storage unit and when it becomes a misleading average that hides request or retrieval risk."
-updated: "2026-04-23"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-23"
+reviewed: "2026-11-22"
 category: "storage"
 tools: ["price-per-gb-month-calculator", "storage-cost-calculator"]
-guides: ["storage-costs-and-pricing", "price-per-gb-month-explained"]
-glossary: ["minimum-commitment", "retrieval-fees", "replication"]
+guides: ["storage-costs-and-pricing","price-per-gb-month-explained","storage-retrieval-fees"]
+glossary: ["minimum-commitment"]
 sources:
   - kind: "internal-input"
     label: "Average stored volume and workload-mix review"
@@ -28,8 +28,12 @@ sources:
   - kind: "supporting-page"
     label: "Storage Cost Calculator"
     href: "/saas-pricing/storage-cost-calculator/"
-    note: "Break apart storage, request, retrieval, and overhead before trusting a simple average."
+    note: "Estimate combined storage, request, and fixed cost from supplied inputs. Prepare retrieval and replication adjustments externally; the tool does not output a component breakdown."
 ---
+
+## Worked example
+
+In this hypothetical 30-day month, an account stores 100 decimal GB for 10 days and 400 GB for 20 days. Average storage is (100 × 10 + 400 × 20) / 30 = 300 GB, representing 300 GB-month. At $0.02/GB-month, storage cost is $6. One million requests at $0.01 per 10,000 cost $1. With $3 fixed delivery cost, the Storage Cost Calculator totals $10; at 75% target margin, required revenue is $40 and effective price is $40 / 300 = $0.13333 per GB. The Price Per GB-Month Calculator with the same storage and fixed inputs gives $9 / 0.25 = $36 because it excludes requests. No retrieval or replication charges are assumed.
 
 ## Definition
 
@@ -81,13 +85,10 @@ of the offer.
 
 ## How to use it with PricingNest tools
 
-Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) to
-split average storage from request-heavy activity, retrieval-sensitive usage,
-and replication overhead. That tells you whether stored volume is really the
-main cost driver or only one part of a more complex model.
+Calculate time-weighted average stored GB externally, specifying GB versus GiB and the billing-period convention. The Storage Cost Calculator totals supplied storage, request, and fixed costs. It has no retrieval or replication fields; allocate those charges outside the tool without duplicate counting.
 
 Then use the [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/)
-to translate the cost base into a buyer-facing rate. Compare that output with
+to derive a storage-only target-margin rate from average GB, storage cost per GB-month, and fixed cost. It has no request-cost input and does not represent the full workload bill. Compare that output with
 [Storage Costs and Pricing](/guides/storage-costs-and-pricing/) and
 [Price per GB-Month Explained](/guides/price-per-gb-month-explained/) so you
 can judge whether GB-month is still honest enough to publish on its own.

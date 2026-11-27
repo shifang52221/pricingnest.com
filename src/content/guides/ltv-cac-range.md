@@ -4,7 +4,7 @@ description: "Set acceptable LTV:CAC ranges by segment and growth stage."
 updated: "2026-01-31"
 tags: ["unit-economics", "growth"]
 tools: ["ltv-calculator", "cac-payback-period-calculator", "break-even-cac-calculator"]
-glossary: ["ltv", "cac", "payback-period", "ltv-cac"]
+glossary: ["ltv", "cac", "cac-payback", "ltv-cac"]
 ---
 
 ## Quick checklist
@@ -39,5 +39,5 @@ glossary: ["ltv", "cac", "payback-period", "ltv-cac"]
 ## Related glossary terms
 - [LTV](/glossary/ltv/)
 - [CAC](/glossary/cac/)
-- [Payback Period](/glossary/payback-period/)
+- [Payback Period](/glossary/cac-payback/)
 - [LTV:CAC](/glossary/ltv-cac/)

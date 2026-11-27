@@ -118,18 +118,26 @@ async function writeAll() {
   const guideWrites = guides.map(async (g) => {
     const filename = path.join(outGuides, `${g.slug}.md`);
     const md = `${mdFrontmatter(g)}\n\n${guideBody(g)}\n`;
-    await fs.writeFile(filename, md, "utf8");
+    try {
+      await fs.writeFile(filename, md, { encoding: "utf8", flag: "wx" });
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+    }
   });
 
   const glossaryWrites = glossary.map(async (t) => {
     const filename = path.join(outGlossary, `${t.slug}.md`);
     const md = `${mdFrontmatter(t)}\n\n${glossaryBody(t)}\n`;
-    await fs.writeFile(filename, md, "utf8");
+    try {
+      await fs.writeFile(filename, md, { encoding: "utf8", flag: "wx" });
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+    }
   });
 
   await Promise.all([...guideWrites, ...glossaryWrites]);
   // eslint-disable-next-line no-console
-  console.log(`Generated: guides=${guides.length}, glossary=${glossary.length}`);
+  console.log(`Processed guide/glossary drafts. Existing files were preserved; generated drafts still require editorial review.`);
 }
 
 await writeAll();

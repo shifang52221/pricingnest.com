@@ -10,6 +10,7 @@ const toolCardPath = join(__dirname, "..", "src", "components", "ToolCard.astro"
 
 const toolPageText = readFileSync(toolPagePath, "utf-8");
 const toolCardText = readFileSync(toolCardPath, "utf-8");
+const componentText = readFileSync(join(__dirname, "..", "src", "components", "ToolCalculator.astro"), "utf-8");
 
 const toolPageRequiredSnippets = [
   "getToolName",
@@ -18,9 +19,11 @@ const toolPageRequiredSnippets = [
   "const toolName = getToolName(tool);",
   "const toolMetaTitle = getToolMetaTitle(tool);",
   "const toolMetaDescription = getToolMetaDescription(tool);",
-  "<h1>{toolName}</h1>",
-  "<p>{tool.description}</p>"
+  "<ToolCalculator tool={tool}"
 ];
+if (!componentText.includes("<h1>{getToolName(tool)}</h1>") || !componentText.includes("<p>{tool.description}</p>")) {
+  throw new Error("tool component must use the display name and page description");
+}
 
 const toolCardRequiredSnippets = [
   "getToolName",

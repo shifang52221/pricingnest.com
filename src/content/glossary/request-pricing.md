@@ -3,8 +3,8 @@ title: "Request Pricing"
 description: "Pricing based on API or storage requests; requires clear unit definitions."
 updated: "2026-01-30"
 category: "pricing-models"
-guides: ["request-pricing-model"]
-glossary: ["request","usage-based-pricing"]
+guides: ["api-pricing-model"]
+glossary: ["api-call","usage-based-pricing"]
 ---
 ## Definition
 Request pricing charges based on the number of requests, often per 1,000 requests.
@@ -24,5 +24,5 @@ Use blended cost per request and track p50 and p90 request volumes.
 - Track request volume by plan.
 - Update request costs quarterly.
 ## Related glossary terms
-- [Request](/glossary/request/)
+- [Request](/glossary/api-call/)
 - [Usage Based Pricing](/glossary/usage-based-pricing/)

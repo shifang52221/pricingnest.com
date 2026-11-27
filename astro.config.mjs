@@ -1,29 +1,12 @@
-import { execSync } from "node:child_process";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { GLOSSARY_GOVERNANCE, GUIDE_GOVERNANCE, STATIC_PAGE_GOVERNANCE } from "./src/lib/content-governance-data.mjs";
+import { CONTENT_MIGRATIONS } from "./src/lib/content-migrations.mjs";
 
-const resolveLastmod = () => {
-  if (process.env.SITEMAP_LASTMOD) {
-    const parsed = new Date(process.env.SITEMAP_LASTMOD);
-    if (!Number.isNaN(parsed.getTime())) return parsed;
-  }
-  if (process.env.SOURCE_DATE_EPOCH) {
-    const epoch = Number(process.env.SOURCE_DATE_EPOCH) * 1000;
-    if (Number.isFinite(epoch)) return new Date(epoch);
-  }
-  try {
-    const raw = execSync("git log -1 --format=%ct", { stdio: ["ignore", "pipe", "ignore"] })
-      .toString()
-      .trim();
-    const epoch = Number(raw) * 1000;
-    if (Number.isFinite(epoch)) return new Date(epoch);
-  } catch {}
-  return new Date();
-};
 
 const NOINDEX_SITEMAP_PATHS = new Set([
   "/404.html",
+  ...CONTENT_MIGRATIONS.map(migration => migration.from),
   ...Object.entries(GUIDE_GOVERNANCE)
     .filter(([, robots]) => robots === "noindex,follow")
     .map(([slug]) => `/guides/${slug}/`),
@@ -41,7 +24,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       changefreq: "weekly",
-      lastmod: resolveLastmod(),
+      // Omit lastmod until page-specific substantive update dates are resolved.
+      // A new build must not claim that every page's content changed today.
       priority: 0.7,
       filter: (page) => {
         const pathname = page.startsWith("http") ? new URL(page).pathname : page;

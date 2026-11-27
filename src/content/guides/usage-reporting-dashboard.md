@@ -4,7 +4,7 @@ description: "Design usage dashboards that prevent bill shock and reduce support
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "product"]
 tools: ["usage-based-pricing-calculator", "tiered-usage-pricing-calculator"]
-glossary: ["usage-based-pricing", "bill-shock", "usage-forecast", "usage-cap"]
+glossary: ["usage-based-pricing","bill-shock","usage-forecast","usage-cap"]
 ---
 
 ## Quick checklist

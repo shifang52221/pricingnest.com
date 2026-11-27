@@ -181,7 +181,7 @@ const termChecks = [
       "## Common interpretation mistakes",
       "## Example",
     ],
-    keywords: ["logo churn", "revenue churn", "renewal behavior", "price change", "ltv sensitivity"],
+    keywords: ["logo churn", "revenue churn", "starting", "cash collected", "does not compound"],
   },
 ];
 

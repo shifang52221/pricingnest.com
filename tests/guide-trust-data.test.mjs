@@ -45,18 +45,12 @@ for (const expected of [
   assertIncludes(configText, "content config", expected);
 }
 
-for (const expected of [
-  "type GuideSource = NonNullable<typeof entry.data.sources>[number];",
-  "const guideSources = entry.data.sources ?? [];",
-  "function formatGuideSourceKind(",
-  "Sources and references",
-  "guideSources.length > 0",
-  'class="source-list"',
-  'class="source-item"',
-  "source.kind",
-  "source.note",
-]) {
+for (const expected of ["EditorialReferences", "sources={guideSources}", "data-editorial-body", "Review policy"]) {
   assertIncludes(guidePageText, "guide page", expected);
+}
+const referencesText = readFileSync(join(__dirname, "..", "src", "components", "EditorialReferences.astro"), "utf-8");
+for (const expected of ["External references", "Model inputs and checks", 'source.kind === "external-reference"', 'source.kind === "internal-input"']) {
+  assertIncludes(referencesText, "references semantics", expected);
 }
 
 for (const slug of coreGuideSlugs) {

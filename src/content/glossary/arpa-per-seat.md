@@ -1,14 +1,14 @@
 ---
 title: "Revenue per Seat"
 description: "Average recurring revenue per seat and how it changes under pricing models."
-updated: "2026-07-03"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-03"
+reviewed: "2026-11-22"
 category: "metrics"
-guides: ["seat-minimums"]
+guides: []
 tools: ["seat-vs-usage-pricing-comparison", "mrr-calculator"]
-glossary: ["seat-based-pricing", "usage-based-pricing"]
+glossary: ["seat-based-pricing","usage-based-pricing"]
 sources:
   - kind: "internal-input"
     label: "Seat definition and account revenue review"
@@ -19,9 +19,13 @@ sources:
     note: "Use it when revenue per seat looks weak and the real question is whether the pricing model should stay seat-based."
   - kind: "supporting-page"
     label: "Seat Minimums"
-    href: "/guides/seat-minimums/"
+    href: "/glossary/seat-based-pricing/"
     note: "Use it when the seat model needs a minimum floor because revenue per seat falls too fast in larger contracts."
 ---
+
+## Worked example
+
+This hypothetical account pays $12,000 upfront for 12 months of recurring service, with no one-time fees. Its monthly recurring amount is $12,000 / 12 = $1,000. It has 100 licensed seats, 80 billable seats, and 50 active seats. Revenue per licensed seat is $10, per billable seat $12.50, and per active seat $20 per month. The larger denominator lowers the result. For this comparison, report $12.50 per billable seat and keep that denominator consistent across accounts. Neither changing the denominator nor receiving annual cash changes the underlying $1,000 monthly recurring amount. The MRR Calculator requires that amount to be prepared beforehand.
 
 ## Definition
 
@@ -53,17 +57,14 @@ That is why the metric should be read as a signal, not as a complete pricing dec
 
 ## How to use it with PricingNest tools
 
-Use the [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) when revenue per seat is
-falling and the team needs to know whether the pricing model itself is misaligned. Use the
-[MRR Calculator](/saas-pricing/mrr-calculator/) to normalize the recurring revenue view so annual contracts,
-discounting, and plan shifts do not distort the comparison.
+The Seat vs Usage Pricing Comparison compares seats × seat price with units × unit price; it does not assess model fit or margin. Normalize annual recurring contract value to a monthly amount and apply discounts outside the MRR Calculator. That calculator only reconciles supplied monthly MRR movements. Divide matching recurring revenue by the stated seat count separately.
 
-If the issue appears mainly in larger accounts, review [Seat Minimums](/guides/seat-minimums/) before assuming the fix
+If the issue appears mainly in larger accounts, review [Seat Minimums](/glossary/seat-based-pricing/) before assuming the fix
 is a simple price increase.
 
 ## Common interpretation mistakes
 
-- Using licensed seats instead of active or billable seats and overstating pricing strength.
+- Mixing licensed, active, and billable seat denominators. At unchanged revenue, using a larger licensed-seat count lowers revenue per seat; using fewer active seats raises it. State the chosen denominator and period.
 - Comparing monthly self-serve data against annual enterprise contracts without normalization.
 - Treating revenue per seat as a proxy for margin even when delivery cost scales with usage or support intensity.
 - Ignoring add-ons, services, or usage fees that materially change the account economics.
@@ -72,8 +73,8 @@ is a simple price increase.
 
 Imagine a collaboration product charging by seat. Small teams pay about $28 per active seat, but larger accounts drop
 to $12 per active seat after discounts and generous provisioning. If those larger accounts also drive more support and
-workflow volume, the headline seat model still looks simple while the economics deteriorate. Revenue per seat is what
-reveals that the package needs either stronger minimums or a different hybrid model.
+workflow volume, inspect matching delivery costs before inferring weaker economics. Revenue per seat alone cannot
+determine whether the package needs minimums, a hybrid model or any pricing change.
 
 ## Related calculators
 

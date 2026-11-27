@@ -42,8 +42,7 @@ const nextWaveGuideNoindexUrls = [
   "https://pricingnest.com/guides/saas-metrics-cheat-sheet/",
   "https://pricingnest.com/guides/unit-economics-model-template/",
   "https://pricingnest.com/guides/usage-cap-communication/",
-  "https://pricingnest.com/guides/usage-pricing-onboarding/",
-  "https://pricingnest.com/guides/usage-tier-breakpoints/"
+  "https://pricingnest.com/guides/usage-pricing-onboarding/"
 ];
 
 const nextWaveGlossaryNoindexUrls = [
@@ -71,6 +70,7 @@ for (const url of [
 }
 
 assert(sitemapText.includes("<loc>https://pricingnest.com/saas-pricing/storage-cost-calculator/</loc>"), "sitemap governance: core calculator should remain in sitemap");
+assert(sitemapText.includes("<loc>https://pricingnest.com/guides/usage-tier-breakpoints/</loc>"), "sitemap governance: restored guide should remain in sitemap");
 assert(sitemapText.includes("<loc>https://pricingnest.com/saas-pricing/use-cases/</loc>"), "sitemap governance: use-cases hub should remain in sitemap");
 
 console.log("sitemap-governance.test.mjs: OK");

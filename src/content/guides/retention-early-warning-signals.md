@@ -4,7 +4,8 @@ description: "Use retention curves and NRR to identify churn risk before it spik
 updated: "2026-01-31"
 tags: ["retention", "metrics"]
 tools: ["cohort-retention-curve-calculator", "churn-impact-calculator", "nrr-calculator"]
-glossary: ["retention-curve", "cohort-retention", "churn", "nrr"]
+glossary: ["churn"]
+guides: ["retention-curve-analysis","grr-vs-nrr"]
 ---
 
 ## Quick checklist
@@ -37,7 +38,7 @@ glossary: ["retention-curve", "cohort-retention", "churn", "nrr"]
 - [NRR Calculator](/saas-pricing/nrr-calculator/)
 
 ## Related glossary terms
-- [Retention Curve](/glossary/retention-curve/)
-- [Cohort Retention](/glossary/cohort-retention/)
+- [Retention Curve](/guides/retention-curve-analysis/)
+- [Cohort Retention](/guides/retention-curve-analysis/)
 - [Churn](/glossary/churn/)
-- [NRR](/glossary/nrr/)
+- [NRR](/guides/grr-vs-nrr/)

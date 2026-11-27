@@ -3,8 +3,8 @@ title: "Downgrade"
 description: "Reduction in recurring revenue from a customer due to lower plan or usage."
 updated: "2026-01-30"
 category: "metrics"
-guides: ["downgrade-prevention"]
-glossary: ["grr","churn"]
+guides: ["downgrade-prevention","grr-vs-nrr"]
+glossary: ["churn"]
 ---
 
 ## Definition
@@ -31,5 +31,5 @@ Track downgrades by plan, cohort, and segment to identify where revenue leakage 
 
 
 ## Related glossary terms
-- [Grr](/glossary/grr/)
+- [Grr](/guides/grr-vs-nrr/)
 - [Churn](/glossary/churn/)

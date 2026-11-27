@@ -4,7 +4,8 @@ description: "Explain minimum commitments on pricing pages and quotes."
 updated: "2026-01-31"
 tags: ["enterprise", "pricing-page"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator"]
-glossary: ["minimum-commitment", "rate-card", "pricing-page"]
+glossary: ["minimum-commitment","rate-card"]
+guides: ["pricing-page-trust-elements"]
 ---
 
 ## Quick checklist
@@ -38,4 +39,4 @@ glossary: ["minimum-commitment", "rate-card", "pricing-page"]
 ## Related glossary terms
 - [Minimum Commitment](/glossary/minimum-commitment/)
 - [Rate Card](/glossary/rate-card/)
-- [Pricing Page](/glossary/pricing-page/)
+- [Pricing Page](/guides/pricing-page-trust-elements/)

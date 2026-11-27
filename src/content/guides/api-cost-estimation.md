@@ -1,13 +1,13 @@
 ---
 title: "API Cost Estimation (Cost per Call)"
 description: "Estimate API unit cost, expose packaging risk, and decide when one public rate will not survive real customer usage."
-updated: "2026-04-23"
+updated: "2026-11-27"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-23"
+reviewed: "2026-11-27"
 tags: ["api-costs", "api-pricing"]
 tools: ["api-pricing-calculator", "api-cost-estimator", "usage-based-pricing-calculator"]
-glossary: ["api-call", "rate-limit", "pricing-metric", "gross-margin"]
+glossary: ["api-call","rate-limit","pricing-metric","gross-margin"]
 sources:
   - kind: "internal-input"
     label: "Endpoint margin and vendor invoice review"
@@ -15,7 +15,7 @@ sources:
   - kind: "supporting-page"
     label: "API Pricing Calculator"
     href: "/saas-pricing/api-pricing-calculator/"
-    note: "Test whether the proposed public rate still holds gross margin after included usage, overage, or base-fee assumptions."
+    note: "Derive a price floor at one selected call volume; model included usage and overage separately."
   - kind: "supporting-page"
     label: "API Cost Estimator"
     href: "/saas-pricing/api-cost-estimator/"
@@ -25,6 +25,23 @@ sources:
     href: "/guides/value-metric-selection/"
     note: "Use it when the issue is no longer cost math alone and starts to become a billable-unit or packaging-structure decision."
 ---
+
+## Worked example: separate volume cost from the selling price
+
+All rates in this example are hypothetical. At 1,000,000 calls per month, assume infrastructure costs $0.40 per 1,000 calls, a downstream service costs $0.60 per 1,000 calls, and allocated monthly overhead is $200.
+
+| Component | Calculation | Monthly cost |
+| --- | --- | ---: |
+| Infrastructure | 1,000,000 / 1,000 × $0.40 | $400 |
+| Downstream vendor | 1,000,000 / 1,000 × $0.60 | $600 |
+| Allocated overhead | Fixed assumption | $200 |
+| Total | $400 + $600 + $200 | $1,200 |
+
+All-in cost per call is $1,200 / 1,000,000 = **$0.0012**, or **$1.20 per 1,000 calls**. If the target modeled margin is 80%, the revenue floor at this volume is $1,200 / 0.20 = **$6,000**, equivalent to $6 per 1,000 calls.
+
+The API Cost Estimator can reproduce the cost breakdown. For the API Pricing Calculator, combine the variable rates as $1.00 per 1,000 calls and retain the $200 overhead. Do not enter $1.20 plus the same overhead: that would count the allocation twice. The price-floor calculator does not separately configure included usage, overage tiers, endpoint weights or burst concurrency. Model those cases independently or use the tiered billing tool.
+
+At 100,000 calls with the same variable rates and overhead, total cost is $300 and all-in cost becomes $3 per 1,000 calls. At an 80% target, the cost-based rate is $15 per 1,000 calls. Fixed overhead allocation explains the change; it does not prove that a buyer will accept the resulting price.
 
 ## When API cost estimation becomes a pricing-structure problem
 
@@ -57,8 +74,7 @@ Before publishing a rate, make sure the cost model includes the inputs that actu
   produce very different outcomes from the same raw unit-cost inputs.
 
 Start with the [API Cost Estimator](/saas-pricing/api-cost-estimator/) to isolate backend cost and then move into the
-[API Pricing Calculator](/saas-pricing/api-pricing-calculator/) to test how the rate behaves once packaging structure
-enters the picture. If you are still unsure whether the billable unit matches buyer value, cross-check the decision in
+[API Pricing Calculator](/saas-pricing/api-pricing-calculator/) to derive the revenue required at that volume. Compare the actual tariff invoice with that floor outside the calculator. If you are still unsure whether the billable unit matches buyer value, cross-check the decision in
 [Value Metric Selection](/guides/value-metric-selection/).
 
 ## Where API cost models look precise but still misprice the plan
@@ -101,10 +117,8 @@ an estimate waiting for a stronger packaging structure.
 
 Read calculator output as a decision signal, not as auto-generated pricing copy.
 
-- Use the [API Cost Estimator](/saas-pricing/api-cost-estimator/) to isolate the cost floor for normal traffic,
-  expensive endpoint mix, and burst traffic.
-- Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) to test what happens when you add included
-  usage, overage, or a base fee to protect margin.
+- For each endpoint mix, divide total variable expense by billable calls and multiply by 1,000 before using the [API Cost Estimator](/saas-pricing/api-cost-estimator/). Prepare infrastructure and vendor rates separately. Identical monthly totals give identical outputs even if one customer sends every request in an hour; estimate burst-capacity costs from operational evidence first.
+- Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) for a cost-based revenue floor. It has no included-usage, overage-tier, or base-fee billing inputs.
 - Compare the low-usage case against the heavy-usage case. If one public rate works only when traffic stays smooth,
   that is a packaging warning, not a green light.
 - If the numbers keep changing based on whether the buyer values workflows, seats, or requests, step back into

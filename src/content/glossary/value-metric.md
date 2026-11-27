@@ -1,14 +1,14 @@
 ---
 title: "Value Metric"
 description: "The unit that best reflects customer value and helps a pricing model scale with product outcomes."
-updated: "2026-03-30"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-03-30"
+reviewed: "2026-11-22"
 category: "pricing-models"
-guides: ["value-metric-selection", "usage-based-pricing-examples"]
+guides: ["value-metric-selection","usage-based-pricing-examples"]
 tools: ["usage-based-pricing-calculator", "api-pricing-calculator"]
-glossary: ["pricing-metric", "usage-based-pricing", "seat-based-pricing"]
+glossary: ["pricing-metric","usage-based-pricing","seat-based-pricing"]
 sources:
   - kind: "internal-input"
     label: "Pricing page and buyer-interview unit review"
@@ -26,6 +26,10 @@ sources:
     href: "/glossary/pricing-metric/"
     note: "Keep the team clear on the difference between the customer-value unit and the charged unit."
 ---
+
+## Boundary example
+
+In this hypothetical lead service, a qualified record means a distinct lead meeting published completeness criteria and successfully routed to the customer's CRM. An account processes 1,000 records but only 600 qualify. At $0.10 per qualified record, the bill is $60. Next month, processing rises to 2,000 while qualified records remain 600. The bill stays $60: doubling internal activity did not double the defined outcome. At $0.001 delivery cost per processed record and $10 fixed cost, total cost rises from $11 to $12, so margin falls from 81.67% to 80%. These are external outcome and cost calculations. Pricing calculators can apply prepared costs but cannot decide whether a qualified record is valuable to the buyer.
 
 ## Definition
 
@@ -45,10 +49,7 @@ accounts. It should help the buyer forecast spend without needing a spreadsheet 
 
 ## How to use it with PricingNest tools
 
-Start with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to test whether the unit
-you want to price on can support margin and predictable packaging. If the unit is tied to API demand or a technical
-service layer, the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) can show whether that value metric is
-still workable once real request costs are included.
+Validate the relationship between the unit and customer outcomes using interviews and observed behavior. The Usage-Based and API Pricing calculators derive target prices from supplied volume and costs. They do not measure value, predict demand or conversion, or establish forecastability.
 
 Then compare the definition against the framework in the
 [Usage-Based Pricing Examples](/guides/usage-based-pricing-examples/) guide. If the team is debating the relationship
@@ -67,5 +68,4 @@ allowance, or overage rules.
 
 Imagine a product that helps revenue teams enrich and route leads. The team could charge by sync job, by seat, or by
 qualified record processed. If buyers mainly care about the number of records that become usable in the pipeline, then
-"qualified records processed" may be the stronger value metric because it tracks outcome more directly. The pricing unit
-is clearer to the buyer, easier to explain on the pricing page, and easier to forecast during purchase review.
+"qualified records processed" may be the stronger value metric because it tracks outcome more directly. Define qualification, deduplication, and treatment of unsuccessful records before billing. Whether this unit is clearer or more forecastable requires buyer evidence; more processing alone need not mean more value.

@@ -4,7 +4,8 @@ description: "Explain monthly cloud cost swings and tie them to pricing adjustme
 updated: "2026-01-31"
 tags: ["cloud-cost", "forecasting"]
 tools: ["monthly-cloud-cost-estimator", "compute-cost-estimator", "storage-cost-calculator"]
-glossary: ["variable-cost", "fixed-cost", "unit-cost", "run-rate"]
+glossary: ["unit-cost"]
+guides: ["grr-vs-nrr"]
 ---
 
 ## Quick checklist
@@ -37,7 +38,7 @@ glossary: ["variable-cost", "fixed-cost", "unit-cost", "run-rate"]
 - [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/)
 
 ## Related glossary terms
-- [Variable Cost](/glossary/variable-cost/)
-- [Fixed Cost](/glossary/fixed-cost/)
+- [Variable Cost](/glossary/unit-cost/)
+- [Fixed Cost](/glossary/unit-cost/)
 - [Unit Cost](/glossary/unit-cost/)
-- [Run Rate](/glossary/run-rate/)
+- [Run Rate](/guides/grr-vs-nrr/)

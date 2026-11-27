@@ -4,7 +4,8 @@ description: "Segment pricing by customer type without breaking your plan struct
 updated: "2026-01-31"
 tags: ["pricing", "packaging"]
 tools: ["pricing-tier-optimizer", "pricing-increase-impact-calculator", "mrr-calculator"]
-glossary: ["tiers", "arpa", "pricing-metric", "value-metric"]
+glossary: ["arpa","pricing-metric","value-metric"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -37,7 +38,7 @@ glossary: ["tiers", "arpa", "pricing-metric", "value-metric"]
 - [MRR Calculator](/saas-pricing/mrr-calculator/)
 
 ## Related glossary terms
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [ARPA](/glossary/arpa/)
 - [Pricing Metric](/glossary/pricing-metric/)
 - [Value Metric](/glossary/value-metric/)

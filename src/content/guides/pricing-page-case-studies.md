@@ -4,7 +4,7 @@ description: "Use mini case studies to reduce pricing anxiety and improve conver
 updated: "2026-01-31"
 tags: ["pricing-page", "conversion"]
 tools: ["pricing-tier-optimizer"]
-glossary: ["pricing-page", "value-metric", "packaging"]
+glossary: ["pricing-page","value-metric","packaging"]
 ---
 
 ## Quick checklist

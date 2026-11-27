@@ -31,8 +31,8 @@ if (priorityBlock.includes('"pricing-increase-impact-calculator"')) {
   throw new Error("SEO_PRIORITY_TOOL_SLUGS: pricing-increase-impact-calculator should not stay in the priority set");
 }
 
-assertIncludes(toolkitPageText, "toolkit page", "const featuredTools = getPriorityTools(TOOLS);");
-assertIncludes(toolkitPageText, "toolkit page", "itemListElement: featuredTools.map((t, i) => ({");
-assertIncludes(toolkitPageText, "toolkit page", "{featuredTools.map((tool) => (");
+assertIncludes(toolkitPageText, "toolkit page", "itemListElement: TOOLS.map(");
+assertIncludes(toolkitPageText, "toolkit page", "Compare subscription and billing options");
+assertIncludes(toolkitPageText, "toolkit page", 'slugs: ["annual-discount-calculator"');
 
 console.log("tool-priority.test.mjs: OK");

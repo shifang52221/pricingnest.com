@@ -4,7 +4,7 @@ description: "Help buyers estimate usage without complex spreadsheets."
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "sales"]
 tools: ["usage-based-pricing-calculator", "tiered-usage-pricing-calculator"]
-glossary: ["usage-based-pricing", "usage-forecast", "pricing-metric", "value-metric"]
+glossary: ["usage-based-pricing","usage-forecast","pricing-metric","value-metric"]
 ---
 
 ## Quick checklist

@@ -4,7 +4,8 @@ description: "Map features, limits, and guardrails into clear plan steps."
 updated: "2026-01-31"
 tags: ["tiers", "packaging"]
 tools: ["pricing-tier-optimizer"]
-glossary: ["tiers", "feature-gating", "packaging"]
+glossary: ["feature-gating","packaging"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -35,6 +36,6 @@ glossary: ["tiers", "feature-gating", "packaging"]
 - [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/)
 
 ## Related glossary terms
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Feature Gating](/glossary/feature-gating/)
 - [Packaging](/glossary/packaging/)

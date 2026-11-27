@@ -1,13 +1,13 @@
 ---
 title: "Price per GB-Month (What It Means + Examples)"
-description: "Use price per GB-month honestly, spot when it becomes a misleading average, and decide when storage pricing needs more than one visible charge."
-updated: "2026-04-23"
+description: "Calculate time-weighted GB-month usage, align GB and GiB conventions, and distinguish capacity cost from an allocated selling price."
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-23"
+reviewed: "2026-11-22"
 tags: ["storage", "price-per-gb-month"]
 tools: ["price-per-gb-month-calculator", "storage-cost-calculator", "usage-based-pricing-calculator"]
-glossary: ["gb-month", "minimum-commitment", "gross-margin", "unit-cost"]
+glossary: ["gb-month","minimum-commitment","gross-margin","unit-cost"]
 sources:
   - kind: "internal-input"
     label: "Buyer-facing storage rate review"
@@ -15,36 +15,52 @@ sources:
   - kind: "supporting-page"
     label: "Price Per GB-Month Calculator"
     href: "/saas-pricing/price-per-gb-month-calculator/"
-    note: "Use it to convert the cost model and margin target into a buyer-facing GB-month benchmark."
+    note: "Calculate an allocated selling rate from average volume, capacity cost, fixed scenario allocation, and target margin. It has no request input or automatic import from another calculator."
   - kind: "supporting-page"
     label: "Storage Cost Calculator"
     href: "/saas-pricing/storage-cost-calculator/"
-    note: "Break apart storage, request, retrieval, and overhead inputs before trusting a simple headline rate."
+    note: "Model capacity, request count and cost per 10,000 requests, fixed overhead, and target margin. Estimate retrieval, egress, CDN, and replication separately."
   - kind: "supporting-page"
     label: "Storage Costs and Pricing"
     href: "/guides/storage-costs-and-pricing/"
     note: "Use it when the decision expands from a headline unit into a fuller storage-pricing structure."
 ---
 
-## When price per GB-month is an honest buyer-facing rate
+## What a GB-month measures
 
-Price per GB-month is honest when it matches how customers understand value and when your underlying economics do not
-depend heavily on behavior the headline rate hides. It is especially useful when customers buy retained capacity,
-compare vendors on storage scale, and can reasonably forecast average stored volume over time.
+A GB-month is storage volume integrated over the billing month. In a simplified 30-day month, 100 GB held for 15 days
+contributes 100 × 15 / 30 = 50 GB-month. In general, GB-month = Σ(volume in GB × interval duration / month duration).
+A month-end snapshot is not a monthly average; a peak value does not describe how long the data was stored.
 
-This page is for the buyer-facing rate, not the first-pass cost breakdown.
-If you still need to separate storage, request, retrieval, and fixed overhead costs, go back to the Storage Cost Calculator first.
-Use this guide after the cost model is already clear and the next decision is whether the public GB-month number is understandable enough to publish.
+Match the provider's measurement rules. Decimal GB is 1,000,000,000 bytes; binary GiB is 1,073,741,824 bytes.
+Thus 100 GiB is about 107.3742 GB. Convert both quantities and quoted units consistently before comparing rates.
+Check sampling frequency, calendar-month or fixed-duration convention, rounding, and partial-month proration.
 
-In those cases the unit is strong because it is simple without being deceptive. Buyers know what the number represents,
-your team can explain [GB-Month](/glossary/gb-month/) clearly, and the workload mix does not force you to subsidize one
-type of customer with another. A straightforward buyer-facing rate can also make sales and onboarding cleaner because
-everyone is speaking in the same unit.
+A supplier's capacity rate covers the specified storage line item. An allocated selling rate can also recover fixed
+costs and other explicitly included expenses at a target margin. These rates have different scopes even when both are
+expressed per [GB-Month](/glossary/gb-month/).
 
-The key is that simplicity has to be earned. If request-heavy, retrieval-sensitive, or replication-heavy usage changes
-cost more than stored volume does, the headline rate may still look elegant while quietly behaving like a misleading
-average. That is when you should step back into the broader decision framework in
-[Storage Costs and Pricing](/guides/storage-costs-and-pricing/).
+Use [Storage Costs and Pricing](/guides/storage-costs-and-pricing/) for broader decisions about which fees to publish;
+this page focuses on the quantity and quote basis.
+
+## Hypothetical time-weighted storage example
+
+Assume a simplified 30-day month with 100 GB stored for the first 15 days and 300 GB for the last 15. Capacity costs
+$0.02 per GB-month, fixed monthly delivery cost is $6, there are no requests or retrievals, and target gross margin is 75%.
+Assume no egress, CDN, or additional replication charges.
+
+- Average stored volume = (100 × 15 + 300 × 15) / 30 = 200 GB, equivalent to 200 GB-month for this month.
+- Monthly cost = 200 × $0.02 + $6 = $10.
+- Required monthly revenue = $10 / (1 − 0.75) = $40.
+- Allocated selling rate = $40 / 200 = $0.20 per GB-month.
+
+Enter average GB stored 200, capacity cost 0.02, monthly fixed cost 6, and target margin 75 in the Price Per GB-Month
+Calculator to reproduce $10 cost, $40 recommended monthly price, and $0.20 per GB-month. The $0.20 selling rate is not
+the supplier's $0.02 capacity rate. It allocates fixed cost and margin across this specific volume.
+
+This hypothetical calculation assumes constant rates, the stated time convention, and the stated cost exclusions.
+A different volume changes fixed-cost allocation; the result does not forecast storage growth or willingness to pay.
+Apply actual provider sampling and proration rules externally before entering average volume.
 
 ## Inputs to confirm before publishing a price per GB-month
 
@@ -58,10 +74,11 @@ Before publishing a price, confirm the inputs that decide whether the headline r
 - **Base fee or minimum commitment needs.** Some businesses still need a base fee or
   [minimum commitment](/glossary/minimum-commitment/) because low-volume accounts do not carry fixed overhead.
 
-Start with the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) to understand the real cost structure.
-Then use the [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/) to see what buyer-facing
-rate follows from that model. If the implied number changes radically across cohorts, that is a warning that the public
-unit may be too blended.
+Prepare time-weighted volume and the cost scope outside the tools. The
+[Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) covers capacity, requests, fixed cost, and margin;
+retrieval, egress, CDN, and replication need external estimates. The
+[Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/) has no request input and does not import
+another tool's costs. Carry only separately calculated scenario amounts into its fixed allocation and count each once.
 
 ## Where price per GB-month becomes a misleading average
 
@@ -97,27 +114,26 @@ If the answer is yes, the headline rate probably needs help from another visible
 
 ## How to interpret the calculator outputs
 
-Read the tools in sequence.
+Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) for average stored volume × capacity rate,
+plus request count / 10,000 × cost per 10,000 requests, plus fixed overhead. It has no separate retrieval, egress, CDN,
+or replication inputs. Calculate those costs externally using provider bills and workload assumptions. If you use a
+scenario allocation for an omitted cost, label it and check that it is not already embedded in the capacity rate.
 
-- Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) to compare calm, request-heavy,
-  retrieval-sensitive, and replication-heavy scenarios.
-- Use the [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/) to translate that cost base
-  into a buyer-facing rate.
-- If the output remains stable across workload types, a simple GB-month rate may be honest enough to publish.
-- If one cohort needs a much higher rate, the calculator is telling you that request fees, retrieval fees, or a base
-  fee may be doing necessary work.
-- If the variable line still looks too low for small accounts, that is often a clue that the business needs a minimum
-  commitment rather than a more aggressive GB-month number.
+The [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/) divides cost-based target revenue by
+average stored volume. To carry a known request cost into it, add that amount once to the fixed scenario allocation and
+disclose the method. For example, if the storage example above also has $2 of externally calculated request cost, use
+$6 + $2 = $8 as the allocation. Cost becomes $4 + $8 = $12, target revenue $12 / 0.25 = $48, and allocated rate
+$48 / 200 = $0.24 per GB-month. The $2 remains volume-dependent request cost even though this input holds its value
+for one scenario; recompute it when request volume changes.
 
-The right answer is not always the lowest buyer-facing rate. It is the rate and structure that remain understandable
-and defensible across the customer behaviors you actually expect to support.
+Neither tool selects the public fee structure or validates workload behavior. Reconcile a worksheet of included and
+excluded costs, units, and time rules before comparing scenarios or publishing a rate.
 
 ## Next steps
 
-- Re-run the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) with a workload mix that includes calm,
-  request-heavy, and retrieval-sensitive cohorts.
-- Convert the stable cohort into a buyer benchmark with the
-  [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/).
+- Calculate time-weighted average volume and confirm GB or GiB, month duration, sampling, and rounding.
+- Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) for capacity and request scenarios; estimate retrieval, egress, CDN, and replication externally.
+- Enter the documented cost allocation once in the [Price Per GB-Month Calculator](/saas-pricing/price-per-gb-month-calculator/) and label the result an allocated selling rate.
 - Review [Storage Costs and Pricing](/guides/storage-costs-and-pricing/) if the simple unit no longer tells the whole
   truth about the plan.
 - Check [Storage Retrieval Fees](/guides/storage-retrieval-fees/) when restores or exports are the specific reason the

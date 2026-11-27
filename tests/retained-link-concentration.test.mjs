@@ -76,10 +76,10 @@ assertIncludes(glossaryPageText, "glossary detail page", 'getGlossaryRobots(term
 
 for (const expected of [
   "/guides/value-metric-selection/",
-  "/guides/pricing-page-trust-elements/",
-  "/guides/saas-gross-margin-targets/",
+  "/guides/minimum-commitment-model/",
+  "/guides/storage-costs-and-pricing/",
   "/saas-pricing/annual-discount-calculator/",
-  "/glossary/usage-based-pricing/",
+  "/saas-pricing/usage-based-pricing-calculator/",
 ]) {
   assertIncludes(homepageText, "homepage", expected);
 }
@@ -94,7 +94,7 @@ for (const unexpected of [
 }
 
 assertExcludes(minimumCommitmentGuideText, "minimum commitment guide", "/glossary/tcv/");
-assertIncludes(minimumCommitmentGuideText, "minimum commitment guide", "/glossary/billing-cycle/");
+assertIncludes(minimumCommitmentGuideText, "minimum commitment guide", "/glossary/minimum-commitment/");
 assertExcludes(minimumCommitmentGuideText, "minimum commitment guide", "/glossary/contract-value/");
 
 assertIncludes(apiCostEstimationGuideText, "api cost estimation guide", "/guides/api-pricing-model/");
@@ -169,7 +169,7 @@ assertExcludes(bandwidthPricingGuardrailsGuideText, "bandwidth pricing guardrail
 assertIncludes(cdnCostPassThroughGuideText, "cdn cost pass-through guide", "/guides/bandwidth-pricing-guide/");
 assertIncludes(cdnCostPassThroughGuideText, "cdn cost pass-through guide", "/guides/bandwidth-pricing-guardrails/");
 assertIncludes(cdnCostPassThroughGuideText, "cdn cost pass-through guide", "/saas-pricing/bandwidth-cost-calculator/");
-assertIncludes(cdnCostPassThroughGuideText, "cdn cost pass-through guide", "/glossary/origin-fetch/");
+assertIncludes(cdnCostPassThroughGuideText, "cdn cost pass-through guide", "/glossary/cdn/");
 assertExcludes(cdnCostPassThroughGuideText, "cdn cost pass-through guide", "/glossary/cogs/");
 
 assertIncludes(apiCallGlossaryText, "api call glossary", "/guides/api-pricing-model/");

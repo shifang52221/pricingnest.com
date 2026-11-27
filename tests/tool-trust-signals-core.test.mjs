@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { importTypeScriptModule } from "./helpers/import-typescript-module.mjs";
+import { assertToolPageContract } from "./helpers/tool-page-contract.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -43,13 +44,12 @@ for (const slug of flagshipToolSlugs) {
 }
 
 for (const expected of [
-  "How to verify this model",
-  "Review scope",
-  "When default outputs are most likely to break",
-  "What this tool does not cover"
+  "ToolCalculator",
+  "AnnualDiscountCalculator"
 ]) {
   assert(toolPageText.includes(expected), `tool page: missing ${expected}`);
 }
+for (const slug of flagshipToolSlugs) assertToolPageContract(slug);
 
 for (const expected of [
   "How to independently verify a calculator output",
@@ -61,8 +61,8 @@ for (const expected of [
 }
 
 for (const expected of [
-  "maintained editorial toolkit",
-  "not a bulk content directory",
+  "They do not fetch live cloud-provider prices",
+  "does not imply independent certification",
   "reviewable assumptions"
 ]) {
   assert(aboutText.includes(expected), `about page: missing ${expected}`);

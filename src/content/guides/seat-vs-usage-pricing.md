@@ -1,13 +1,13 @@
 ---
 title: "Seat vs Usage Pricing"
 description: "Choose between seat-based and usage-based pricing by testing value alignment, buyer predictability, fixed-cost recovery, and how much packaging structure the model needs."
-updated: "2026-05-29"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-05-29"
+reviewed: "2026-11-22"
 tags: ["pricing", "pricing-models", "packaging"]
 tools: ["seat-vs-usage-pricing-comparison", "usage-based-pricing-calculator", "tiered-usage-pricing-calculator"]
-glossary: ["seat-based-pricing", "usage-based-pricing", "pricing-metric", "value-metric"]
+glossary: ["seat-based-pricing","usage-based-pricing","pricing-metric","value-metric"]
 sources:
   - kind: "internal-input"
     label: "Seat-versus-usage packaging review"
@@ -15,7 +15,7 @@ sources:
   - kind: "supporting-page"
     label: "Seat vs Usage Pricing Comparison"
     href: "/saas-pricing/seat-vs-usage-pricing-comparison/"
-    note: "Use it first when the immediate job is comparing how seat and usage structures behave across segments and account shapes."
+    note: "Compare customer monthly payments as seats times seat price versus units times unit price. Provider costs, margins, base fees, allowances and commitments require separate calculations."
   - kind: "supporting-page"
     label: "Usage Pricing Floors and Base Fees"
     href: "/guides/usage-pricing-floor/"
@@ -71,9 +71,10 @@ Before you choose seat pricing or usage pricing, confirm:
 - **Buyer predictability needs.** Does the segment care more about easy budget planning or closer pay-for-what-you-use logic?
 - **Expansion path.** Will growth happen mainly through more users, more activity, or a mix of both?
 
-Use the [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) first when you need the
-direct structural comparison. Use this guide after that point, when the issue becomes what model buyers can actually
-understand and what packaging consequences come with the choice.
+The [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) calculates customer monthly
+payments only: seats × seat price versus units × unit price. It reports the cheaper bill and the payment difference.
+It has no provider COGS, margin, base-fee, included-usage, commitment or tiered-billing inputs. Calculate those separately
+before choosing a model.
 
 ## Where teams make the wrong call
 
@@ -115,24 +116,50 @@ usage, visible tiers, or enterprise commitment sitting around the primary model.
 That is why the decision should be made alongside packaging design, not before it. A model that is right in theory can
 still be wrong once real plan structure is added.
 
+## Hypothetical comparison: identical seats, different usage
+
+Assume 10 billable licensed seats at $40 per seat per month versus $0.002 per request. Keep the seat definition fixed:
+licensed, named and active users are different contract measures and must not be interchanged. Assume provider delivery
+COGS of $50 per account per month plus $0.0005 per request, with no discounts, taxes, base fee or allowance.
+
+Customer payments are 10 × $40 = $400 for seats and U × $0.002 for usage. Separately calculate COGS =
+$50 + U × $0.0005 and provider gross margin = (payment − COGS) / payment.
+
+| Monthly requests | Seat payment | Usage payment | Delivery COGS | Seat margin | Usage margin |
+| --- | --- | --- | --- | --- | --- |
+| 100,000 | $400 | $200 | $100 | 75% | 50% |
+| 300,000 | $400 | $600 | $200 | 50% | 66.67% |
+
+At 100,000 requests, usage is $200 cheaper for the buyer while leaving the provider with a lower margin. At 300,000,
+seats are $200 cheaper and the seat margin falls to 50%. Payment crossover is $400 / $0.002 = **200,000 requests**;
+this is the payment-equality point, not the provider's break-even volume. At that point shared COGS = $50 +
+200,000 × $0.0005 = $150, so both tariffs also yield $250 gross profit and 62.5% margin. If the provider required 75%,
+the cheaper buyer option would miss that target in both rows.
+
+Record buyer value and forecastability beside this table: for each workload, ask whether value comes from access for
+10 people or from completed activity, and whether the buyer can forecast licensed seats and monthly requests. These
+are evidence to collect, not outputs established by the arithmetic. The assumed linear costs omit usage bursts,
+capacity steps and customer behavior changes; neither the cheaper bill nor a modeled margin predicts conversion.
+
 ## How to interpret the calculator outputs
 
-Treat the calculators as comparison tools, not final answers.
+- Enter 10 seats, $40 per seat, 100,000 units and $0.002 per unit in the
+  [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/): payments are $400 and $200,
+  difference (seat minus usage) is $200, and usage is cheaper. At 300,000 units the payments are $400 and $600,
+  difference is −$200, and seats are cheaper. The COGS and margin columns above are separate manual calculations.
+- The [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) derives a required unit price
+  from a chosen target and costs. It cannot test an existing selling price; hold your proposed tariff fixed and
+  calculate actual margins manually across the matched workloads.
+- The [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) calculates an additive base
+  fee plus three graduated paid bands after included units. It has no COGS or margin calculation and does not model
+  volume repricing or a creditable minimum. Compare any such hybrid invoices and delivery costs separately.
 
-- Use the [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) to compare how both
-  models behave across light, typical, and heavy accounts.
-- Use the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) when the usage path seems
-  directionally right but still needs a floor test.
-- Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) when usage pricing works
-  economically but needs more structure to stay predictable.
-
-If the outputs keep showing that usage pricing needs a base fee or included usage to remain stable, that does not mean
-usage pricing is wrong. It means the packaging work is not finished. Likewise, if seat pricing only works because heavy
-consumers are being averaged away, that is a warning sign too.
+Choose seat, usage or hybrid packaging after reviewing these calculations alongside buyer interviews and billing data.
+The calculators do not determine which structure buyers prefer or whether a base fee is needed.
 
 ## Next steps
 
-- Re-run the [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) across low-usage and heavy-usage account shapes.
+- Re-run the [Seat vs Usage Pricing Comparison](/saas-pricing/seat-vs-usage-pricing-comparison/) at identical billable seats and different usage levels, then add separate delivery COGS and margin columns.
 - Review [Usage Pricing Floors and Base Fees](/guides/usage-pricing-floor/) if usage pricing looks right but still needs structure.
 - Review [Pricing Metric Validation](/guides/pricing-metric-validation/) if the real issue is whether the chosen billable unit is commercially strong enough.
 - Compare whether self-serve and enterprise segments need different packaging around the same core model instead of an entirely different model.

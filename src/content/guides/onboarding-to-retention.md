@@ -4,7 +4,8 @@ description: "Align onboarding steps with retention milestones to reduce early c
 updated: "2026-01-31"
 tags: ["retention", "product"]
 tools: ["cohort-retention-curve-calculator", "churn-impact-calculator", "ltv-calculator"]
-glossary: ["activation", "time-to-value", "retention-curve", "churn"]
+glossary: ["activation","time-to-value","churn"]
+guides: ["retention-curve-analysis"]
 ---
 
 ## Quick checklist
@@ -39,5 +40,5 @@ glossary: ["activation", "time-to-value", "retention-curve", "churn"]
 ## Related glossary terms
 - [Activation](/glossary/activation/)
 - [Time to Value](/glossary/time-to-value/)
-- [Retention Curve](/glossary/retention-curve/)
+- [Retention Curve](/guides/retention-curve-analysis/)
 - [Churn](/glossary/churn/)

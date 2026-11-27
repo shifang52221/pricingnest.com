@@ -1,13 +1,13 @@
 ---
 title: "Egress"
 description: "Outbound data transfer; often a significant variable cost for infra products."
-updated: "2026-07-03"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-03"
+reviewed: "2026-11-22"
 category: "storage"
 tools: ["bandwidth-cost-calculator"]
-guides: ["bandwidth-pricing-guide", "cdn-cost-pass-through"]
+guides: ["bandwidth-pricing-guide","cdn-cost-pass-through"]
 glossary: ["bandwidth","cdn","overage","storage-costs"]
 sources:
   - kind: "internal-input"
@@ -16,16 +16,20 @@ sources:
   - kind: "supporting-page"
     label: "Bandwidth Cost Calculator"
     href: "/saas-pricing/bandwidth-cost-calculator/"
-    note: "Use it to test whether current bandwidth pricing still protects margin after real egress exposure is included."
+    note: "Derive target-margin revenue from externally prepared monthly GB, blended egress cost per GB, and fixed cost. Check actual-price margin separately."
   - kind: "supporting-page"
     label: "Bandwidth Pricing Guide"
     href: "/guides/bandwidth-pricing-guide/"
     note: "Use it when the issue is no longer definition but how egress cost should shape the package and escalation path."
 ---
 
+## Worked example
+
+This hypothetical service transfers 800 GB on a $0.04/GB path and 200 GB on a $0.10/GB path. Assume charges are distinct and no request or storage fees are included. Egress cost is 800 × $0.04 + 200 × $0.10 = $52. The weighted rate is $52 / 1,000 = $0.052/GB. With $8 fixed delivery cost and a 70% margin target, the Bandwidth Cost Calculator returns $60 monthly cost and $200 required revenue. At an actual $150 selling price, margin is ($150 − $60) / $150 = 60%, calculated separately. The tool's target-margin output does not prove that the existing $150 price meets 70%.
+
 ## Definition
 
-Egress is outbound data transfer from your infrastructure to the public internet or customer networks. In practice, it
+Egress is data leaving a defined service, network, or region. Billable egress may include internet, cross-region, or other transfer paths depending on the provider; identify the charged boundary and rate for each path. In practice, it
 is one of the most common ways infrastructure cost sneaks into pricing decisions, especially in storage-heavy,
 media-heavy, API-heavy, or globally distributed products.
 
@@ -52,8 +56,7 @@ when hidden usage rules start appearing later.
 
 ## How to use it with PricingNest tools
 
-Use the [Bandwidth Cost Calculator](/saas-pricing/bandwidth-cost-calculator/) to check whether delivered traffic still
-clears margin once real egress exposure is included. Then review the
+Prepare a weighted egress cost per GB from non-overlapping invoice lines, then use the Bandwidth Cost Calculator to derive required revenue at a target margin. It does not ingest regional rates or actual selling prices. Compare actual revenue with modeled cost separately. Then review the
 [Bandwidth Pricing Guide](/guides/bandwidth-pricing-guide/) or [CDN Cost Pass-Through](/guides/cdn-cost-pass-through/)
 if the public pricing model needs a clearer separation between included traffic, heavier usage, and delivery-specific
 cost recovery.

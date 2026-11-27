@@ -4,7 +4,8 @@ description: "Position your pricing against alternatives without copying competi
 updated: "2026-01-31"
 tags: ["pricing-page", "positioning"]
 tools: ["pricing-tier-optimizer"]
-glossary: ["pricing-page", "pricing-metric", "value-metric", "tiers"]
+glossary: ["pricing-page","pricing-metric","value-metric"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -38,4 +39,4 @@ glossary: ["pricing-page", "pricing-metric", "value-metric", "tiers"]
 - [Pricing Page](/glossary/pricing-page/)
 - [Pricing Metric](/glossary/pricing-metric/)
 - [Value Metric](/glossary/value-metric/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)

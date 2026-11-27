@@ -4,7 +4,7 @@ description: "Allocate usage costs across services to avoid hidden margin leaks.
 updated: "2026-01-31"
 tags: ["cloud-cost", "unit-economics"]
 tools: ["storage-cost-calculator", "bandwidth-cost-calculator", "compute-cost-estimator"]
-glossary: ["variable-cost", "unit-cost", "blended-cost", "cogs"]
+glossary: ["unit-cost","cogs"]
 ---
 
 ## Quick checklist
@@ -37,7 +37,7 @@ glossary: ["variable-cost", "unit-cost", "blended-cost", "cogs"]
 - [Compute Cost Estimator](/saas-pricing/compute-cost-estimator/)
 
 ## Related glossary terms
-- [Variable Cost](/glossary/variable-cost/)
+- [Variable Cost](/glossary/unit-cost/)
 - [Unit Cost](/glossary/unit-cost/)
-- [Blended Cost](/glossary/blended-cost/)
+- [Blended Cost](/glossary/unit-cost/)
 - [COGS](/glossary/cogs/)

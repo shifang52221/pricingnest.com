@@ -1,0 +1,134 @@
+[
+  {
+    "from": "/glossary/arrr/",
+    "to": "/guides/pricing-experiments-playbook/",
+    "reason": "Lifecycle stage definitions, eligible conversion denominators, separate referral evidence and test ownership are covered without treating a funnel gap as a price diagnosis.",
+    "batch": 16,
+    "status": "implemented-pending-production-verification",
+    "sourcePreserved": true,
+    "sourcePath": "E:/www/www.pricingnest.com/src/content/glossary/arrr.md",
+    "sourceSha256": "5e72295af2e9886208d975378b9aa587ff9579328759b2f7cdeb89fd7be7f184",
+    "targetPath": "E:/www/www.pricingnest.com/src/content/guides/pricing-experiments-playbook.md",
+    "targetSha256": "b8648f052be9245133d9e8ad80dce06c7df950a3accce315130d2670687ec275",
+    "reviewBasis": "Full source/target read; equivalent reader task and retained operational details. No automated lexical or zero-click deletion.",
+    "backlinks": "not-provided",
+    "searchEvidence": "Missing export rows do not establish zero demand or external links.",
+    "uniqueInformationTreatment": "Lifecycle stage definitions, eligible conversion denominators, separate referral evidence and test ownership are covered without treating a funnel gap as a price diagnosis.",
+    "httpStatus": 301,
+    "validation": {
+      "node": "46 test files passed",
+      "browser": "40 tests passed; all 141 sources, 423 URL variants and mobile navigation",
+      "production": "not deployed"
+    }
+  },
+  {
+    "from": "/guides/arrr-funnel-pricing/",
+    "to": "/guides/pricing-experiments-playbook/",
+    "reason": "Acquisition, activation, retention, revenue and referral measurements inform a defined experiment; stage observations do not automatically select a tariff or prove a cause.",
+    "batch": 16,
+    "status": "implemented-pending-production-verification",
+    "sourcePreserved": true,
+    "sourcePath": "E:/www/www.pricingnest.com/src/content/guides/arrr-funnel-pricing.md",
+    "sourceSha256": "be818e3d34b6eb8f9f70068ea8d93712b9ddd0501cabc4b77a3fe713d835b4b2",
+    "targetPath": "E:/www/www.pricingnest.com/src/content/guides/pricing-experiments-playbook.md",
+    "targetSha256": "b8648f052be9245133d9e8ad80dce06c7df950a3accce315130d2670687ec275",
+    "reviewBasis": "Full source/target read; equivalent reader task and retained operational details. No automated lexical or zero-click deletion.",
+    "backlinks": "not-provided",
+    "searchEvidence": "Missing export rows do not establish zero demand or external links.",
+    "uniqueInformationTreatment": "Acquisition, activation, retention, revenue and referral measurements inform a defined experiment; stage observations do not automatically select a tariff or prove a cause.",
+    "httpStatus": 301,
+    "validation": {
+      "node": "46 test files passed",
+      "browser": "40 tests passed; all 141 sources, 423 URL variants and mobile navigation",
+      "production": "not deployed"
+    }
+  },
+  {
+    "from": "/glossary/churn-mitigation/",
+    "to": "/guides/nrr-playbook/",
+    "reason": "Account evidence, cancellation versus contraction, permitted customer choices and owned interventions are handled in the retention action queue without promising guaranteed recovery.",
+    "batch": 16,
+    "status": "implemented-pending-production-verification",
+    "sourcePreserved": true,
+    "sourcePath": "E:/www/www.pricingnest.com/src/content/glossary/churn-mitigation.md",
+    "sourceSha256": "7fccc9aceba016f5c33a0556f415e1891a293de12b2dc55181c6cd89d46e408a",
+    "targetPath": "E:/www/www.pricingnest.com/src/content/guides/nrr-playbook.md",
+    "targetSha256": "039b4d67a739c68a48daa33569db44e78b477251c1af042594658f5fe30f1349",
+    "reviewBasis": "Full source/target read; equivalent reader task and retained operational details. No automated lexical or zero-click deletion.",
+    "backlinks": "not-provided",
+    "searchEvidence": "Missing export rows do not establish zero demand or external links.",
+    "uniqueInformationTreatment": "Account evidence, cancellation versus contraction, permitted customer choices and owned interventions are handled in the retention action queue without promising guaranteed recovery.",
+    "httpStatus": 301,
+    "validation": {
+      "node": "46 test files passed",
+      "browser": "40 tests passed; all 141 sources, 423 URL variants and mobile navigation",
+      "production": "not deployed"
+    }
+  },
+  {
+    "from": "/guides/churn-reduction-playbook/",
+    "to": "/guides/nrr-playbook/",
+    "reason": "Segment/cohort losses, expansion offsets, account investigation, prioritization and outcome review are covered without attributing early loss to onboarding or plan concentration to mispricing.",
+    "batch": 16,
+    "status": "implemented-pending-production-verification",
+    "sourcePreserved": true,
+    "sourcePath": "E:/www/www.pricingnest.com/src/content/guides/churn-reduction-playbook.md",
+    "sourceSha256": "a1346d87e08f42de42787bd1c78d1e5367768a1737f09a0b14f8a9ce1de24e8b",
+    "targetPath": "E:/www/www.pricingnest.com/src/content/guides/nrr-playbook.md",
+    "targetSha256": "039b4d67a739c68a48daa33569db44e78b477251c1af042594658f5fe30f1349",
+    "reviewBasis": "Full source/target read; equivalent reader task and retained operational details. No automated lexical or zero-click deletion.",
+    "backlinks": "not-provided",
+    "searchEvidence": "Missing export rows do not establish zero demand or external links.",
+    "uniqueInformationTreatment": "Segment/cohort losses, expansion offsets, account investigation, prioritization and outcome review are covered without attributing early loss to onboarding or plan concentration to mispricing.",
+    "httpStatus": 301,
+    "validation": {
+      "node": "46 test files passed",
+      "browser": "40 tests passed; all 141 sources, 423 URL variants and mobile navigation",
+      "production": "not deployed"
+    }
+  },
+  {
+    "from": "/guides/churn-survey-insights/",
+    "to": "/guides/retention-curve-analysis/",
+    "reason": "Exit feedback coding, response denominators, nonresponse bias and linkage to observed account outcomes support hypotheses, not causal validation from a synthetic curve.",
+    "batch": 16,
+    "status": "implemented-pending-production-verification",
+    "sourcePreserved": true,
+    "sourcePath": "E:/www/www.pricingnest.com/src/content/guides/churn-survey-insights.md",
+    "sourceSha256": "3bc6f9c7b5e5afe5c6080ccfa8b464aedf41fbf72d7c776d37343be42bf84f4c",
+    "targetPath": "E:/www/www.pricingnest.com/src/content/guides/retention-curve-analysis.md",
+    "targetSha256": "38f1c5d7cbd909ecd537633cbfba0b352662fa0d16dab02b14a0ad3ae226318e",
+    "reviewBasis": "Full source/target read; equivalent reader task and retained operational details. No automated lexical or zero-click deletion.",
+    "backlinks": "not-provided",
+    "searchEvidence": "Missing export rows do not establish zero demand or external links.",
+    "uniqueInformationTreatment": "Exit feedback coding, response denominators, nonresponse bias and linkage to observed account outcomes support hypotheses, not causal validation from a synthetic curve.",
+    "httpStatus": 301,
+    "validation": {
+      "node": "46 test files passed",
+      "browser": "40 tests passed; all 141 sources, 423 URL variants and mobile navigation",
+      "production": "not deployed"
+    }
+  },
+  {
+    "from": "/guides/retention-campaign-calendar/",
+    "to": "/guides/annual-prepay-discount/",
+    "reason": "A dated renewal roster, eligibility, outreach owner, suppression, customer choices and completed-outcome measurement cover the calendar task without prescribing universal campaign cadence.",
+    "batch": 16,
+    "status": "implemented-pending-production-verification",
+    "sourcePreserved": true,
+    "sourcePath": "E:/www/www.pricingnest.com/src/content/guides/retention-campaign-calendar.md",
+    "sourceSha256": "bb167dd6e200e15f60533fa6640c0304bdfb74f2410145d87a9f27b7b5ea496a",
+    "targetPath": "E:/www/www.pricingnest.com/src/content/guides/annual-prepay-discount.md",
+    "targetSha256": "7bab68532624e7b75f7aeb1f22fce97194e05322b36943ec446ff7b77c7b893d",
+    "reviewBasis": "Full source/target read; equivalent reader task and retained operational details. No automated lexical or zero-click deletion.",
+    "backlinks": "not-provided",
+    "searchEvidence": "Missing export rows do not establish zero demand or external links.",
+    "uniqueInformationTreatment": "A dated renewal roster, eligibility, outreach owner, suppression, customer choices and completed-outcome measurement cover the calendar task without prescribing universal campaign cadence.",
+    "httpStatus": 301,
+    "validation": {
+      "node": "46 test files passed",
+      "browser": "40 tests passed; all 141 sources, 423 URL variants and mobile navigation",
+      "production": "not deployed"
+    }
+  }
+]

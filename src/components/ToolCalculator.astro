@@ -1,0 +1,71 @@
+---
+import type { ToolDefinition } from "../lib/tools";
+import { getToolName } from "../lib/tools";
+type Link = { href: string; label: string };
+const { tool, exampleOutputs, recommendedLinks } = Astro.props as {
+  tool: ToolDefinition;
+  exampleOutputs: { name: string; label: string; format: string; value: string }[];
+  recommendedLinks: Link[];
+};
+const specialLimits: Record<string, string> = {
+  "ltv-calculator": "This constant-churn model has no finite lifetime estimate at zero churn. It does not model cohorts or expansion.",
+  "usage-based-pricing-calculator": "Enter a positive usage volume to allocate fixed costs. The result is a cost-based price floor, not a forecast of willingness to pay.",
+  "compute-cost-estimator": "Supply your own CPU and memory rates. The per-vCPU figure allocates all modeled costs, including memory; it is not a vendor CPU rate.",
+  "storage-cost-calculator": "This model includes stored GB, requests and fixed overhead. Add retrieval and egress costs to your own assumptions separately; there are no dedicated retrieval or egress inputs.",
+  "churn-impact-calculator": "Annual churned revenue is a simple monthly loss multiplied by 12. This is not a compounded cohort forecast.",
+};
+---
+<div class="general-calculator" data-tool={tool.slug}>
+  <script type="application/json" data-presets set:html={JSON.stringify(tool.presets ?? [])} />
+  <header class="page-intro compact-intro">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/saas-pricing/">Calculators</a><span aria-hidden="true">/</span><span>{getToolName(tool)}</span></nav>
+    <h1>{getToolName(tool)}</h1><p>{tool.description}</p>
+  </header>
+  <noscript><p class="form-error">Enable JavaScript to change inputs. The default example and formulas remain available below.</p></noscript>
+  <section class="calculator-workspace" aria-label="Calculator inputs and results">
+    <div class="calculator-inputs">
+      <h2>Your assumptions</h2>
+      <form data-tool-form novalidate>
+        {tool.inputs.map(input => <div class="field">
+          <label for={input.name}>{input.label}</label>
+          {input.type === "select" ? <select id={input.name} name={input.name} data-default={input.defaultValue}>{(input.options ?? []).map(option => <option value={option.value} selected={option.value === input.defaultValue}>{option.label}</option>)}</select> : <input id={input.name} name={input.name} type="number" inputmode="decimal" value={input.defaultValue} data-default={input.defaultValue} min={input.min ?? "0"} max={input.name === "targetGrossMarginPct" ? "99.9" : /Pct$/.test(input.name) && input.name !== "priceIncreasePct" ? "100" : undefined} step="any" required aria-describedby={input.help ? `${input.name}-help` : undefined} />}
+          {input.help ? <p class="help" id={`${input.name}-help`}>{input.help}</p> : null}
+        </div>)}
+        <p class="form-error" role="alert" data-tool-error hidden></p>
+      </form>
+      <div class="btn-row"><button type="button" data-reset>Reset example</button></div>
+      {(tool.presets?.length ?? 0) > 0 ? <details class="advanced-options"><summary>Try a preset</summary><label for="preset">Example scenario</label><select id="preset" data-presets-select><option value="">Choose a preset…</option>{tool.presets?.map(preset => <option value={preset.label}>{preset.label}</option>)}</select></details> : null}
+    </div>
+    <div class="calculator-results">
+      <h2>Results</h2>
+      <div class="outputs" aria-live="polite" aria-atomic="true">{exampleOutputs.map(output => <div class="output" data-output={output.name} data-format={output.format}><div class="label">{output.label}</div><div class="value" data-output-value>{output.value}</div></div>)}</div>
+      <div class="insights" data-insights-section hidden><h3>Reading the result</h3><div class="insights-list" data-insights></div></div>
+      <p class="result-context">{specialLimits[tool.slug] ?? "These results use only your inputs. Check the formulas and excluded costs below before using the model for a live decision."}</p>
+      <div class="btn-row"><button type="button" class="primary" data-download-csv>Download CSV</button><button type="button" data-copy-share>Copy share link</button></div>
+      <div class="share"><label for="tool-share">Share this scenario</label><input id="tool-share" readonly data-share-link /><p class="help">The link includes the inputs. Avoid sharing confidential figures.</p></div>
+      <p class="help" data-tool-status role="status"></p>
+    </div>
+  </section>
+  <section class="comparison-section" aria-labelledby="analysis-heading">
+    <h2 id="analysis-heading">Compare before changing your assumptions</h2>
+    <div class="analysis-panels">
+      <section class="analysis-panel" id="compare"><div class="section-head"><h3>Saved baseline</h3><div class="actions"><button type="button" data-compare-save>Save baseline</button><button type="button" data-compare-clear>Clear</button></div></div><p class="help" data-compare-note>Save a baseline to compare the next change. Stored in this browser.</p>
+        <div class="compare-grid">{tool.outputs.map(output => <div class="compare-row" data-compare-output={output.name} data-format={output.format}><div class="label">{output.label}</div><div class="compare-values"><div class="compare-value"><span class="compare-tag">Baseline</span><span data-compare-baseline>—</span></div><div class="compare-value"><span class="compare-tag">Change</span><span data-compare-delta>—</span></div></div></div>)}</div>
+      </section>
+      <details class="analysis-panel" id="sensitivity"><summary>Sensitivity: change one input at a time</summary><p class="help">Low and high describe the selected input, not better or worse outcomes. These are hypothetical changes, not statistical percentiles.</p><div class="sensitivity-controls"><label>Input<select data-sensitivity-input>{tool.inputs.filter(input => input.type === "number").map(input => <option value={input.name}>{input.label}</option>)}</select></label><label>Variation<select data-sensitivity-range><option value="10">±10%</option><option value="25">±25%</option></select></label></div><p class="help" data-sensitivity-note></p><div class="sensitivity-grid">{tool.outputs.map(output => <div class="sensitivity-row" data-sensitivity-output={output.name} data-format={output.format}><div>{output.label}</div><div class="sensitivity-values"><div class="sensitivity-value"><span class="sensitivity-tag">Low input</span><span data-sensitivity-low>—</span></div><div class="sensitivity-value"><span class="sensitivity-tag">Base</span><span data-sensitivity-base>—</span></div><div class="sensitivity-value"><span class="sensitivity-tag">High input</span><span data-sensitivity-high>—</span></div></div></div>)}</div></details>
+    </div>
+  </section>
+  <div class="editorial-layout annual-explanation">
+    <article class="prose">
+      <h2 id="example">Check the default example</h2><p>The values below are illustrative inputs, not recommended targets or current vendor rates.</p>
+      <div class="data-table-wrap" tabindex="0" role="region" aria-label="Default inputs"><table class="data-table"><thead><tr><th scope="col">Input</th><th scope="col">Example</th></tr></thead><tbody>{tool.inputs.map(input => <tr><th scope="row">{input.label}</th><td>{input.defaultValue}</td></tr>)}</tbody></table></div>
+      <dl class="worked-results">{exampleOutputs.map(output => <div><dt>{output.label}</dt><dd>{output.value}</dd></div>)}</dl>
+      {(tool.howItWorks?.length ?? 0) > 0 ? <><h2 id="how">How the calculation works</h2><ul>{tool.howItWorks?.map(item => <li>{item}</li>)}</ul></> : null}
+      <h2>Limits and checks</h2>{specialLimits[tool.slug] ? <p>{specialLimits[tool.slug]}</p> : null}<ul>{tool.assumptions?.map(item => <li>{item}</li>)}</ul>
+      {(tool.commonMistakes?.length ?? 0) > 0 ? <><h2>Common mistakes</h2><ul>{tool.commonMistakes?.map(item => <li>{item}</li>)}</ul></> : null}
+      <p class="editorial-note">Maintained by <a href="/about/#editorial-team">PricingNest</a>. <a href="/methodology/">Methodology</a> · <a href="/contact/">Report a calculation problem</a></p>
+    </article>
+    <aside class="reading-aside"><h2>Explore the next question</h2>{recommendedLinks.map(link => <a href={link.href}>{link.label}</a>)}{tool.sources?.filter(source => source.kind === "external-reference" && source.href).map(source => <a href={source.href}>{source.label}</a>)}</aside>
+  </div>
+</div>
+<script>import "../scripts/tool-page.js";</script>

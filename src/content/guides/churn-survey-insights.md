@@ -7,19 +7,20 @@ reviewedBy: "PricingNest Editorial Team"
 reviewed: "2026-07-04"
 tags: ["retention", "research"]
 tools: ["churn-impact-calculator", "cohort-retention-curve-calculator"]
-glossary: ["churn", "churn-mitigation", "retention-curve", "pricing-page"]
+glossary: ["churn","churn-mitigation"]
 sources:
   - kind: "internal-input"
     label: "Churn reason coding and response review"
     note: "Check whether exit feedback is being translated into pricing, packaging, onboarding, or renewal actions rather than left as raw comments."
   - kind: "supporting-page"
     label: "Downgrade Prevention"
-    href: "/guides/downgrade-prevention/"
+    href: "/guides/nrr-playbook/"
     note: "Use it when churn feedback is actually signaling contraction risk rather than full cancellation."
   - kind: "supporting-page"
     label: "Retention Cohort Benchmarks"
-    href: "/guides/retention-cohort-benchmarks/"
+    href: "/guides/retention-curve-analysis/"
     note: "Use it when survey results need to be checked against cohort behavior."
+guides: ["retention-curve-analysis","pricing-page-trust-elements"]
 ---
 
 ## What this page is for
@@ -81,5 +82,5 @@ whether the survey signal matches actual retention behavior.
 
 - [Churn](/glossary/churn/)
 - [Churn Mitigation](/glossary/churn-mitigation/)
-- [Retention Curve](/glossary/retention-curve/)
-- [Pricing Page](/glossary/pricing-page/)
+- [Retention Curve](/guides/retention-curve-analysis/)
+- [Pricing Page](/guides/pricing-page-trust-elements/)

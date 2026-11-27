@@ -4,7 +4,7 @@ description: "Set bandwidth pricing with blended costs and margin buffers."
 updated: "2026-01-31"
 tags: ["bandwidth", "unit-economics"]
 tools: ["bandwidth-cost-calculator", "usage-based-pricing-calculator"]
-glossary: ["egress", "bandwidth", "unit-cost", "gross-margin"]
+glossary: ["egress","bandwidth","unit-cost","gross-margin"]
 ---
 
 ## Quick checklist

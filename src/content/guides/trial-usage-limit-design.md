@@ -4,7 +4,7 @@ description: "Set trial limits that protect costs without blocking activation."
 updated: "2026-01-31"
 tags: ["trial", "activation"]
 tools: ["usage-based-pricing-calculator", "tiered-usage-pricing-calculator"]
-glossary: ["usage-cap", "fair-use", "activation", "time-to-value"]
+glossary: ["usage-cap","fair-use","activation","time-to-value"]
 ---
 
 ## Quick checklist

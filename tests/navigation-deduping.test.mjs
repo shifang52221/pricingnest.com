@@ -32,7 +32,7 @@ const assertExcludes = (text, label, unexpected) => {
 for (const expected of [
   'const glossaryEntries = await getCollection("glossary");',
   "const glossaryTitleMap = new Map(",
-  "Recommended next steps",
+  "Use the calculation",
 ]) {
   assertIncludes(guidesPageText, "guides detail page", expected);
 }
@@ -41,7 +41,7 @@ for (const expected of [
   'const guideEntries = await getCollection("guides");',
   "const guideTitleMap = new Map(",
   "const glossaryTitleMap = new Map(",
-  "Recommended next steps",
+  "Use the calculation",
 ]) {
   assertIncludes(glossaryPageText, "glossary detail page", expected);
 }

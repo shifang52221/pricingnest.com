@@ -1,13 +1,13 @@
 ---
 title: "API Pricing Model (How to Price per 1k Calls)"
 description: "Decide when one public API usage rate is enough and when the model needs base fee, included usage, rate limit, or overage to stay buyer-clear and margin-safe."
-updated: "2026-04-05"
+updated: "2026-11-27"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-05"
+reviewed: "2026-11-27"
 tags: ["api-pricing", "usage-pricing"]
 tools: ["api-pricing-calculator", "api-cost-estimator", "tiered-usage-pricing-calculator"]
-glossary: ["api-call", "rate-limit", "overage", "gross-margin"]
+glossary: ["api-call","rate-limit","overage","gross-margin"]
 sources:
   - kind: "internal-input"
     label: "API packaging-structure and buyer-estimation review"
@@ -15,7 +15,7 @@ sources:
   - kind: "supporting-page"
     label: "API Pricing Calculator"
     href: "/saas-pricing/api-pricing-calculator/"
-    note: "Use it to test whether the proposed price per call or per 1,000 calls still protects gross margin across average and heavy cohorts."
+    note: "Derive a required price per 1,000 calls, not the realized margin of a proposed rate card."
   - kind: "supporting-page"
     label: "API Cost Estimator"
     href: "/saas-pricing/api-cost-estimator/"
@@ -34,6 +34,22 @@ sources:
     note: "Use it when the real problem is that the billable unit itself is still too hard for buyers to estimate or too far from perceived value."
 ---
 
+## Worked example: distinguish a price floor from a rate card
+
+Suppose a hypothetical API has $200 fixed monthly account cost and $0.001 variable cost per call. At 100,000 calls, modeled cost is $300. An 80% modeled margin requires $1,500 revenue, equivalent to $15 per 1,000 calls at that volume.
+
+A different proposal might charge a $500 base fee including 50,000 calls and $0.01 for each extra call:
+
+| Calls | Proposed invoice | Modeled cost | Modeled margin |
+| ---: | ---: | ---: | ---: |
+| 50,000 | $500 | $250 | 50% |
+| 100,000 | $1,000 | $300 | 70% |
+| 200,000 | $2,000 | $400 | 80% |
+
+The proposal reaches 80% only in the heavy scenario shown. At 100,000 calls its invoice is $500 + 50,000 × $0.01 = $1,000, below the $1,500 floor. A tool that returns a unit-price floor does not automatically validate included usage or a base fee.
+
+Decide what is billable before using the table: successful calls, attempted requests, retries and downstream vendor calls can be different counts. Rate limits govern throughput; they are not themselves a count of invoiceable calls. These are modeling choices to document, not a claim about every provider’s billing policy.
+
 ## When API pricing becomes a packaging-structure decision
 
 API pricing becomes a packaging-structure decision when the team realizes that a simple public usage rate no longer
@@ -47,9 +63,6 @@ or a paid [Overage](/glossary/overage/) path. The goal is not to make the model 
 the public price honest enough that buyers can estimate spend and the business can still protect gross margin when
 request patterns become real.
 
-This is why `api-pricing-model` should not behave like a general API pricing article. The page earns its retained place
-only if it helps teams decide whether one public API usage rate is still enough, or whether packaging structure now has
-to do more of the commercial work.
 
 ## Inputs to confirm before you publish one API usage rate
 
@@ -128,17 +141,14 @@ infer hidden rules.
 
 ## How to interpret the calculator outputs
 
-Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) to compare a typical cohort and a heavy cohort.
-If the heavy scenario collapses margin, the problem is not only the public usage rate. It may mean the model needs a
-base fee, clearer included usage, or a stronger overage path.
+Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) for each cohort's cost and target-price floor. To test a proposed tariff, hold it fixed, compute each cohort's invoice, then divide invoice minus cost by invoice. A newly solved price at every volume would hide the 50% light-account margin in the example.
 
-Use the [API Cost Estimator](/saas-pricing/api-cost-estimator/) and the retained
+Use the [API Cost Estimator](/saas-pricing/api-cost-estimator/) and the
 [API Cost Estimation](/guides/api-cost-estimation/) guide together to separate infrastructure cost from vendor
 pass-through and fixed-overhead pressure. If those costs rise unevenly across customer patterns, one public usage rate
 may still be possible, but only with stronger packaging structure around it.
 
-Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to test whether the plan
-boundaries remain understandable once included usage and heavier paths are added. If buyers can no longer explain when
+Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to compute sample invoices under your chosen boundaries. Ask buyers to estimate those bills without seeing the answer. If buyers can no longer explain when
 they should upgrade or when overage begins, the packaging may be too complicated even if the spreadsheet looks healthy.
 
 Interpret those outputs together. The goal is not maximum technical precision. The goal is an API pricing model that
@@ -146,6 +156,14 @@ buyers can estimate, that product and sales can explain, and that still protects
 become real.
 
 ## Next steps
+
+### Per request and per 1,000 requests describe the same rate
+
+At a hypothetical $0.002 per billable request, 25,000 requests cost $50; quoting $2 per 1,000 gives the same amount
+when billed proportionally. Billing whole blocks with upward rounding would be a different contract rule. State any
+block size, minimum charge, failed-request treatment, batching and cache-hit policy instead of assuming rounding is
+required. Keep the same event definition when preparing blended costs and the public rate, then check expected bills
+and margin at the proposed unchanged tariff. ARR or target ARPA alone cannot validate request-level economics.
 
 - Write down the exact billable unit and confirm that the public price still matches how buyers experience real usage.
 - Recheck [API Call](/glossary/api-call/), [Rate Limit](/glossary/rate-limit/), and

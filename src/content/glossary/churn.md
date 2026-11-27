@@ -1,10 +1,10 @@
 ---
 title: "Churn (Customer & Revenue)"
-description: "How churn influences pricing, renewals, and expansion, and what retained pricing signals matter to keep it manageable."
-updated: "2026-04-03"
+description: "Distinguish customer churn from recurring-revenue loss, use matching starting cohorts, and separate loss assumptions from predictions."
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-03"
+reviewed: "2026-11-22"
 category: "metrics"
 guides: ["annual-prepay-discount"]
 tools: ["churn-impact-calculator","ltv-calculator","pricing-increase-impact-calculator"]
@@ -20,30 +20,35 @@ sources:
   - kind: "supporting-page"
     label: "Pricing Increase Impact Calculator"
     href: "/saas-pricing/pricing-increase-impact-calculator/"
-    note: "Model how pricing changes and renewals respond to different churn assumptions."
+    note: "Compare before-and-after revenue at an assumed price increase and customer churn rate; the tool does not predict renewal behavior."
   - kind: "supporting-page"
     label: "Annual Prepay Discount (Break-Even Guide)"
     href: "/guides/annual-prepay-discount/"
     note: "Review how commitment and renewal pricing guardrails interact with churn targets before treating churn as a simple discount problem."
 ---
+
+## Worked example
+
+This hypothetical cohort starts with 100 accounts and $10,000 MRR. Five accounts cancel, removing $600 MRR; another account contracts by $100. Logo churn is 5 / 100 = 5%; gross revenue churn is ($600 + $100) / $10,000 = 7%. Cash receipts do not enter either formula. At $10,000 MRR and 7% monthly revenue churn, the Churn Impact Calculator returns $700 monthly loss and $8,400 annualized loss, without compounding. In a separate uniform-price scenario, 100 customers pay $100 each. A 10% increase and an assumed 5% customer loss give 95 × $110 = $10,450, versus $10,000 before. The assumption does not prove that the increase will cause only 5% churn.
+
 ## Definition
-Churn is the rate at which customers or recurring revenue are lost, measured either as logo churn (customer count) or revenue churn (cash collected).
+Churn measures customer or recurring-revenue loss over a stated period. Logo churn = customers lost / customers at period start. Gross revenue churn = churned and contracted recurring revenue / starting recurring revenue for the same cohort, excluding expansion and new business. Cash collected is a separate measure.
 
 ## Why it matters in pricing decisions
 Even small shifts in churn ripple through LTV, payback, and growth efficiency. Pricing decisions that misalign value, renewal incentive, or contract clarity can raise churn, so this metric must stay tied to the story told in pricing, commitment, and renewal packaging.
 
 ## How churn changes pricing, retention, and expansion interpretation
-Churn changes how you think about annual commitments, pricing increases, and expansion. High logo churn means each sale must cover fewer renewals, so you may need stronger annual commitment incentives or higher renewal pricing. High revenue churn means expansion motions are inconsistent, so you may need to revisit usage caps or annual discounts. Churn also influences how you model payback: more churn lowers the allowed cost of acquisition, so your pricing model must protect a clean renewal behavior before you can justify aggressive initial discounts. Watching logo churn, revenue churn, renewal behavior, price change risk, and LTV sensitivity together keeps your pricing response proportional to the retention signal.
+High logo churn indicates account losses; gross revenue churn measures lost recurring revenue and can also include contraction. Neither identifies the cause or proves that a discount, price increase, or usage cap will improve retention. Investigate cohort and cancellation evidence before choosing a response. Higher churn reduces the constant-rate LTV estimate, while the simple CAC payback calculator uses only CAC and monthly gross profit; actual recovery depends on whether customers remain long enough. Review those assumptions separately rather than treating churn as an automatic discount or acquisition-budget rule.
 
 ## How to use it with PricingNest tools
-Use the [Churn Impact Calculator](/saas-pricing/churn-impact-calculator/) to quantify how a delta in churn moves recurring revenue and expansion goals. Pair that with the [Pricing Increase Impact Calculator](/saas-pricing/pricing-increase-impact-calculator/) so you understand how a higher renewal price affects churn risk. Review the [Annual Prepay Discount guide](/guides/annual-prepay-discount/) to align pricing packaging with the churn story you need to tell to buyers.
+The Churn Impact Calculator multiplies supplied MRR by monthly revenue churn and multiplies that loss by 12; it does not compound losses or model expansion. The Pricing Increase Impact Calculator compares revenue using a supplied customer-loss assumption, not a predicted churn response or buyer reference price. Review the [Annual Prepay Discount guide](/guides/annual-prepay-discount/) to align pricing packaging with the churn story you need to tell to buyers.
 
 ## Common interpretation mistakes
 - Treating churn as a single KPI when logo churn, revenue churn, and downgrade behavior all matter differently.
 - Assuming the same churn target works for every segment; enterprise, self-serve, and usage-heavy plans each have different churn sensitivities.
-- Raising renewal pricing without giving buyers a clear commitment path, which usually escalates churn instead of improving margin.
+- Assuming a price or contract change will reduce churn without examining customer evidence and the actual renewal terms.
 - Using churn to justify aggressive discounts instead of fixing unit economics or renewal messaging.
 - Ignoring how annual prepay discounts and pricing increases shift churn interpretation, which makes renewals feel inconsistent.
 
 ## Example
-Suppose a SaaS business has 5% monthly logo churn and 6% monthly revenue churn. Lowering early-life churn to 3% lets the team raise renewal pricing by 10% without hurting retention, but only if the renewal pricing is tied to a renewed value metric and the buyer sees a clear annual commitment path. The team uses the [Churn Impact Calculator](/saas-pricing/churn-impact-calculator/) to forecast the revenue lift and the [Pricing Increase Impact Calculator](/saas-pricing/pricing-increase-impact-calculator/) to model whether renewal pricing will still land inside the buyer’s reference price. The combined insight keeps the churn story tied to real pricing motion instead of abstract KPI chasing.
+Lower measured churn does not establish room for a price increase. Compare supplied revenue and customer-loss scenarios separately, and validate price sensitivity using customer evidence rather than inferring it from churn alone.

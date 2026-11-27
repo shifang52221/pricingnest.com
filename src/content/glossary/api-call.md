@@ -1,14 +1,14 @@
 ---
 title: "API Call"
 description: "Decide when an API call is a publishable billing unit and when the billable boundary is too messy to price publicly without misleading buyers."
-updated: "2026-04-23"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-23"
+reviewed: "2026-11-22"
 category: "api"
-guides: ["api-cost-estimation", "api-pricing-model"]
+guides: ["api-cost-estimation","api-pricing-model"]
 tools: ["api-pricing-calculator"]
-glossary: ["rate-limit", "overage"]
+glossary: ["rate-limit","overage"]
 sources:
   - kind: "internal-input"
     label: "Billable event boundary and packaging review"
@@ -31,10 +31,13 @@ sources:
     note: "Keep the throughput rule separate from the billable event so the buyer can estimate spend and understand plan posture."
 ---
 
+## Worked example
+
+In this hypothetical monthly log, 80,000 requests succeed, 15,000 fail, and 5,000 are duplicate retries. Assume these categories do not overlap and the published policy bills only successes. Billable volume is 80,000 calls, not 100,000 attempts. Allocate $40 of total variable delivery cost, including failed attempts, across the billable volume: $40 / 80 = $0.50 per 1,000 billable calls. With $20 fixed delivery cost and a 70% target margin, the API Pricing Calculator gives monthly cost $60, required revenue $60 / 0.30 = $200, and price $200 / 80 = $2.50 per 1,000 billable calls. The billing policy and cost allocation are external assumptions, not calculator outputs.
+
 ## Definition
 
-An API call is a request sent to an endpoint that a product may choose to treat
-as a public billable event. For pricing work, the useful question is not only
+An API call is a request sent to an endpoint. A billable API call is a request counted under an explicit billing policy. Define the treatment of failed requests, retries, batches, and background activity before counting billable calls. For pricing work, the useful question is not only
 whether a request happened. It is whether the request boundary is stable enough
 that a buyer can estimate usage without learning your internal metering model.
 
@@ -88,6 +91,17 @@ bill. If those two boundaries blur together, the page becomes harder to trust.
 
 ## How to use it with PricingNest tools
 
+### A request is not automatically one invoice unit
+
+A request sends an operation to a service; storage operations can include read, write, list or metadata requests.
+An API call, a batch request and each item processed inside that batch need not count equally. Define the event types,
+success/failure treatment, retries, idempotency and counting window before matching logs to an invoice.
+
+If a hypothetical storage bill counts two reads and one list as three operations, its three-request total is not the
+same as three successful business workflows. Use the provider's stated billing units and your own public meter rules.
+Per-call and per-1,000-call quotes are scale conversions, not evidence that all endpoints have the same cost or that a
+request unit is the right customer-value measure.
+
 Start with [API Cost Estimation](/guides/api-cost-estimation/) when you need to
 see whether one call definition survives endpoint mix, burst traffic, and
 vendor pass-through. Then move into [API Pricing Model](/guides/api-pricing-model/)
@@ -98,9 +112,7 @@ decide whether API calls are really the right public unit at all.
 
 Next, run the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/)
 with at least three scenarios: light traffic, normal traffic, and a heavier
-request mix. The goal is not only to find a margin-safe number. It is to test
-whether the same buyer-facing call definition still feels fair across those
-patterns.
+request mix. For each scenario, prepare billable call count and a matching blended cost per 1,000 billable calls outside the calculator. Include costs of nonbillable attempts in that allocation. The tool derives a target-margin price; it does not validate retries, endpoint mix, burst capacity, or buyer fairness.
 
 Finally, compare the unit against [Rate Limit](/glossary/rate-limit/) and
 [Overage](/glossary/overage/). If the call definition only works because the

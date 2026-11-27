@@ -4,7 +4,7 @@ description: "Link activation events to pricing prompts and upgrades."
 updated: "2026-01-31"
 tags: ["activation", "conversion"]
 tools: ["usage-based-pricing-calculator", "pricing-tier-optimizer"]
-glossary: ["activation", "time-to-value", "usage-based-pricing", "value-metric"]
+glossary: ["activation","time-to-value","usage-based-pricing","value-metric"]
 ---
 
 ## Quick checklist

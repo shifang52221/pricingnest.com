@@ -1,12 +1,12 @@
 ---
 const siteName = import.meta.env.PUBLIC_SITE_NAME ?? "PricingNest";
 ---
-<div class="cookie" data-cookie-banner hidden>
+<div class="cookie" role="region" aria-label="Cookie preferences" data-cookie-banner hidden>
   <div class="cookie-inner">
     <div>
       <div class="cookie-title">Cookies</div>
       <div class="cookie-text">
-        {siteName} uses cookies for analytics and ads (if enabled). Choose your preference.
+        Allow analytics cookies to help improve {siteName}? You can change this choice in the footer.
       </div>
     </div>
     <div class="cookie-actions">
@@ -45,28 +45,27 @@ const siteName = import.meta.env.PUBLIC_SITE_NAME ?? "PricingNest";
     const set = (value, shouldReload = true) => {
       safeSet(value);
       banner.setAttribute("hidden", "");
-
-      if (value === "accepted") {
-        try {
-          // @ts-ignore
-          const gtag = window.gtag;
-          if (typeof gtag === "function") {
-            gtag("consent", "update", {
-              ad_storage: "granted",
-              ad_user_data: "granted",
-              ad_personalization: "granted",
-              analytics_storage: "granted",
-              functionality_storage: "granted",
-              personalization_storage: "granted",
-              security_storage: "granted"
-            });
+      // Expire accessible first-party analytics cookies when consent is withdrawn.
+      // Provider-side data and inaccessible cookies cannot be erased here.
+      if (value === "rejected") {
+        const hostParts = location.hostname.split(".");
+        const domains = ["", ...hostParts.map((_, index) => hostParts.slice(index).join("."))];
+        for (const cookie of document.cookie.split(";")) {
+          const name = cookie.split("=")[0].trim();
+          if (!/^_ga(?:_|$)|^_gid$|^_gat/.test(name)) continue;
+          for (const domain of domains) {
+            document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
           }
-        } catch {}
+        }
       }
       if (shouldReload) window.location.reload();
     };
 
-    const open = () => banner.removeAttribute("hidden");
+    const open = () => {
+      banner.removeAttribute("hidden");
+      banner.scrollIntoView({ block: "start" });
+      accept?.focus();
+    };
     const reset = () => {
       try {
         localStorage.removeItem(key);

@@ -1,162 +1,40 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const siteUrl = (Astro.site?.toString() ?? import.meta.env.PUBLIC_SITE_URL ?? "https://pricingnest.com").replace(/\/$/, "");
-const canonical = new URL(Astro.url.pathname, siteUrl).toString();
-const siteName = import.meta.env.PUBLIC_SITE_NAME ?? "PricingNest";
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: siteName,
-  url: canonical
-};
+import { compute } from "../scripts/calculators";
+const result = compute("annual-discount-calculator", { monthlyPrice: "49", annualDiscountPct: "15" });
+const money = (value: number | string) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value));
+const tasks = [
+  { number: "01", title: "Compare billing options", description: "Turn a monthly price into an annual offer and see what the discount actually saves.", href: "/saas-pricing/annual-discount-calculator/", label: "Annual discount calculator", extra: "/guides/annual-prepay-discount/", extraLabel: "Decide when annual prepay makes sense" },
+  { number: "02", title: "Set a usage price", description: "Start with your unit cost, expected usage, and target margin. Then check how the pricing structure should work.", href: "/saas-pricing/usage-based-pricing-calculator/", label: "Usage-based pricing calculator", extra: "/guides/minimum-commitment-model/", extraLabel: "Work out a minimum commitment" },
+  { number: "03", title: "Understand cost recovery", description: "Model storage or API costs from your own rates before translating them into a selling price.", href: "/saas-pricing/storage-cost-calculator/", label: "Storage cost calculator", extra: "/saas-pricing/api-pricing-calculator/", extraLabel: "Calculate an API price floor" }
+];
 ---
-<BaseLayout
-  title="PricingNest | SaaS Pricing Models, Cost Calculators, and Unit Economics Guides"
-  description="Transparent SaaS pricing calculators, cost models, and practical guides for pricing teams, founders, finance, and product operators."
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <section class="hero">
-    <h1>SaaS Pricing Models You Can Explain</h1>
-    <p>
-      {siteName} helps SaaS teams model pricing, cost recovery, and unit economics with transparent formulas, practical
-      examples, and shareable calculator outputs. The goal is not to replace finance judgment. It is to make assumptions
-      explicit so pricing decisions are easier to review and defend.
-    </p>
-    <div class="btn-row">
-      <a class="btn primary" href="/saas-pricing/">Open the toolkit</a>
-      <a class="btn ghost" href="/methodology/">Read the methodology</a>
-    </div>
-    <div class="pill-row" aria-label="Highlights">
-      <span class="pill">Transparent formulas</span>
-      <span class="pill">Shareable links</span>
-      <span class="pill">Worked examples</span>
-      <span class="pill">CSV export</span>
-      <span class="pill">No hidden vendor feed</span>
-    </div>
-  </section>
-
-  <section class="card" style="margin-top: 1rem;">
-    <h2>Four core pricing workflows</h2>
-    <p class="muted">Start with one primary calculator path and only the retained support that helps you make the next decision.</p>
-    <div class="feature-grid" style="margin-top: 0.9rem;">
-      <div class="feature col6">
-        <h3>Price API usage without hiding packaging risk</h3>
-        <ol class="list">
-          <li><a href="/saas-pricing/api-pricing-calculator/">Model the public API rate first</a></li>
-          <li><a href="/guides/api-cost-estimation/">Check where cost estimation turns into packaging structure</a></li>
-          <li><a href="/glossary/rate-limit/">Decide whether throughput stays hidden or becomes visible packaging</a></li>
-        </ol>
+<BaseLayout title="PricingNest | SaaS Pricing and Billing Calculators" description="Compare monthly and annual billing, model usage prices, and understand SaaS cost recovery with transparent calculators and worked examples.">
+  <div class="redesign-home">
+    <section class="home-intro">
+      <div class="page-intro">
+        <p class="eyebrow">SaaS pricing, made practical</p>
+        <h1>Clear numbers.<br />Better pricing decisions.</h1>
+        <p>Calculate subscription prices, compare billing options, and understand the assumptions behind each result.</p>
+        <div class="btn-row"><a class="btn primary" href="/saas-pricing/annual-discount-calculator/">Compare monthly &amp; annual</a><a class="text-link" href="/saas-pricing/">Explore all calculators →</a></div>
+        <p class="intro-note">Free to use. No account required. Your calculations run in your browser.</p>
       </div>
-      <div class="feature col6">
-        <h3>Turn storage cost into an honest buyer-facing price</h3>
-        <ol class="list">
-          <li><a href="/saas-pricing/storage-cost-calculator/">Model storage economics before publishing the rate</a></li>
-          <li><a href="/guides/storage-costs-and-pricing/">Decide when GB-month alone stops being enough</a></li>
-          <li><a href="/glossary/minimum-commitment/">Add a commercial floor only when the variable model needs one</a></li>
-        </ol>
-      </div>
-      <div class="feature col6">
-        <h3>Set a usage price without creating bill shock</h3>
-        <ol class="list">
-          <li><a href="/saas-pricing/usage-based-pricing-calculator/">Model a baseline price per unit</a></li>
-          <li><a href="/guides/value-metric-selection/">Choose a value metric your buyers understand</a></li>
-          <li><a href="/guides/usage-based-pricing-examples/">Decide when the raw unit price needs tiers, included usage, or a floor</a></li>
-          <li><a href="/glossary/overage/">Make the paid escalation path visible before buyers hit it</a></li>
-        </ol>
-      </div>
-      <div class="feature col6">
-        <h3>Back into compute pricing before one monthly rate hides the real workload shape</h3>
-        <ol class="list">
-          <li><a href="/saas-pricing/compute-cost-estimator/">Estimate compute pricing</a></li>
-          <li><a href="/guides/saas-gross-margin-targets/">Set a margin range before publishing the price</a></li>
-          <li><a href="/guides/compute-cost-modeling/">Decide when a compute floor should become a commitment or heavier packaging structure</a></li>
-          <li><a href="/guides/minimum-commitment-model/">Protect the commercial floor before heavier workloads distort the same public rate</a></li>
-        </ol>
-      </div>
-    </div>
-
-    <h3 style="margin-top: 1.25rem;">Secondary pricing checks</h3>
-    <p class="muted">Use these only after the core pricing structure is clear.</p>
-    <ul class="list">
-      <li><a href="/saas-pricing/annual-discount-calculator/">Check annual discount tradeoffs after the core pricing structure is clear</a></li>
-      <li><a href="/saas-pricing/seat-vs-usage-pricing-comparison/">Compare packaging models once the primary usage path is understood</a></li>
-    </ul>
-  </section>
-
-  <div class="grid">
-    <section class="card col8">
-      <h2>Why Teams Use PricingNest</h2>
-      <p class="muted">
-        The site is built for founders, product managers, pricing operators, and finance partners who need a fast model
-        they can explain to someone else. Each calculator is connected to a plain-English guide so the math and the
-        decision context stay together.
-      </p>
-
-      <div class="feature-grid" style="margin-top: 1rem;">
-        <div class="feature col6">
-          <h3>Transparent by design</h3>
-          <p>Inputs, formulas, assumptions, and outputs stay visible so teammates can challenge or refine the model.</p>
-        </div>
-        <div class="feature col6">
-          <h3>Built for real SaaS workflows</h3>
-          <p>Use the tools for usage pricing, API packaging, annual discounts, and infrastructure cost recovery.</p>
-        </div>
-        <div class="feature col6">
-          <h3>Easy to audit</h3>
-          <p>Shareable links and CSV exports make it easier to document why a recommendation changed from one review to the next.</p>
-        </div>
-        <div class="feature col6">
-          <h3>Clear limitations</h3>
-          <p>We call out where a model is simplified, what costs are excluded, and when you should validate with deeper financial analysis.</p>
-        </div>
+      <div class="example-panel">
+        <p class="eyebrow">A simple comparison</p><h2>What does 15% off really save?</h2>
+        <p>A $49 monthly subscription, paid annually.</p>
+        <dl class="example-values"><div><dt>12 monthly payments</dt><dd>{money(49 * 12)}</dd></div><div><dt>One annual payment</dt><dd>{money(result.annualPrice)}</dd></div><div class="example-saving"><dt>Saved over a year</dt><dd>{money(result.annualSavings)}</dd></div></dl>
+        <p class="help">Illustrative example. Same plan for 12 months, excluding taxes and fees.</p>
+        <a class="text-link" href="/saas-pricing/annual-discount-calculator/?monthlyPrice=49&amp;annualDiscountPct=15&amp;currency=USD">Try it with your own price →</a>
       </div>
     </section>
-
-    <aside class="card col4">
-      <h2>Four core calculators</h2>
-      <ul class="list">
-        <li><a href="/saas-pricing/usage-based-pricing-calculator/">Price per unit calculator</a></li>
-        <li><a href="/saas-pricing/api-pricing-calculator/">API cost calculator</a></li>
-        <li><a href="/saas-pricing/storage-cost-calculator/">Cost per GB calculator</a></li>
-        <li><a href="/saas-pricing/compute-cost-estimator/">Compute pricing calculator</a></li>
-      </ul>
-      <h2 style="margin-top: 1.25rem;">Secondary pricing checks</h2>
-      <ul class="list">
-        <li><a href="/saas-pricing/annual-discount-calculator/">Annual discount calculator</a></li>
-        <li><a href="/saas-pricing/seat-vs-usage-pricing-comparison/">Seat vs usage comparison</a></li>
-      </ul>
-      <h2 style="margin-top: 1.25rem;">Trust and methodology</h2>
-      <ul class="list">
-        <li><a href="/methodology/">How the models are reviewed</a></li>
-        <li><a href="/about/">About the site</a></li>
-        <li><a href="/guides/pricing-page-trust-elements/">Pricing page trust elements</a></li>
-        <li><a href="/guides/">Guide library</a></li>
-        <li><a href="/glossary/">Glossary of pricing terms</a></li>
-        <li><a href="/contact/">Send feedback or corrections</a></li>
-      </ul>
-    </aside>
+    <section class="home-section" aria-labelledby="choose-task">
+      <p class="eyebrow">Start with your question</p><h2 id="choose-task">What are you working on?</h2>
+      <div class="task-grid">{tasks.map(task => <article class="task-card"><span class="task-number">{task.number}</span><h3>{task.title}</h3><p>{task.description}</p><a class="text-link" href={task.href}>{task.label} →</a><a href={task.extra}>{task.extraLabel}</a></article>)}</div>
+    </section>
+    <section class="home-section guide-feature">
+      <div><p class="eyebrow">Beyond the calculation</p><h2>Know when the number is useful.</h2><p>A price floor is a starting point. These guides explain the billing choices, assumptions, and limitations around it.</p></div>
+      <div class="guide-links"><a href="/guides/minimum-commitment-model/"><strong>When do you need a minimum commitment?</strong><span>A worked example of a spending floor, platform fee, and included usage.</span></a><a href="/guides/value-metric-selection/"><strong>Which unit should you charge for?</strong><span>Connect the billing metric to what buyers understand and what drives cost.</span></a><a href="/guides/storage-costs-and-pricing/"><strong>When is a price per GB not enough?</strong><span>Account for requests and retrieval before publishing a storage rate.</span></a></div>
+    </section>
+    <section class="home-section maintenance-note"><h2>Built to be checked</h2><p>Inspect the inputs, follow the formulas, and replace example values with your own assumptions. These tools support a first-pass pricing review; they do not replace your billing records or finance analysis.</p><div class="btn-row"><a class="text-link" href="/methodology/">How the models work</a><a class="text-link" href="/about/">About PricingNest</a><a class="text-link" href="/contact/">Suggest a correction</a></div></section>
   </div>
-
-  <section class="card" style="margin-top: 1rem;">
-    <h2>How Teams Review Pricing With It</h2>
-    <div class="kpi-grid" style="margin-top: 0.75rem;">
-      <div class="kpi col3">
-        <strong>Pricing review</strong>
-        <span>Attach calculator outputs to internal proposals and stakeholder discussions.</span>
-      </div>
-      <div class="kpi col3">
-        <strong>COGS sanity check</strong>
-        <span>Back into required prices from unit costs and target gross margin.</span>
-      </div>
-      <div class="kpi col3">
-        <strong>Model comparison</strong>
-        <span>Compare seat vs usage at the same workload to avoid surprises.</span>
-      </div>
-      <div class="kpi col3">
-        <strong>Shared assumptions</strong>
-        <span>Send pre-filled links so product, finance, and sales work from the same model.</span>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

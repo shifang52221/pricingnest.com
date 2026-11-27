@@ -1,14 +1,14 @@
 ---
 title: "Included Usage"
 description: "Usage bundled into a plan or platform fee before overages apply."
-updated: "2026-03-30"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-03-30"
+reviewed: "2026-11-22"
 category: "pricing-models"
-guides: ["usage-based-pricing-examples", "value-metric-selection"]
+guides: ["usage-based-pricing-examples","value-metric-selection"]
 tools: ["usage-based-pricing-calculator", "tiered-usage-pricing-calculator"]
-glossary: ["usage-based-pricing", "overage", "value-metric", "usage-forecast"]
+glossary: ["usage-based-pricing","overage","value-metric","usage-forecast"]
 sources:
   - kind: "internal-input"
     label: "Usage distribution and p90 allowance review"
@@ -20,12 +20,16 @@ sources:
   - kind: "supporting-page"
     label: "Tiered Usage Pricing Calculator"
     href: "/saas-pricing/tiered-usage-pricing-calculator/"
-    note: "Model where included usage should end and overage tiers should begin."
+    note: "Calculate bills for supplied included units and graduated paid bands. Select allowance boundaries from usage evidence and check costs separately."
   - kind: "supporting-page"
     label: "Overage"
     href: "/glossary/overage/"
     note: "Keep included usage and the post-threshold charge logic aligned as one customer experience."
 ---
+
+## Worked example
+
+This hypothetical monthly plan costs $100 and includes 1,000 tasks, resetting monthly without rollover. All further tasks cost $0.20 each. Enter a paid first-band width of 1,000 and set all three paid rates to $0.20 in the Tiered Usage Pricing Calculator. At 999, 1,000, and 1,001 tasks, bills are $100, $100, and $100.20. At 1,500 tasks, overage is 500 tasks and the bill is $200. Assume variable delivery COGS $0.04 per task plus $20 fixed COGS. At 1,500 tasks, cost is $80 and margin is ($200 − $80) / $200 = 60%. That margin calculation is external: the tiered tool has no cost input.
 
 ## Definition
 
@@ -46,11 +50,20 @@ feel fair instead of surprising.
 
 ## How to use it with PricingNest tools
 
-Start with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) to understand whether
-your base fee and target margin can support an allowance at all. Then use the
-[Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to test how much usage should be
-included before a customer moves into overage tiers. The point is not only to find a number. It is to see whether the
-model still feels forecastable once the buyer moves beyond the entry allowance.
+### Choose a candidate allowance and verify its complete billing rule
+
+Compare observed paid-account usage by segment, activation task, season and reporting period; the median and P90 are
+descriptions of measured data, not automatically the right allowance. Record the base fee, unit, account or pooled
+scope, reset time zone, rollover or expiry, overage algorithm and any separate service cap. Included usage is a billing
+allowance, not necessarily a hard limit, and does not remove the cost of delivering those units.
+
+Test invoices at I−1, I and I+1 for allowance I, plus unchanged-tariff bills and delivery costs at realistic volumes.
+For the hypothetical $100/1,000-task plan above, crossing from 1,000 to 1,001 tasks adds $0.20 without changing the base
+fee. At 1,500 tasks the 60% margin is a cost check, not evidence that the allowance improves conversion. Validate meter
+definitions and buyer understanding separately, and review alerts before customers incur unexpected overage. No tool
+here predicts the optimal allowance, company ARPA or retention effect.
+
+The Usage-Based Pricing Calculator derives a cost-based unit price without a base-fee or allowance input. Use the Tiered Usage Pricing Calculator to compute bills for chosen base fees, included units, and paid-band widths. It does not choose an optimal allowance or calculate COGS. Compare bills with delivery costs externally, and specify reset timing, pooling, and unused-unit expiry.
 
 For the commercial side, compare the result with
 [Usage-Based Pricing Examples](/guides/usage-based-pricing-examples/) and
@@ -67,8 +80,8 @@ allowance will not remove the trust problem. It only delays it.
 
 ## Example
 
-Imagine a workflow automation product charging $99 per month with 50,000 tasks included. Most customers use about
-35,000 tasks, while p90 accounts reach 110,000. In that case, the included usage gives typical buyers enough room to
-adopt the product without immediate overage anxiety, but it still lets the company charge fairly when heavier customers
-consume materially more infrastructure. If the team instead included 150,000 tasks, the plan might convert well but
-would likely bury the real cost of heavy usage inside a base fee that no longer protects margin.
+For a hypothetical workflow product, a $99 monthly fee includes 50,000 tasks. Assume measured median usage of 35,000
+and P90 usage of 110,000 in the stated paid-account observation period. The median lies within the allowance, while
+the P90 account would have 60,000 units above it. Calculate that account's bill using the published overage rates and
+delivery costs; those percentiles alone do not establish affordability or margin. Including 150,000 tasks instead
+would change the bill distribution, but its margin and acceptance effects still require cost and customer evidence.

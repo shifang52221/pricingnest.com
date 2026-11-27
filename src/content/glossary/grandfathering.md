@@ -1,14 +1,14 @@
 ---
 title: "Grandfathering"
 description: "Keeping existing customers on old pricing to reduce churn risk during increases."
-updated: "2026-07-03"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-03"
+reviewed: "2026-11-22"
 category: "pricing-experiments"
-guides: ["pricing-rollout-playbook"]
+guides: ["pricing-experiments-playbook"]
 tools: ["pricing-increase-impact-calculator", "churn-impact-calculator"]
-glossary: ["churn", "billing-cycle", "price-increase"]
+glossary: ["churn","billing-cycle"]
 sources:
   - kind: "internal-input"
     label: "Price-increase rollout and churn-risk review"
@@ -16,12 +16,16 @@ sources:
   - kind: "supporting-page"
     label: "Pricing Increase Impact Calculator"
     href: "/saas-pricing/pricing-increase-impact-calculator/"
-    note: "Use it to estimate whether a full migration or a grandfathered rollout creates a safer commercial trade-off."
+    note: "Compare one uniform-price cohort at supplied increase and churn assumptions. Model protected cohorts and rollout dates separately; the tool does not predict retention or policy safety."
   - kind: "supporting-page"
     label: "Pricing Rollout Playbook"
-    href: "/guides/pricing-rollout-playbook/"
+    href: "/guides/pricing-experiments-playbook/"
     note: "Use it when grandfathering is only one part of a broader migration plan with communication and timing constraints."
 ---
+
+## Worked example
+
+This hypothetical business has 100 customers paying $100 monthly. Fifty retain that price until renewal; fifty migrate now to $120. Assume no losses among the protected fifty and 10% churn among the migrating fifty. Protected revenue is 50 × $100 = $5,000. Migrated revenue is 45 × $120 = $5,400. Total is $10,400, versus $10,000 before. Run only the migrating cohort through the Pricing Increase Impact Calculator: 50 customers, $100 current price, 20% increase, 10% assumed churn. Add the protected cohort externally. This one-period result does not predict churn or value later renewals, support costs, or a permanent legacy-price promise.
 
 ## Definition
 
@@ -57,18 +61,27 @@ It creates drag when:
 
 ## How to use it with PricingNest tools
 
-Use the [Pricing Increase Impact Calculator](/saas-pricing/pricing-increase-impact-calculator/) to compare a full
-price migration against a grandfathered path. Then use the
-[Churn Impact Calculator](/saas-pricing/churn-impact-calculator/) to estimate how much churn sensitivity the old
-pricing is still offsetting.
+Separate protected and migrating cohorts. The Pricing Increase Impact Calculator handles one supplied price change and assumed customer churn, not rollout schedules. Churn Impact annualizes a supplied MRR-loss rate; it cannot estimate retention caused by grandfathering.
 
-If the numbers say grandfathering only works because the product still lacks a clear value case, the problem is bigger
-than price timing. Review the [Pricing Rollout Playbook](/guides/pricing-rollout-playbook/) so the migration, support,
+Revenue scenarios do not identify whether product value or price timing caused behavior. Use contract evidence and customer research. Review the [Pricing Rollout Playbook](/guides/pricing-experiments-playbook/) so the migration, support,
 and contract story move together.
 
 ## Common interpretation mistakes
 
-- Treating grandfathering as a permanent loyalty benefit instead of a temporary transition policy.
+### Price locks need an explicit scope and end condition
+
+A price lock is a promise to keep specified prices or package terms unchanged for an eligible group over a stated
+period or condition. It can be one form of grandfathering, but eligibility, covered rates, usage bands, quantities,
+currency, taxes, renewal and excluded charges must be stated. A lock on a base fee does not automatically freeze every
+usage charge. Record the source of each promise and who approves exceptions rather than relying on informal sales notes.
+
+For a hypothetical $100 base fee locked for six months, with an unchanged $0.01 usage charge, 2,000 billable units cost
+$120 monthly during the lock. If the base fee becomes $120 after the documented window and permitted notice, that same
+usage costs $140. Neither result estimates churn or legal enforceability. Model the protected and migrating populations
+separately, including end dates, delivery costs and later renewals. No calculator can establish whether the lock itself
+causes customers to stay, or whether a promise may be changed under the actual agreement.
+
+- Leaving eligibility, duration, renewal rules, and exit conditions undefined, whether the policy is temporary or permanent.
 - Applying the same policy to every segment, even when enterprise contracts and self-serve renewals behave differently.
 - Forgetting to define an end state, which usually creates a messy stack of legacy tiers.
 - Assuming grandfathering solves churn risk when the real issue is weak product value or a confusing new package.
@@ -90,4 +103,4 @@ forcing low-context customers through a sudden pricing rewrite.
 
 - [Churn](/glossary/churn/)
 - [Billing Cycle](/glossary/billing-cycle/)
-- [Price Increase](/glossary/price-increase/)
+- [Price Increase](/guides/pricing-experiments-playbook/)

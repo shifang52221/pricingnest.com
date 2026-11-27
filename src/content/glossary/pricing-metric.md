@@ -1,12 +1,12 @@
 ---
 title: "Pricing Metric"
 description: "The unit you charge on, which should be understandable to the buyer and workable for revenue, usage, and forecasting."
-updated: "2026-03-30"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-03-30"
+reviewed: "2026-11-22"
 category: "pricing-models"
-guides: ["pricing-tier-design", "usage-based-pricing-examples", "pricing-localization"]
+guides: ["pricing-tier-design","usage-based-pricing-examples","pricing-localization"]
 tools: ["usage-based-pricing-calculator", "api-pricing-calculator"]
 glossary: ["value-metric"]
 sources:
@@ -27,6 +27,10 @@ sources:
     note: "Review it alongside this term so the team does not confuse what customers value with what they are billed on."
 ---
 
+## Worked example
+
+This hypothetical workflow service charges $2 per distinct workflow with at least one successful run in the calendar month. An account has 40 configured workflows; 25 run successfully, five of those run repeatedly, and the other 15 never succeed. Billable count is 25, not 40 and not the total number of runs. The bill is 25 × $2 = $50. Assume variable delivery cost allocated to those billable workflows is $0.40 each and fixed delivery cost is $10. At a 60% margin target, the Usage-Based Pricing Calculator derives ($0.40 + $10 / 25) / 0.40 = $2 per workflow. The count and cost allocation were external inputs; reaching that target does not establish customer value or predict conversion.
+
 ## Definition
 
 A pricing metric is the unit a company uses to charge the customer, such as seats, requests, events, GB-month, or
@@ -45,10 +49,7 @@ support.
 
 ## How to use it with PricingNest tools
 
-Use the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) when you want to test whether a
-candidate metric can support target margin and tier design at different levels of usage. If the commercial model depends
-on API demand, the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) helps you see whether the metric still
-works once technical cost and traffic assumptions are added.
+Define the billing unit, counting window, exclusions, and matching cost allocation first. The Usage-Based Pricing Calculator derives a unit price from supplied volume, costs, and target margin; the API Pricing Calculator does the same using calls and cost per 1,000 calls. Neither chooses a metric, designs tiers, or tests buyer acceptance. Validate those questions using metering records and customer evidence.
 
 For the strategic side, compare the metric against the examples in
 [Usage-Based Pricing Examples](/guides/usage-based-pricing-examples/). If the team is also debating what the customer
@@ -65,6 +66,5 @@ to govern.
 
 ## Example
 
-A workflow automation product may create value through completed business outcomes, but choose to charge on active
-workflows because the buyer can understand and forecast that number more easily. In that case, the value metric informs
+A workflow automation product may create value through completed business outcomes, but choose to charge on monthly active workflows, defined here as distinct workflow IDs with at least one successful run during the billing month. This rule is measurable; whether buyers can forecast it more easily still requires evidence. In that case, the value metric informs
 packaging, while the pricing metric becomes the practical unit used to charge for usage month after month.

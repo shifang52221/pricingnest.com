@@ -4,7 +4,7 @@ description: "Revenue retention including expansions; key for growth and pricing
 updated: "2026-01-30"
 category: "metrics"
 guides: ["nrr-playbook", "grr-vs-nrr", "churn-reduction-playbook", "retention-cohort-benchmarks"]
-glossary: ["grr","churn"]
+glossary: ["grr", "churn"]
 ---
 
 ## Definition

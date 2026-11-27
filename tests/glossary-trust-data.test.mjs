@@ -49,18 +49,12 @@ for (const expected of [
   assertIncludes(configText, "content config", expected);
 }
 
-for (const expected of [
-  "type GlossarySource = NonNullable<typeof entry.data.sources>[number];",
-  "const glossarySources = entry.data.sources ?? [];",
-  "function formatGlossarySourceKind(",
-  "Sources and references",
-  "glossarySources.length > 0",
-  'class="source-list"',
-  'class="source-item"',
-  "source.kind",
-  "source.note",
-]) {
+for (const expected of ["EditorialReferences", "sources={glossarySources}", "data-editorial-body", "Review policy"]) {
   assertIncludes(glossaryPageText, "glossary page", expected);
+}
+const referencesText = readFileSync(join(__dirname, "..", "src", "components", "EditorialReferences.astro"), "utf-8");
+for (const expected of ["External references", "Model inputs and checks", 'source.kind === "external-reference"', 'source.kind === "internal-input"']) {
+  assertIncludes(referencesText, "references semantics", expected);
 }
 
 for (const slug of retainedGlossarySlugs) {

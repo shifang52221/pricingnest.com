@@ -1,13 +1,13 @@
 ---
 title: "Usage Pricing Floors and Base Fees"
 description: "Use a usage pricing floor to test margin safety first, then decide when a base fee, included usage, or tier structure is needed before publishing the buyer-facing price."
-updated: "2026-05-28"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-05-28"
+reviewed: "2026-11-22"
 tags: ["usage-based-pricing", "unit-economics"]
 tools: ["usage-based-pricing-calculator", "tiered-usage-pricing-calculator", "api-pricing-calculator"]
-glossary: ["usage-based-pricing", "fixed-cost", "overage", "gross-margin"]
+glossary: ["usage-based-pricing","unit-cost","overage","gross-margin"]
 sources:
   - kind: "internal-input"
     label: "Usage-floor and fixed-cost recovery review"
@@ -19,7 +19,7 @@ sources:
   - kind: "supporting-page"
     label: "Tiered Usage Pricing Calculator"
     href: "/saas-pricing/tiered-usage-pricing-calculator/"
-    note: "Use it when the floor is mathematically valid but commercially too fragile to publish as one raw unit price."
+    note: "Calculate bills from a base fee, included units and three graduated paid bands. Evaluate costs and margins manually; this tool does not solve a minimum commitment or validate buyer acceptance."
   - kind: "supporting-page"
     label: "Minimum Commitment Model"
     href: "/guides/minimum-commitment-model/"
@@ -56,6 +56,48 @@ But the floor does not automatically solve four commercial problems:
 - **Packaging explainability.** The number may be economically right but commercially too exposed to stand alone.
 
 That is why the floor should be treated as a boundary condition, not as the finished pricing structure.
+
+## Unit-price formula and zero-usage boundary
+
+For one account in one month, let U be billable units per month, c variable delivery cost in dollars per unit,
+F allocated fixed delivery cost in dollars per month, and m the target margin as a decimal, with 0 ≤ m < 1.
+Cost = c × U + F. For a pure per-unit tariff at price p, revenue = p × U, so solving
+(revenue − cost) / revenue = m gives:
+
+**Required unit price p = (c + F / U) / (1 − m), for U > 0.**
+
+Keep usage and fixed cost in the same period and allocation scope. A company-wide F requires company-wide U; do not
+apply the entire shared cost to every account. Count shared costs once. Use eligible delivery COGS for gross margin;
+if you include broader commercial overhead, call the result a modeled contribution margin.
+
+At **zero usage with positive fixed cost**, no finite per-unit price can recover F. The Usage-Based Pricing Calculator
+reports the required unit price as undefined. A pure per-unit bill is zero, so percentage margin is also undefined,
+while the dollar loss is F. A 100% target with positive cost likewise has no finite revenue solution.
+
+## Hypothetical floor and fixed-tariff comparison
+
+Assume $0.001 variable cost per request, $40 fixed delivery cost per account per month, a 75% target, and typical
+usage of 10,000 requests. Required unit price = ($0.001 + $40 / 10,000) / 0.25 = **$0.02**. Revenue is
+10,000 × $0.02 = **$200**, cost is $10 + $40 = **$50**, and gross profit is **$150**, giving 75% margin.
+
+Now keep the proposed $0.02 selling price fixed when usage falls to 1,000 requests. Revenue becomes **$20**, cost is
+$1 + $40 = **$41**, and margin = ($20 − $41) / $20 = **−105%**. Low-usage accounts under-recover their allocated fixed
+cost at this typical-volume price. Re-solving the floor at 1,000 would give $0.164 per request, but changing the price
+for each scenario would not validate one published tariff.
+
+An alternative additive tariff is **$160 base fee + $0.004 per request**, with no included usage. It separates
+$40 / 0.25 = $160 fixed-cost revenue from $0.001 / 0.25 = $0.004 variable-cost revenue:
+
+| Monthly requests | Pure $0.02 bill | Cost | Pure-rate margin | Base-plus-usage bill | Base-plus-usage margin |
+| --- | --- | --- | --- | --- | --- |
+| 0 | $0 | $40 | Undefined; $40 loss | $160 | 75% |
+| 1,000 | $20 | $41 | −105% | $164 | 75% |
+| 10,000 | $200 | $50 | 75% | $200 | 75% |
+
+For the alternative at 1,000 requests, margin = ($164 − $41) / $164 = 75%; at zero it is
+($160 − $40) / $160 = 75%. These hypothetical results assume linear variable cost, constant per-account fixed cost,
+no discounts and no tax. They do not establish willingness to pay for the base fee. Adding an allowance or encountering
+capacity steps changes the economics and requires a new calculation at the same proposed tariff.
 
 ## Inputs to confirm before you publish the floor
 
@@ -104,31 +146,42 @@ otherwise need to inflate the unit price beyond what the buyer can accept.
 
 ### Add included usage or tiers
 
-Add included usage or tiers when the floor is economically correct but too sharp as a customer experience. This is
-often the right answer when you need more predictability without hiding the economics.
+Consider included usage or graduated tiers when buyers can forecast the resulting invoice more easily. An allowance
+reduces paid units without removing delivery cost; declining marginal rates can also reduce revenue. Recalculate actual
+margin at the proposed unchanged tariff before adopting either structure.
+
+### Distinguish an additive fee from a creditable minimum
+
+With no allowance, an additive fee gives revenue R = B + p × U. With included units I, R = B + p × max(0, U − I).
+A creditable minimum M instead gives R = max(M, p × U) when all metered charges are eligible for the credit. Define the
+period and eligible charges explicitly; a $160 minimum is not the same invoice as a $160 additive fee. Calculate
+cost = c × U + F and actual margin = (R − cost) / R for each proposed structure when R > 0.
 
 The key question is not "Can we justify the floor?" The key question is "Can we publish this number without using
 hidden exceptions or creating a buying experience that feels unstable?"
 
 ## How to interpret the calculator outputs
 
-Treat the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) as a floor-setting tool, not
-as the final packaging engine.
+The [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) solves the required price for one
+cost-and-volume scenario. Enter 10,000 monthly units, $0.001 unit cost, $40 monthly fixed cost and a 75% target to
+reproduce the hypothetical $0.02 floor, $200 revenue and $150 gross profit. At zero units the required price is undefined.
 
-- Use the required unit price to understand the economic boundary.
-- Use the heavier scenarios to see whether the same buyer-facing structure still holds up under stress.
-- Move to the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) when the floor works in
-  theory but needs structure to stay explainable.
-- Move to the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) when the usage metric behaves more like a
-  request-based product with clearer technical throughput patterns.
+Calculate a floor at light, typical and heavy volumes to understand sensitivity. Then keep the proposed published
+price fixed and calculate invoices, costs and actual margins manually. The tool has no selling-price or included-usage
+input; its solved revenue and margin do not independently validate your existing tariff. With per-account fixed cost,
+low usage commonly under-recovers cost at a typical-volume rate, as the −105% example shows.
 
-If the floor only works when lighter accounts quietly subsidize fixed costs or heavier accounts absorb bill shock, that
-is a warning sign. The model probably needs more packaging structure before it is ready for the pricing page.
+Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) for invoices with an additive
+base fee, included units and three graduated paid bands. It does not calculate COGS, margin, volume pricing or a
+creditable minimum; apply the cost and margin equations separately. Use the
+[API Pricing Calculator](/saas-pricing/api-pricing-calculator/) for a request-cost scenario, keeping the same cost
+boundary and avoiding duplicate fixed-cost allocations. Decide packaging from the fixed-tariff comparisons and buyer
+forecasting evidence, rather than from repeated target-price solutions.
 
 ## Next steps
 
-- Re-run the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) for light, typical, and heavy account scenarios.
-- Compare whether the buyer-facing offer is cleaner with one raw unit price, a base fee, or included usage.
+- Derive scenario floors with the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/), then manually test a fixed proposed tariff at zero, light, typical and heavy usage.
+- Compare pure unit pricing, an additive base fee and included usage using explicit invoices, cost allocations and actual margins.
 - Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) if the floor is correct but too brittle to publish directly.
 - Review the [Minimum Commitment Model](/guides/minimum-commitment-model/) when fixed-cost recovery still breaks across low-usage accounts.
 

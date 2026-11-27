@@ -3,8 +3,8 @@ title: "Marginal Cost"
 description: "Incremental cost to serve one more unit or customer; key for usage pricing."
 updated: "2026-01-30"
 category: "unit-economics"
-guides: ["price-floor-by-margin"]
-glossary: ["unit-cost","variable-cost"]
+guides: ["usage-pricing-floor"]
+glossary: ["unit-cost"]
 ---
 
 ## Definition
@@ -31,4 +31,4 @@ Use blended unit costs from billing data and update regularly.
 
 ## Related glossary terms
 - [Unit Cost](/glossary/unit-cost/)
-- [Variable Cost](/glossary/variable-cost/)
+- [Variable Cost](/glossary/unit-cost/)

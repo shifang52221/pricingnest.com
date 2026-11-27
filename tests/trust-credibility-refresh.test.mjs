@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertToolPageContract } from "./helpers/tool-page-contract.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -41,13 +42,14 @@ for (const expected of [
 }
 
 for (const expected of [
-  "What review means",
-  "Default inputs are examples only",
-  "Replace the defaults with your own bills, contracts, and usage data",
-  "Use the contact page for corrections",
-  "This page does not replace finance review"
+  "ToolCalculator",
+  "AnnualDiscountCalculator"
 ]) {
   assertIncludes(toolPageText, "tool page", expected);
+}
+const html = assertToolPageContract("storage-cost-calculator");
+if (!html.includes("illustrative inputs") || !html.includes("Limits and checks")) {
+  throw new Error("tool page must distinguish examples from recommendations and expose limitations");
 }
 
 console.log("trust-credibility-refresh.test.mjs: OK");

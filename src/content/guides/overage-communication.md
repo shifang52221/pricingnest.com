@@ -4,7 +4,7 @@ description: "Communicate overages clearly to reduce churn and disputes."
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "billing"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator"]
-glossary: ["overage", "usage-cap", "bill-shock", "pricing-page"]
+glossary: ["overage","usage-cap","bill-shock","pricing-page"]
 ---
 
 ## Quick checklist

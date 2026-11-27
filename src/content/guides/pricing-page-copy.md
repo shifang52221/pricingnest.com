@@ -4,7 +4,8 @@ description: "Write pricing page copy that highlights value and reduces confusio
 updated: "2026-01-31"
 tags: ["pricing", "growth"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator"]
-glossary: ["pricing-page", "value-metric", "pricing-metric", "tiers"]
+glossary: ["pricing-page","value-metric","pricing-metric"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -39,4 +40,4 @@ glossary: ["pricing-page", "value-metric", "pricing-metric", "tiers"]
 - [Pricing Page](/glossary/pricing-page/)
 - [Value Metric](/glossary/value-metric/)
 - [Pricing Metric](/glossary/pricing-metric/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)

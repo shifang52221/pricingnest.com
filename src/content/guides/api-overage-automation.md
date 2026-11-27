@@ -4,7 +4,7 @@ description: "Automate overage handling with limits, alerts, and billing rules."
 updated: "2026-01-31"
 tags: ["api-pricing", "operations"]
 tools: ["api-pricing-calculator", "tiered-usage-pricing-calculator", "api-cost-estimator"]
-glossary: ["overage", "rate-limit", "throttling", "api-call"]
+glossary: ["overage","rate-limit","throttling","api-call"]
 ---
 
 ## Quick checklist

@@ -4,7 +4,7 @@ description: "Retention measured by customer cohorts over time; helps interpret 
 updated: "2026-01-30"
 category: "metrics"
 guides: ["cohort-retention-playbook", "retention-curve-analysis", "retention-cohort-benchmarks"]
-glossary: ["cohort","churn"]
+glossary: ["cohort", "churn"]
 ---
 
 ## Definition

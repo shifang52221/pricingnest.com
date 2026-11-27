@@ -4,7 +4,7 @@ description: "Model the maximum CAC you can afford given margin, churn, and payb
 updated: "2026-01-31"
 tags: ["unit-economics", "growth"]
 tools: ["break-even-cac-calculator", "cac-payback-period-calculator", "ltv-calculator"]
-glossary: ["cac", "payback-period", "ltv", "gross-margin", "churn"]
+glossary: ["cac", "cac-payback", "ltv", "gross-margin", "churn"]
 ---
 
 ## Quick checklist
@@ -43,7 +43,7 @@ glossary: ["cac", "payback-period", "ltv", "gross-margin", "churn"]
 
 ## Related glossary terms
 - [CAC](/glossary/cac/)
-- [Payback Period](/glossary/payback-period/)
+- [Payback Period](/glossary/cac-payback/)
 - [LTV](/glossary/ltv/)
 - [Gross Margin](/glossary/gross-margin/)
 - [Churn](/glossary/churn/)

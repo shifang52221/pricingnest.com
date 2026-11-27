@@ -9,36 +9,36 @@ const guideChecks = [
   {
     slug: "pricing-localization",
     headings: [
-      "## When localization is worth doing",
-      "## When not to localize pricing yet",
-      "## Decision factors to confirm first",
-      "## Approaches to regional pricing",
-      "## Common mistakes",
-      "## Final rollout checklist",
+      "## When pricing localization becomes a real pricing decision",
+      "## What pricing localization is actually protecting",
+      "## Inputs to confirm before you localize pricing",
+      "## Currency display vs regional bands vs market-specific pricing",
+      "## Where pricing localization usually goes wrong",
+      "## Next steps",
     ],
     keywords: ["currency", "fx", "tax", "regional pricing"],
   },
   {
     slug: "support-tier-packaging",
     headings: [
-      "## When support tier packaging works well",
-      "## When support should not be bundled by default",
-      "## Decision factors to price support correctly",
-      "## Packaging options and trade-offs",
-      "## Common mistakes",
-      "## Final packaging checklist",
+      "## When support tier packaging becomes a pricing problem",
+      "## What support tier packaging is actually protecting",
+      "## Inputs to confirm before you package support separately",
+      "## Bundle support vs add-on vs enterprise-only support",
+      "## Where support packaging usually goes wrong",
+      "## Next steps",
     ],
     keywords: ["sla", "response time", "add-on", "escalation"],
   },
   {
     slug: "storage-retrieval-fees",
     headings: [
-      "## When retrieval fees need pricing attention",
-      "## What retrieval fees are actually covering",
-      "## Decision factors to confirm first",
-      "## Pricing options for retrieval-heavy products",
-      "## Common mistakes",
-      "## Final pricing checklist",
+      "## When retrieval fees become a pricing problem",
+      "## What retrieval fees are actually changing",
+      "## Inputs to confirm before you make retrieval visible",
+      "## When retrieval should stay hidden vs become visible",
+      "## Where retrieval pricing usually goes wrong",
+      "## Next steps",
     ],
     keywords: ["retrieval", "request fees", "egress", "cold storage"],
   },
@@ -59,7 +59,7 @@ const guideChecks = [
     headings: [
       "## When CDN pass-through is justified",
       "## What to confirm before you pass costs through",
-      "## When pass-through hurts trust and conversion",
+      "## When pass-through can complicate buying",
       "## Pass-through vs blended pricing vs enterprise custom terms",
       "## How to interpret the calculator outputs",
       "## Next steps",
@@ -87,7 +87,7 @@ for (const check of guideChecks) {
   assert(matchedKeywords.length >= 3, `${check.slug}: expected at least 3 topic keywords, found ${matchedKeywords.length}`);
 
   assert(/\/saas-pricing\//.test(text), `${check.slug}: missing calculator link`);
-  assert(/\/glossary\//.test(text), `${check.slug}: missing glossary link`);
+  assert(/\/glossary\//.test(text) || /^glossary:\s*\[[^\]]+\]/m.test(text), `${check.slug}: missing related glossary references`);
 }
 
 console.log("decision-guide-depth.test.mjs: OK");

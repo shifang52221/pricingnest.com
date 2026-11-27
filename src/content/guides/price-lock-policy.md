@@ -4,7 +4,7 @@ description: "Define price lock windows to reduce churn during price increases."
 updated: "2026-01-31"
 tags: ["pricing-experiments", "policy"]
 tools: ["pricing-increase-impact-calculator", "churn-impact-calculator"]
-glossary: ["price-increase", "churn", "annual-plan", "billing-cycle", "grandfathering"]
+glossary: ["price-increase","churn","annual-plan","billing-cycle","grandfathering"]
 ---
 
 ## Quick checklist

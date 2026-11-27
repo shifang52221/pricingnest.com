@@ -4,7 +4,7 @@ description: "When to use gross margin vs contribution margin in pricing and CAC
 updated: "2026-01-29"
 tags: ["unit-economics"]
 tools: ["break-even-cac-calculator","ltv-calculator"]
-glossary: ["gross-margin","contribution-margin","cogs","cac"]
+glossary: ["gross-margin", "contribution-margin", "cogs", "cac"]
 ---
 
 ## Quick checklist

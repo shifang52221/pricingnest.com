@@ -1,14 +1,14 @@
 ---
 title: "Overage"
 description: "A post-threshold charge that works only when it remains a predictable paid escalation path instead of a packaging patch."
-updated: "2026-04-05"
+updated: "2026-11-22"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-05"
+reviewed: "2026-11-22"
 category: "pricing-models"
-guides: ["api-pricing-model", "usage-based-pricing-examples"]
+guides: ["api-pricing-model","usage-based-pricing-examples"]
 tools: ["tiered-usage-pricing-calculator", "api-pricing-calculator"]
-glossary: ["included-usage", "rate-limit", "gross-margin"]
+glossary: ["included-usage","rate-limit","gross-margin"]
 sources:
   - kind: "internal-input"
     label: "Escalation-path and exception-handling review"
@@ -16,11 +16,11 @@ sources:
   - kind: "supporting-page"
     label: "Tiered Usage Pricing Calculator"
     href: "/saas-pricing/tiered-usage-pricing-calculator/"
-    note: "Use it to test whether the threshold, post-threshold rate, and paid escalation path stay understandable once customers move beyond included usage."
+    note: "Compute bills for supplied base fee, included units, and three graduated paid bands. It does not assess understandability, upgrades, costs, or margin."
   - kind: "supporting-page"
     label: "API Pricing Calculator"
     href: "/saas-pricing/api-pricing-calculator/"
-    note: "Use it when overage depends on heavier API traffic and the business needs to verify margin protection without hiding the paid path."
+    note: "Derive a cost-based revenue floor for each API-volume scenario. It does not calculate an allowance-and-overage bill or its actual margin."
   - kind: "supporting-page"
     label: "API Pricing Model"
     href: "/guides/api-pricing-model/"
@@ -34,6 +34,10 @@ sources:
     href: "/glossary/included-usage/"
     note: "Keep the allowance boundary and the post-threshold charge aligned as one buyer experience."
 ---
+
+## Worked example
+
+This hypothetical plan has a $50 base fee including 1,000 requests. The next 2,000 requests cost $0.02 each, the following 3,000 cost $0.015, and the remainder cost $0.01. Usage is 7,000 requests. The Tiered Usage Pricing Calculator subtracts 1,000 included requests, leaving 6,000 overage units. Charges are 2,000 × $0.02 + 3,000 × $0.015 + 1,000 × $0.01 = $95; total bill is $145. The first two paid bands are widths, not cumulative thresholds. Repricing all 6,000 units at $0.01 would instead produce $110 including the base fee; that volume-pricing rule is not this tool's algorithm. No block rounding or cost model is assumed.
 
 ## Definition
 
@@ -80,15 +84,12 @@ another design pass.
 
 ## How to use it with PricingNest tools
 
-Use the [Tiered Usage Pricing Calculator](/saas-pricing/tiered-usage-pricing-calculator/) to test where included usage
-should end and what the paid escalation path looks like after that point. The goal is not only to find a rate. It is to
-see whether the threshold and the post-threshold logic still feel understandable when a normal customer turns into a
-heavy customer.
+Use the Tiered Usage Pricing Calculator to calculate bills at chosen allowance and band boundaries. tier1Units and tier2Units are paid-band widths after subtracting included usage. Earlier units retain their rates. The tool neither chooses boundaries nor models volume repricing, block rounding, conversion, or margin.
 
 Use the [API Pricing Calculator](/saas-pricing/api-pricing-calculator/) when the unit behaves like requests or API
-traffic. That helps test whether the overage path still protects margin once heavier technical behavior appears.
+traffic. It derives required revenue from supplied call volume and costs, without allowance or overage-rate inputs. Compare the actual tiered bill with total delivery cost separately to calculate margin.
 
-Then compare the result with the retained [API Pricing Model](/guides/api-pricing-model/) and
+Then compare the result with the [API Pricing Model](/guides/api-pricing-model/) and
 [Usage-Based Pricing Examples](/guides/usage-based-pricing-examples/) pages. The real question is whether overage is
 helping a strong packaging structure scale, or whether it is compensating for a threshold, unit, or allowance the buyer
 still cannot understand.

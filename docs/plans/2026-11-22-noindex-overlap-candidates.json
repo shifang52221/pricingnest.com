@@ -1,0 +1,3676 @@
+[
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/activation-pricing-triggers.md",
+    "title": "Activation Pricing Triggers",
+    "url": "https://pricingnest.com/guides/activation-pricing-triggers/",
+    "words": 164,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.0881057268722467
+      },
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.08051948051948052
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07374631268436578
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/add-on-attach-rate-optimization.md",
+    "title": "Add-on Attach Rate Optimization",
+    "url": "https://pricingnest.com/guides/add-on-attach-rate-optimization/",
+    "words": 154,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.0935672514619883
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08083832335329341
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07853403141361257
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/addon-pricing-strategy.md",
+    "title": "Add-On Pricing Strategy",
+    "url": "https://pricingnest.com/guides/addon-pricing-strategy/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07780979827089338
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.07675438596491228
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07571801566579635
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/annual-discount-mistakes.md",
+    "title": "Annual Discount Mistakes (How Teams Over-Discount)",
+    "url": "https://pricingnest.com/guides/annual-discount-mistakes/",
+    "words": 189,
+    "candidates": [
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.12949640287769784
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.11730205278592376
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.10818713450292397
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/annual-renewal-strategy.md",
+    "title": "Annual Renewal Strategy",
+    "url": "https://pricingnest.com/guides/annual-renewal-strategy/",
+    "words": 382,
+    "candidates": [
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.17307692307692307
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.16898608349900596
+      },
+      {
+        "slug": "discount-guardrails",
+        "score": 0.15028901734104047
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/api-free-tier-guardrails.md",
+    "title": "API Free Tier Guardrails",
+    "url": "https://pricingnest.com/guides/api-free-tier-guardrails/",
+    "words": 153,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07692307692307693
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.07331378299120235
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07216494845360824
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/api-overage-automation.md",
+    "title": "API Overage Automation",
+    "url": "https://pricingnest.com/guides/api-overage-automation/",
+    "words": 159,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08163265306122448
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.06912442396313365
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.06865671641791045
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/api-rate-limit-pricing.md",
+    "title": "API Rate Limit Pricing",
+    "url": "https://pricingnest.com/guides/api-rate-limit-pricing/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08771929824561403
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07894736842105263
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.07888631090487239
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/api-tier-design.md",
+    "title": "API Tier Design (Breakpoints, Overages, Included Calls)",
+    "url": "https://pricingnest.com/guides/api-tier-design/",
+    "words": 179,
+    "candidates": [
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.09473684210526316
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.09455587392550144
+      },
+      {
+        "slug": "tiered-usage-pricing",
+        "score": 0.09135802469135802
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/arpa-growth-levers.md",
+    "title": "ARPA Growth Levers",
+    "url": "https://pricingnest.com/guides/arpa-growth-levers/",
+    "words": 155,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.08132530120481928
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.07929515418502203
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07591623036649214
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/arrr-funnel-pricing.md",
+    "title": "ARRR Funnel Pricing",
+    "url": "https://pricingnest.com/guides/arrr-funnel-pricing/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.08059701492537313
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.078125
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.0771513353115727
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/billing-cycle-selection.md",
+    "title": "Billing Cycle Selection",
+    "url": "https://pricingnest.com/guides/billing-cycle-selection/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.10144927536231885
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.09271523178807947
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.09253731343283582
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/billing-dunning-strategy.md",
+    "title": "Billing Dunning Strategy",
+    "url": "https://pricingnest.com/guides/billing-dunning-strategy/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07253886010362694
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.07173913043478261
+      },
+      {
+        "slug": "nrr-playbook",
+        "score": 0.06914893617021277
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/break-even-cac-guide.md",
+    "title": "Break-Even CAC Guide",
+    "url": "https://pricingnest.com/guides/break-even-cac-guide/",
+    "words": 213,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.11988304093567251
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.11918604651162791
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.10981308411214953
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/cac-payback-scenarios.md",
+    "title": "CAC Payback Scenarios",
+    "url": "https://pricingnest.com/guides/cac-payback-scenarios/",
+    "words": 167,
+    "candidates": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.09523809523809523
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.08928571428571429
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08902077151335312
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/cac-payback-targets.md",
+    "title": "CAC Payback Targets (How Many Months Is Healthy?)",
+    "url": "https://pricingnest.com/guides/cac-payback-targets/",
+    "words": 163,
+    "candidates": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.12307692307692308
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.09375
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.09337349397590361
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/capacity-planning-pricing.md",
+    "title": "Capacity Planning for Pricing",
+    "url": "https://pricingnest.com/guides/capacity-planning-pricing/",
+    "words": 147,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.09302325581395349
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.09042553191489362
+      },
+      {
+        "slug": "bandwidth-pricing-guide",
+        "score": 0.08296943231441048
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/churn-reduction-playbook.md",
+    "title": "Churn Reduction Playbook",
+    "url": "https://pricingnest.com/guides/churn-reduction-playbook/",
+    "words": 150,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.09919571045576407
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08484848484848485
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.082010582010582
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/churn-risk-scoring.md",
+    "title": "Churn Risk Scoring",
+    "url": "https://pricingnest.com/guides/churn-risk-scoring/",
+    "words": 154,
+    "candidates": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.07894736842105263
+      },
+      {
+        "slug": "nrr-playbook",
+        "score": 0.07387862796833773
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.06993006993006994
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/churn-survey-insights.md",
+    "title": "Churn Survey Insights",
+    "url": "https://pricingnest.com/guides/churn-survey-insights/",
+    "words": 339,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.16587677725118483
+      },
+      {
+        "slug": "nrr-playbook",
+        "score": 0.16262135922330098
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.1518324607329843
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/cohort-retention-playbook.md",
+    "title": "Cohort Retention Playbook",
+    "url": "https://pricingnest.com/guides/cohort-retention-playbook/",
+    "words": 194,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.09326424870466321
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.08849557522123894
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08504398826979472
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/commit-and-consume-pricing.md",
+    "title": "Commit-and-Consume Pricing",
+    "url": "https://pricingnest.com/guides/commit-and-consume-pricing/",
+    "words": 159,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08595988538681948
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.08009153318077804
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "score": 0.07716049382716049
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/compute-cost-baselines.md",
+    "title": "Compute Cost Baselines",
+    "url": "https://pricingnest.com/guides/compute-cost-baselines/",
+    "words": 164,
+    "candidates": [
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.09893048128342247
+      },
+      {
+        "slug": "storage-costs-and-pricing",
+        "score": 0.06398104265402843
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.06208425720620843
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/contract-minimums-messaging.md",
+    "title": "Contract Minimums Messaging",
+    "url": "https://pricingnest.com/guides/contract-minimums-messaging/",
+    "words": 154,
+    "candidates": [
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.0783132530120482
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "score": 0.07430340557275542
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07374631268436578
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/contract-value-modeling.md",
+    "title": "Contract Value Modeling",
+    "url": "https://pricingnest.com/guides/contract-value-modeling/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08605341246290801
+      },
+      {
+        "slug": "saas-gross-margin-targets",
+        "score": 0.0787746170678337
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.0782608695652174
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/credit-based-pricing-model.md",
+    "title": "Credit-Based Pricing Model",
+    "url": "https://pricingnest.com/guides/credit-based-pricing-model/",
+    "words": 165,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08069164265129683
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.07432432432432433
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.07349081364829396
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/downgrade-prevention.md",
+    "title": "Downgrade Prevention",
+    "url": "https://pricingnest.com/guides/downgrade-prevention/",
+    "words": 347,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.15885947046843177
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.14754098360655737
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.14025974025974025
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/egress-pricing-playbook.md",
+    "title": "Egress Pricing Playbook",
+    "url": "https://pricingnest.com/guides/egress-pricing-playbook/",
+    "words": 145,
+    "candidates": [
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.08310991957104558
+      },
+      {
+        "slug": "tiered-usage-pricing",
+        "score": 0.08040201005025126
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.07878787878787878
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/enterprise-pricing-guardrails.md",
+    "title": "Enterprise Pricing Guardrails",
+    "url": "https://pricingnest.com/guides/enterprise-pricing-guardrails/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.07871720116618076
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.07543103448275862
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.07493540051679587
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/expansion-forecasting.md",
+    "title": "Expansion Forecasting",
+    "url": "https://pricingnest.com/guides/expansion-forecasting/",
+    "words": 144,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.0975609756097561
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08734939759036145
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.08383233532934131
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/expansion-revenue-modeling.md",
+    "title": "Expansion Revenue Modeling",
+    "url": "https://pricingnest.com/guides/expansion-revenue-modeling/",
+    "words": 165,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.1033434650455927
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.09696969696969697
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.09523809523809523
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/fair-use-policy-design.md",
+    "title": "Fair Use Policy Design",
+    "url": "https://pricingnest.com/guides/fair-use-policy-design/",
+    "words": 133,
+    "candidates": [
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.06707317073170732
+      },
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.06596306068601583
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.060526315789473685
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/feature-bundling-framework.md",
+    "title": "Feature Bundling Framework",
+    "url": "https://pricingnest.com/guides/feature-bundling-framework/",
+    "words": 144,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07758620689655173
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.07349081364829396
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07272727272727272
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/free-tier-modeling.md",
+    "title": "Free Tier Modeling (When It Works, When It Burns You)",
+    "url": "https://pricingnest.com/guides/free-tier-modeling/",
+    "words": 185,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.10198300283286119
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.09020618556701031
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.08803611738148984
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/gross-margin-vs-contribution-margin.md",
+    "title": "Gross Margin vs Contribution Margin (Which to Use for Pricing)",
+    "url": "https://pricingnest.com/guides/gross-margin-vs-contribution-margin/",
+    "words": 173,
+    "candidates": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.09939759036144578
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.09337349397590361
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.08638743455497382
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/included-usage-design.md",
+    "title": "Included Usage Design",
+    "url": "https://pricingnest.com/guides/included-usage-design/",
+    "words": 147,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.09912536443148688
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.07551487414187644
+      },
+      {
+        "slug": "tiered-usage-pricing",
+        "score": 0.07371007371007371
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/ltv-cac-range.md",
+    "title": "LTV to CAC Range",
+    "url": "https://pricingnest.com/guides/ltv-cac-range/",
+    "words": 150,
+    "candidates": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.09785932721712538
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.0950920245398773
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08484848484848485
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/monthly-cloud-cost-breakdown.md",
+    "title": "Monthly Cloud Cost Breakdown",
+    "url": "https://pricingnest.com/guides/monthly-cloud-cost-breakdown/",
+    "words": 229,
+    "candidates": [
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.12878787878787878
+      },
+      {
+        "slug": "price-per-gb-month-explained",
+        "score": 0.09817351598173515
+      },
+      {
+        "slug": "storage-costs-and-pricing",
+        "score": 0.09728506787330317
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/monthly-cloud-cost-variance.md",
+    "title": "Monthly Cloud Cost Variance",
+    "url": "https://pricingnest.com/guides/monthly-cloud-cost-variance/",
+    "words": 160,
+    "candidates": [
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.08290155440414508
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.0755813953488372
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.0737913486005089
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/mrr-expansion-tracking.md",
+    "title": "MRR Expansion Tracking",
+    "url": "https://pricingnest.com/guides/mrr-expansion-tracking/",
+    "words": 379,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.2016348773841962
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.17142857142857143
+      },
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.171021377672209
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/mrr-to-arr-and-back.md",
+    "title": "MRR to ARR (And Back): How to Avoid Confusion",
+    "url": "https://pricingnest.com/guides/mrr-to-arr-and-back/",
+    "words": 172,
+    "candidates": [
+      {
+        "slug": "nrr-playbook",
+        "score": 0.07356948228882834
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.07272727272727272
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.0712401055408971
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/net-new-mrr-bridge.md",
+    "title": "Net New MRR Bridge",
+    "url": "https://pricingnest.com/guides/net-new-mrr-bridge/",
+    "words": 168,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.0990990990990991
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.09736842105263158
+      },
+      {
+        "slug": "nrr-playbook",
+        "score": 0.0945945945945946
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/onboarding-milestone-pricing.md",
+    "title": "Onboarding Milestone Pricing",
+    "url": "https://pricingnest.com/guides/onboarding-milestone-pricing/",
+    "words": 142,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08875739644970414
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.08266666666666667
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.07538802660753881
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/onboarding-to-retention.md",
+    "title": "Onboarding to Retention",
+    "url": "https://pricingnest.com/guides/onboarding-to-retention/",
+    "words": 146,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.08994708994708994
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07591623036649214
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07462686567164178
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/overage-communication.md",
+    "title": "Overage Communication",
+    "url": "https://pricingnest.com/guides/overage-communication/",
+    "words": 133,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07580174927113703
+      },
+      {
+        "slug": "tiered-usage-pricing",
+        "score": 0.06716417910447761
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.06606606606606606
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/partner-reseller-pricing.md",
+    "title": "Partner and Reseller Pricing",
+    "url": "https://pricingnest.com/guides/partner-reseller-pricing/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "saas-gross-margin-targets",
+        "score": 0.07488986784140969
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.0744047619047619
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.06784660766961652
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/plan-differentiation-matrix.md",
+    "title": "Plan Differentiation Matrix",
+    "url": "https://pricingnest.com/guides/plan-differentiation-matrix/",
+    "words": 156,
+    "candidates": [
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.07414829659318638
+      },
+      {
+        "slug": "value-metric-selection",
+        "score": 0.07407407407407407
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.07329842931937172
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/price-change-communication.md",
+    "title": "Price Change Communication",
+    "url": "https://pricingnest.com/guides/price-change-communication/",
+    "words": 152,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.07908163265306123
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07106598984771574
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.06944444444444445
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/price-floor-by-margin.md",
+    "title": "Price Floor by Margin",
+    "url": "https://pricingnest.com/guides/price-floor-by-margin/",
+    "words": 147,
+    "candidates": [
+      {
+        "slug": "usage-pricing-floor",
+        "score": 0.08695652173913043
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.0855614973262032
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "score": 0.08227848101265822
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/price-lock-policy.md",
+    "title": "Price Lock Policy",
+    "url": "https://pricingnest.com/guides/price-lock-policy/",
+    "words": 155,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.0787746170678337
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.07692307692307693
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07253886010362694
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-increase-playbook.md",
+    "title": "Price Increase Playbook (Break-Even + Communication)",
+    "url": "https://pricingnest.com/guides/pricing-increase-playbook/",
+    "words": 246,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.13617021276595745
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.12244897959183673
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.10436893203883495
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-migration-plan.md",
+    "title": "Pricing Migration Plan",
+    "url": "https://pricingnest.com/guides/pricing-migration-plan/",
+    "words": 152,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.0945054945054945
+      },
+      {
+        "slug": "value-metric-selection",
+        "score": 0.07991803278688525
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.07941176470588235
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-page-case-studies.md",
+    "title": "Pricing Page Case Studies",
+    "url": "https://pricingnest.com/guides/pricing-page-case-studies/",
+    "words": 145,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.07708779443254818
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07492795389048991
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.0707070707070707
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-page-comparison-table.md",
+    "title": "Pricing Page Comparison Table",
+    "url": "https://pricingnest.com/guides/pricing-page-comparison-table/",
+    "words": 164,
+    "candidates": [
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.06266318537859007
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.05965909090909091
+      },
+      {
+        "slug": "pricing-tier-design",
+        "score": 0.05714285714285714
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-page-competitive-positioning.md",
+    "title": "Pricing Page Competitive Positioning",
+    "url": "https://pricingnest.com/guides/pricing-page-competitive-positioning/",
+    "words": 146,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.06881720430107527
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.06666666666666667
+      },
+      {
+        "slug": "value-metric-selection",
+        "score": 0.06048387096774194
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-page-copy.md",
+    "title": "Pricing Page Copy",
+    "url": "https://pricingnest.com/guides/pricing-page-copy/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.06652360515021459
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.06637168141592921
+      },
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.06615776081424936
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-page-cta-optimization.md",
+    "title": "Pricing Page CTA Optimization",
+    "url": "https://pricingnest.com/guides/pricing-page-cta-optimization/",
+    "words": 172,
+    "candidates": [
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.07297830374753451
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.0728476821192053
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07262569832402235
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-page-faqs.md",
+    "title": "Pricing Page FAQs",
+    "url": "https://pricingnest.com/guides/pricing-page-faqs/",
+    "words": 153,
+    "candidates": [
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.08016032064128256
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.06787330316742081
+      },
+      {
+        "slug": "value-metric-selection",
+        "score": 0.06707317073170732
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-page-layout-checklist.md",
+    "title": "Pricing Page Layout Checklist",
+    "url": "https://pricingnest.com/guides/pricing-page-layout-checklist/",
+    "words": 182,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07336956521739131
+      },
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.0673076923076923
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.0670391061452514
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-page-unit-definition.md",
+    "title": "Pricing Page Unit Definitions (Make Units Buyer-Friendly)",
+    "url": "https://pricingnest.com/guides/pricing-page-unit-definition/",
+    "words": 206,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.09641873278236915
+      },
+      {
+        "slug": "bandwidth-pricing-guide",
+        "score": 0.0859538784067086
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.08459869848156182
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-qa-checklist.md",
+    "title": "Pricing QA Checklist",
+    "url": "https://pricingnest.com/guides/pricing-qa-checklist/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07449856733524356
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.06605922551252848
+      },
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.06573705179282868
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-rollout-playbook.md",
+    "title": "Pricing Rollout Playbook",
+    "url": "https://pricingnest.com/guides/pricing-rollout-playbook/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.09030837004405286
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.08333333333333333
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07692307692307693
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-segmentation.md",
+    "title": "Pricing Segmentation",
+    "url": "https://pricingnest.com/guides/pricing-segmentation/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.07761194029850746
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.07658643326039387
+      },
+      {
+        "slug": "value-metric-selection",
+        "score": 0.07644628099173553
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/pricing-tier-mistakes.md",
+    "title": "Pricing Tier Mistakes to Avoid",
+    "url": "https://pricingnest.com/guides/pricing-tier-mistakes/",
+    "words": 161,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08959537572254335
+      },
+      {
+        "slug": "value-metric-selection",
+        "score": 0.07835051546391752
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.07311320754716981
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/ramp-pricing.md",
+    "title": "Ramp Pricing",
+    "url": "https://pricingnest.com/guides/ramp-pricing/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.07709251101321586
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07514450867052024
+      },
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.0703125
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/rate-card-quoting.md",
+    "title": "Rate Card Quoting",
+    "url": "https://pricingnest.com/guides/rate-card-quoting/",
+    "words": 141,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.06267806267806268
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.06201550387596899
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.060267857142857144
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/regional-pricing-floor.md",
+    "title": "Regional Pricing Floor",
+    "url": "https://pricingnest.com/guides/regional-pricing-floor/",
+    "words": 146,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.0963855421686747
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.09593023255813954
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.09498680738786279
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/renewal-forecasting.md",
+    "title": "Renewal Forecasting",
+    "url": "https://pricingnest.com/guides/renewal-forecasting/",
+    "words": 312,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.16260162601626016
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.15555555555555556
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.15363881401617252
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/replication-pricing.md",
+    "title": "Replication Pricing",
+    "url": "https://pricingnest.com/guides/replication-pricing/",
+    "words": 145,
+    "candidates": [
+      {
+        "slug": "price-per-gb-month-explained",
+        "score": 0.07616707616707617
+      },
+      {
+        "slug": "storage-costs-and-pricing",
+        "score": 0.07281553398058252
+      },
+      {
+        "slug": "storage-retrieval-fees",
+        "score": 0.07268722466960352
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/request-pricing-model.md",
+    "title": "Request Pricing Model",
+    "url": "https://pricingnest.com/guides/request-pricing-model/",
+    "words": 157,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.10029498525073746
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.08624708624708624
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.08533333333333333
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/retention-campaign-calendar.md",
+    "title": "Retention Campaign Calendar",
+    "url": "https://pricingnest.com/guides/retention-campaign-calendar/",
+    "words": 142,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.08421052631578947
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07591623036649214
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07462686567164178
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/retention-cohort-benchmarks.md",
+    "title": "Retention Cohort Benchmarks",
+    "url": "https://pricingnest.com/guides/retention-cohort-benchmarks/",
+    "words": 333,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.17079889807162535
+      },
+      {
+        "slug": "annual-prepay-discount",
+        "score": 0.15955056179775282
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.1497584541062802
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/retention-early-warning-signals.md",
+    "title": "Retention Early Warning Signals",
+    "url": "https://pricingnest.com/guides/retention-early-warning-signals/",
+    "words": 154,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.09762532981530343
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08982035928143713
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.0835509138381201
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/revenue-leakage-audit.md",
+    "title": "Revenue Leakage Audit",
+    "url": "https://pricingnest.com/guides/revenue-leakage-audit/",
+    "words": 141,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.06927710843373494
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "score": 0.06289308176100629
+      },
+      {
+        "slug": "nrr-playbook",
+        "score": 0.06199460916442048
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/revenue-recognition-basics.md",
+    "title": "Revenue Recognition Basics",
+    "url": "https://pricingnest.com/guides/revenue-recognition-basics/",
+    "words": 139,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.07671957671957672
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.07598784194528875
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07250755287009064
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/rfp-pricing-response.md",
+    "title": "RFP Pricing Response",
+    "url": "https://pricingnest.com/guides/rfp-pricing-response/",
+    "words": 150,
+    "candidates": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.07738095238095238
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07471264367816093
+      },
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.0744466800804829
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/saas-metrics-cheat-sheet.md",
+    "title": "SaaS Metrics Cheat Sheet (MRR, ARR, LTV, CAC)",
+    "url": "https://pricingnest.com/guides/saas-metrics-cheat-sheet/",
+    "words": 182,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.1076923076923077
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.10703363914373089
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.10397553516819572
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/sales-discount-approval.md",
+    "title": "Sales Discount Approval",
+    "url": "https://pricingnest.com/guides/sales-discount-approval/",
+    "words": 137,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07142857142857142
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.06753812636165578
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.06753246753246753
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/seat-expansion-modeling.md",
+    "title": "Seat Expansion Modeling",
+    "url": "https://pricingnest.com/guides/seat-expansion-modeling/",
+    "words": 171,
+    "candidates": [
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.0889487870619946
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07647058823529412
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07621951219512195
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/seat-minimums.md",
+    "title": "Seat Minimums",
+    "url": "https://pricingnest.com/guides/seat-minimums/",
+    "words": 152,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08746355685131195
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.08408408408408409
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.08167770419426049
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/seat-utilization-forecast.md",
+    "title": "Seat Utilization Forecast",
+    "url": "https://pricingnest.com/guides/seat-utilization-forecast/",
+    "words": 150,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.0950920245398773
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.09146341463414634
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.0851063829787234
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/storage-cost-optimization.md",
+    "title": "Storage Cost Optimization",
+    "url": "https://pricingnest.com/guides/storage-cost-optimization/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07204610951008646
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.06842105263157895
+      },
+      {
+        "slug": "saas-gross-margin-targets",
+        "score": 0.06345733041575492
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/storage-request-costs.md",
+    "title": "Storage Request Costs (When Requests Matter)",
+    "url": "https://pricingnest.com/guides/storage-request-costs/",
+    "words": 291,
+    "candidates": [
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.15815085158150852
+      },
+      {
+        "slug": "storage-costs-and-pricing",
+        "score": 0.1550561797752809
+      },
+      {
+        "slug": "bandwidth-pricing-guide",
+        "score": 0.1446028513238289
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/support-cost-allocation.md",
+    "title": "Support Cost Allocation",
+    "url": "https://pricingnest.com/guides/support-cost-allocation/",
+    "words": 140,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08383233532934131
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.0705521472392638
+      },
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.07027027027027027
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/tier-grace-period-design.md",
+    "title": "Tier Grace Period Design",
+    "url": "https://pricingnest.com/guides/tier-grace-period-design/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.07792207792207792
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07532467532467532
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.07396449704142012
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/tier-naming-strategy.md",
+    "title": "Tier Naming Strategy",
+    "url": "https://pricingnest.com/guides/tier-naming-strategy/",
+    "words": 158,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07887323943661972
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.07536231884057971
+      },
+      {
+        "slug": "pricing-experiments-playbook",
+        "score": 0.06837606837606838
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/trial-to-paid-pricing.md",
+    "title": "Trial to Paid Pricing",
+    "url": "https://pricingnest.com/guides/trial-to-paid-pricing/",
+    "words": 156,
+    "candidates": [
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.09090909090909091
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08547008547008547
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.08211143695014662
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/trial-usage-limit-design.md",
+    "title": "Trial Usage Limit Design",
+    "url": "https://pricingnest.com/guides/trial-usage-limit-design/",
+    "words": 156,
+    "candidates": [
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.0783132530120482
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.06936416184971098
+      },
+      {
+        "slug": "api-pricing-model",
+        "score": 0.06928406466512702
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/unit-economics-model-template.md",
+    "title": "Unit Economics Model Template (What to Include)",
+    "url": "https://pricingnest.com/guides/unit-economics-model-template/",
+    "words": 180,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.12084592145015106
+      },
+      {
+        "slug": "minimum-commitment-model",
+        "score": 0.11285266457680251
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.11011904761904762
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-alerts-design.md",
+    "title": "Usage Alerts Design",
+    "url": "https://pricingnest.com/guides/usage-alerts-design/",
+    "words": 139,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.06956521739130435
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.06561085972850679
+      },
+      {
+        "slug": "tiered-usage-pricing",
+        "score": 0.05925925925925926
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-allocation-cost.md",
+    "title": "Usage Allocation for Cost",
+    "url": "https://pricingnest.com/guides/usage-allocation-cost/",
+    "words": 142,
+    "candidates": [
+      {
+        "slug": "compute-cost-modeling",
+        "score": 0.088
+      },
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.0650887573964497
+      },
+      {
+        "slug": "saas-gross-margin-targets",
+        "score": 0.06318082788671024
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-based-pricing-bill-shock.md",
+    "title": "Avoiding Bill Shock in Usage-Based Pricing",
+    "url": "https://pricingnest.com/guides/usage-based-pricing-bill-shock/",
+    "words": 203,
+    "candidates": [
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.11674008810572688
+      },
+      {
+        "slug": "tiered-usage-pricing",
+        "score": 0.10978520286396182
+      },
+      {
+        "slug": "bandwidth-pricing-guide",
+        "score": 0.10526315789473684
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-cap-communication.md",
+    "title": "Usage Cap Communication",
+    "url": "https://pricingnest.com/guides/usage-cap-communication/",
+    "words": 155,
+    "candidates": [
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.08704453441295547
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07714285714285714
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.07640449438202247
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-cap-design.md",
+    "title": "Usage Cap Design",
+    "url": "https://pricingnest.com/guides/usage-cap-design/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.08206686930091185
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07894736842105263
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.07854984894259819
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-credit-expiration-policy.md",
+    "title": "Usage Credit Expiration Policy",
+    "url": "https://pricingnest.com/guides/usage-credit-expiration-policy/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.0744466800804829
+      },
+      {
+        "slug": "revenue-vs-logo-churn",
+        "score": 0.07291666666666667
+      },
+      {
+        "slug": "retention-curve-analysis",
+        "score": 0.06994818652849741
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-estimation-guide.md",
+    "title": "Usage Estimation Guide",
+    "url": "https://pricingnest.com/guides/usage-estimation-guide/",
+    "words": 159,
+    "candidates": [
+      {
+        "slug": "pricing-page-trust-elements",
+        "score": 0.07414829659318638
+      },
+      {
+        "slug": "bandwidth-pricing-guide",
+        "score": 0.0735930735930736
+      },
+      {
+        "slug": "value-metric-selection",
+        "score": 0.06967213114754098
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-forecasting-pricing.md",
+    "title": "Usage Forecasting for Pricing",
+    "url": "https://pricingnest.com/guides/usage-forecasting-pricing/",
+    "words": 156,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.08235294117647059
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.0821529745042493
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.08187134502923976
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-mix-modeling.md",
+    "title": "Usage Mix Modeling",
+    "url": "https://pricingnest.com/guides/usage-mix-modeling/",
+    "words": 152,
+    "candidates": [
+      {
+        "slug": "ltv-sensitivity-analysis",
+        "score": 0.07738095238095238
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07736389684813753
+      },
+      {
+        "slug": "ltv-cac-benchmarks",
+        "score": 0.07058823529411765
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-pricing-onboarding.md",
+    "title": "Usage Pricing Onboarding",
+    "url": "https://pricingnest.com/guides/usage-pricing-onboarding/",
+    "words": 160,
+    "candidates": [
+      {
+        "slug": "value-metric-selection",
+        "score": 0.07660455486542443
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.07471264367816093
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.0744047619047619
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-reporting-dashboard.md",
+    "title": "Usage Reporting Dashboard",
+    "url": "https://pricingnest.com/guides/usage-reporting-dashboard/",
+    "words": 157,
+    "candidates": [
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.08450704225352113
+      },
+      {
+        "slug": "tiered-usage-pricing",
+        "score": 0.08009708737864078
+      },
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.07743362831858407
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/guides/usage-spike-protection.md",
+    "title": "Usage Spike Protection",
+    "url": "https://pricingnest.com/guides/usage-spike-protection/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "usage-based-pricing-examples",
+        "score": 0.06919642857142858
+      },
+      {
+        "slug": "usage-tier-breakpoints",
+        "score": 0.06497175141242938
+      },
+      {
+        "slug": "grr-vs-nrr",
+        "score": 0.06432748538011696
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/a-b-test.md",
+    "title": "A/B Test",
+    "url": "https://pricingnest.com/glossary/a-b-test/",
+    "words": 172,
+    "candidates": [
+      {
+        "slug": "churn",
+        "score": 0.09774436090225563
+      },
+      {
+        "slug": "grandfathering",
+        "score": 0.08881578947368421
+      },
+      {
+        "slug": "feature-gating",
+        "score": 0.0859106529209622
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/activation.md",
+    "title": "Activation",
+    "url": "https://pricingnest.com/glossary/activation/",
+    "words": 159,
+    "candidates": [
+      {
+        "slug": "time-to-value",
+        "score": 0.12408759124087591
+      },
+      {
+        "slug": "ltv",
+        "score": 0.10344827586206896
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.10300429184549356
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/acv.md",
+    "title": "ACV (Annual Contract Value)",
+    "url": "https://pricingnest.com/glossary/acv/",
+    "words": 144,
+    "candidates": [
+      {
+        "slug": "cac",
+        "score": 0.10909090909090909
+      },
+      {
+        "slug": "ltv",
+        "score": 0.09482758620689655
+      },
+      {
+        "slug": "churn",
+        "score": 0.09448818897637795
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/add-on.md",
+    "title": "Add-on",
+    "url": "https://pricingnest.com/glossary/add-on/",
+    "words": 162,
+    "candidates": [
+      {
+        "slug": "usage-based-pricing",
+        "score": 0.13725490196078433
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.12916666666666668
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.1277533039647577
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/annual-plan.md",
+    "title": "Annual Plan",
+    "url": "https://pricingnest.com/glossary/annual-plan/",
+    "words": 137,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.13615023474178403
+      },
+      {
+        "slug": "billing-cycle",
+        "score": 0.132
+      },
+      {
+        "slug": "ltv",
+        "score": 0.1318181818181818
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/arpa.md",
+    "title": "ARPA / ARPU",
+    "url": "https://pricingnest.com/glossary/arpa/",
+    "words": 157,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.1643835616438356
+      },
+      {
+        "slug": "cac",
+        "score": 0.13425925925925927
+      },
+      {
+        "slug": "cogs",
+        "score": 0.1339712918660287
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/arpu.md",
+    "title": "ARPU",
+    "url": "https://pricingnest.com/glossary/arpu/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.13777777777777778
+      },
+      {
+        "slug": "arpa-per-seat",
+        "score": 0.13382899628252787
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.1222707423580786
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/arr.md",
+    "title": "ARR",
+    "url": "https://pricingnest.com/glossary/arr/",
+    "words": 135,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.1085972850678733
+      },
+      {
+        "slug": "arpa-per-seat",
+        "score": 0.10526315789473684
+      },
+      {
+        "slug": "cac",
+        "score": 0.10328638497652583
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/arrr.md",
+    "title": "ARRR Funnel",
+    "url": "https://pricingnest.com/glossary/arrr/",
+    "words": 142,
+    "candidates": [
+      {
+        "slug": "packaging",
+        "score": 0.10820895522388059
+      },
+      {
+        "slug": "churn",
+        "score": 0.1067193675889328
+      },
+      {
+        "slug": "ltv",
+        "score": 0.09871244635193133
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/backup.md",
+    "title": "Backups",
+    "url": "https://pricingnest.com/glossary/backup/",
+    "words": 142,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.13679245283018868
+      },
+      {
+        "slug": "cogs",
+        "score": 0.12745098039215685
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.11659192825112108
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/bill-shock.md",
+    "title": "Bill Shock",
+    "url": "https://pricingnest.com/glossary/bill-shock/",
+    "words": 135,
+    "candidates": [
+      {
+        "slug": "rate-card",
+        "score": 0.09795918367346938
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.09375
+      },
+      {
+        "slug": "usage-based-pricing",
+        "score": 0.09125475285171103
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/blended-cost.md",
+    "title": "Blended Cost",
+    "url": "https://pricingnest.com/glossary/blended-cost/",
+    "words": 148,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.14354066985645933
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.13122171945701358
+      },
+      {
+        "slug": "rate-card",
+        "score": 0.12757201646090535
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/bookings.md",
+    "title": "Bookings",
+    "url": "https://pricingnest.com/glossary/bookings/",
+    "words": 133,
+    "candidates": [
+      {
+        "slug": "support-costs",
+        "score": 0.11504424778761062
+      },
+      {
+        "slug": "ltv",
+        "score": 0.11061946902654868
+      },
+      {
+        "slug": "billing-cycle",
+        "score": 0.10894941634241245
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/break-even-churn.md",
+    "title": "Break-even Churn",
+    "url": "https://pricingnest.com/glossary/break-even-churn/",
+    "words": 147,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.12612612612612611
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11004784688995216
+      },
+      {
+        "slug": "grandfathering",
+        "score": 0.1099290780141844
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/burst-traffic.md",
+    "title": "Burst Traffic",
+    "url": "https://pricingnest.com/glossary/burst-traffic/",
+    "words": 144,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.12612612612612611
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.11428571428571428
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11162790697674418
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/churn-cohort.md",
+    "title": "Churn Cohort",
+    "url": "https://pricingnest.com/glossary/churn-cohort/",
+    "words": 163,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.15246636771300448
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.12173913043478261
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.11885245901639344
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/churn-mitigation.md",
+    "title": "Churn Mitigation",
+    "url": "https://pricingnest.com/glossary/churn-mitigation/",
+    "words": 167,
+    "candidates": [
+      {
+        "slug": "support-costs",
+        "score": 0.128099173553719
+      },
+      {
+        "slug": "ltv",
+        "score": 0.11934156378600823
+      },
+      {
+        "slug": "churn",
+        "score": 0.11278195488721804
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/cohort-retention.md",
+    "title": "Cohort Retention",
+    "url": "https://pricingnest.com/glossary/cohort-retention/",
+    "words": 146,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.13636363636363635
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.13574660633484162
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11004784688995216
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/cohort.md",
+    "title": "Cohort",
+    "url": "https://pricingnest.com/glossary/cohort/",
+    "words": 150,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.11061946902654868
+      },
+      {
+        "slug": "cac",
+        "score": 0.1004566210045662
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.09565217391304348
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/contract-value.md",
+    "title": "Contract Value",
+    "url": "https://pricingnest.com/glossary/contract-value/",
+    "words": 134,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.09545454545454546
+      },
+      {
+        "slug": "rate-card",
+        "score": 0.09322033898305085
+      },
+      {
+        "slug": "cac",
+        "score": 0.08962264150943396
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/contribution-margin.md",
+    "title": "Contribution Margin",
+    "url": "https://pricingnest.com/glossary/contribution-margin/",
+    "words": 151,
+    "candidates": [
+      {
+        "slug": "support-costs",
+        "score": 0.1542056074766355
+      },
+      {
+        "slug": "cogs",
+        "score": 0.15151515151515152
+      },
+      {
+        "slug": "cac",
+        "score": 0.14009661835748793
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/cross-sell.md",
+    "title": "Cross-sell",
+    "url": "https://pricingnest.com/glossary/cross-sell/",
+    "words": 137,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.11764705882352941
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11165048543689321
+      },
+      {
+        "slug": "cac",
+        "score": 0.10747663551401869
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/discount.md",
+    "title": "Discount",
+    "url": "https://pricingnest.com/glossary/discount/",
+    "words": 133,
+    "candidates": [
+      {
+        "slug": "cac",
+        "score": 0.09859154929577464
+      },
+      {
+        "slug": "rate-card",
+        "score": 0.09205020920502092
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.08888888888888889
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/downgrade.md",
+    "title": "Downgrade",
+    "url": "https://pricingnest.com/glossary/downgrade/",
+    "words": 145,
+    "candidates": [
+      {
+        "slug": "support-costs",
+        "score": 0.13716814159292035
+      },
+      {
+        "slug": "churn",
+        "score": 0.12449799196787148
+      },
+      {
+        "slug": "ltv",
+        "score": 0.11790393013100436
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/effective-monthly-rate.md",
+    "title": "Effective Monthly Rate",
+    "url": "https://pricingnest.com/glossary/effective-monthly-rate/",
+    "words": 127,
+    "candidates": [
+      {
+        "slug": "rate-card",
+        "score": 0.09523809523809523
+      },
+      {
+        "slug": "ltv",
+        "score": 0.09259259259259259
+      },
+      {
+        "slug": "churn",
+        "score": 0.08786610878661087
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/expansion-revenue.md",
+    "title": "Expansion Revenue",
+    "url": "https://pricingnest.com/glossary/expansion-revenue/",
+    "words": 151,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.12796208530805686
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.12719298245614036
+      },
+      {
+        "slug": "ltv",
+        "score": 0.11790393013100436
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/fair-use.md",
+    "title": "Fair Use",
+    "url": "https://pricingnest.com/glossary/fair-use/",
+    "words": 135,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.09523809523809523
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.09210526315789473
+      },
+      {
+        "slug": "packaging",
+        "score": 0.09056603773584905
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/fixed-cost.md",
+    "title": "Fixed Cost",
+    "url": "https://pricingnest.com/glossary/fixed-cost/",
+    "words": 134,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.14285714285714285
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.12440191387559808
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.11467889908256881
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/grace-period.md",
+    "title": "Grace Period",
+    "url": "https://pricingnest.com/glossary/grace-period/",
+    "words": 135,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.09606986899563319
+      },
+      {
+        "slug": "grandfathering",
+        "score": 0.09027777777777778
+      },
+      {
+        "slug": "cogs",
+        "score": 0.08878504672897196
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/grr.md",
+    "title": "GRR (Gross Revenue Retention)",
+    "url": "https://pricingnest.com/glossary/grr/",
+    "words": 169,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.1511111111111111
+      },
+      {
+        "slug": "arpa-per-seat",
+        "score": 0.12408759124087591
+      },
+      {
+        "slug": "churn",
+        "score": 0.11857707509881422
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/logo-churn.md",
+    "title": "Logo Churn",
+    "url": "https://pricingnest.com/glossary/logo-churn/",
+    "words": 163,
+    "candidates": [
+      {
+        "slug": "cac",
+        "score": 0.14414414414414414
+      },
+      {
+        "slug": "ltv",
+        "score": 0.14285714285714285
+      },
+      {
+        "slug": "grandfathering",
+        "score": 0.12371134020618557
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/ltv-cac.md",
+    "title": "LTV:CAC",
+    "url": "https://pricingnest.com/glossary/ltv-cac/",
+    "words": 147,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.15668202764976957
+      },
+      {
+        "slug": "cac",
+        "score": 0.15311004784688995
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.13513513513513514
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/marginal-cost.md",
+    "title": "Marginal Cost",
+    "url": "https://pricingnest.com/glossary/marginal-cost/",
+    "words": 134,
+    "candidates": [
+      {
+        "slug": "bandwidth",
+        "score": 0.12173913043478261
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.11904761904761904
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.1095890410958904
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/mrr.md",
+    "title": "MRR",
+    "url": "https://pricingnest.com/glossary/mrr/",
+    "words": 135,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.125
+      },
+      {
+        "slug": "churn",
+        "score": 0.12184873949579832
+      },
+      {
+        "slug": "arpa-per-seat",
+        "score": 0.11026615969581749
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/net-new-mrr.md",
+    "title": "Net New MRR",
+    "url": "https://pricingnest.com/glossary/net-new-mrr/",
+    "words": 132,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.12735849056603774
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.12149532710280374
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11055276381909548
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/nrr.md",
+    "title": "NRR (Net Revenue Retention)",
+    "url": "https://pricingnest.com/glossary/nrr/",
+    "words": 152,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.12946428571428573
+      },
+      {
+        "slug": "cac",
+        "score": 0.125
+      },
+      {
+        "slug": "cogs",
+        "score": 0.12440191387559808
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/on-call.md",
+    "title": "On-call",
+    "url": "https://pricingnest.com/glossary/on-call/",
+    "words": 168,
+    "candidates": [
+      {
+        "slug": "support-costs",
+        "score": 0.11764705882352941
+      },
+      {
+        "slug": "cogs",
+        "score": 0.09777777777777778
+      },
+      {
+        "slug": "rate-card",
+        "score": 0.09727626459143969
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/origin-fetch.md",
+    "title": "Origin Fetch",
+    "url": "https://pricingnest.com/glossary/origin-fetch/",
+    "words": 139,
+    "candidates": [
+      {
+        "slug": "bandwidth",
+        "score": 0.1222707423580786
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.11961722488038277
+      },
+      {
+        "slug": "cogs",
+        "score": 0.10945273631840796
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/p50.md",
+    "title": "P50 (Median) Usage",
+    "url": "https://pricingnest.com/glossary/p50/",
+    "words": 147,
+    "candidates": [
+      {
+        "slug": "usage-based-pricing",
+        "score": 0.10505836575875487
+      },
+      {
+        "slug": "feature-gating",
+        "score": 0.1
+      },
+      {
+        "slug": "ltv",
+        "score": 0.09691629955947137
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/p90.md",
+    "title": "P90 Usage",
+    "url": "https://pricingnest.com/glossary/p90/",
+    "words": 150,
+    "candidates": [
+      {
+        "slug": "usage-based-pricing",
+        "score": 0.11627906976744186
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.1115702479338843
+      },
+      {
+        "slug": "cac",
+        "score": 0.1095890410958904
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/payback-period.md",
+    "title": "Payback Period",
+    "url": "https://pricingnest.com/glossary/payback-period/",
+    "words": 130,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.16587677725118483
+      },
+      {
+        "slug": "cac",
+        "score": 0.1625615763546798
+      },
+      {
+        "slug": "cogs",
+        "score": 0.1457286432160804
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/per-active-user.md",
+    "title": "Per Active User",
+    "url": "https://pricingnest.com/glossary/per-active-user/",
+    "words": 134,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.1152073732718894
+      },
+      {
+        "slug": "seat-based-pricing",
+        "score": 0.10038610038610038
+      },
+      {
+        "slug": "cogs",
+        "score": 0.0947867298578199
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/per-seat.md",
+    "title": "Per Seat",
+    "url": "https://pricingnest.com/glossary/per-seat/",
+    "words": 132,
+    "candidates": [
+      {
+        "slug": "seat-based-pricing",
+        "score": 0.12550607287449392
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.11981566820276497
+      },
+      {
+        "slug": "pricing-metric",
+        "score": 0.11904761904761904
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/platform-fee.md",
+    "title": "Platform Fee",
+    "url": "https://pricingnest.com/glossary/platform-fee/",
+    "words": 130,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.1262135922330097
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11055276381909548
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.10869565217391304
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/price-increase.md",
+    "title": "Price Increase",
+    "url": "https://pricingnest.com/glossary/price-increase/",
+    "words": 136,
+    "candidates": [
+      {
+        "slug": "grandfathering",
+        "score": 0.1166077738515901
+      },
+      {
+        "slug": "ltv",
+        "score": 0.1145374449339207
+      },
+      {
+        "slug": "cac-payback",
+        "score": 0.11020408163265306
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/pricing-page.md",
+    "title": "Pricing Page",
+    "url": "https://pricingnest.com/glossary/pricing-page/",
+    "words": 144,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.12280701754385964
+      },
+      {
+        "slug": "cogs",
+        "score": 0.1187214611872146
+      },
+      {
+        "slug": "rate-card",
+        "score": 0.1111111111111111
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/ramp.md",
+    "title": "Ramp",
+    "url": "https://pricingnest.com/glossary/ramp/",
+    "words": 134,
+    "candidates": [
+      {
+        "slug": "cac",
+        "score": 0.12093023255813953
+      },
+      {
+        "slug": "cac-payback",
+        "score": 0.12033195020746888
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11483253588516747
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/renewal.md",
+    "title": "Renewal",
+    "url": "https://pricingnest.com/glossary/renewal/",
+    "words": 138,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.13513513513513514
+      },
+      {
+        "slug": "churn",
+        "score": 0.12195121951219512
+      },
+      {
+        "slug": "billing-cycle",
+        "score": 0.12156862745098039
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/replication.md",
+    "title": "Replication",
+    "url": "https://pricingnest.com/glossary/replication/",
+    "words": 144,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.11330049261083744
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.10747663551401869
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.0970464135021097
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/request-pricing.md",
+    "title": "Request Pricing",
+    "url": "https://pricingnest.com/glossary/request-pricing/",
+    "words": 137,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.1497584541062802
+      },
+      {
+        "slug": "cogs",
+        "score": 0.135
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.11538461538461539
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/request.md",
+    "title": "Request",
+    "url": "https://pricingnest.com/glossary/request/",
+    "words": 163,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.14285714285714285
+      },
+      {
+        "slug": "cogs",
+        "score": 0.12903225806451613
+      },
+      {
+        "slug": "rate-card",
+        "score": 0.12903225806451613
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/retention-curve.md",
+    "title": "Retention Curve",
+    "url": "https://pricingnest.com/glossary/retention-curve/",
+    "words": 160,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.16216216216216217
+      },
+      {
+        "slug": "cac",
+        "score": 0.12217194570135746
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.12121212121212122
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/retrieval-fees.md",
+    "title": "Retrieval Fees",
+    "url": "https://pricingnest.com/glossary/retrieval-fees/",
+    "words": 125,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.12980769230769232
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11442786069651742
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.10256410256410256
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/revenue-churn.md",
+    "title": "Revenue Churn",
+    "url": "https://pricingnest.com/glossary/revenue-churn/",
+    "words": 158,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.13839285714285715
+      },
+      {
+        "slug": "churn",
+        "score": 0.12955465587044535
+      },
+      {
+        "slug": "cac",
+        "score": 0.12903225806451613
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/revenue-recognition.md",
+    "title": "Revenue Recognition",
+    "url": "https://pricingnest.com/glossary/revenue-recognition/",
+    "words": 146,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.11483253588516747
+      },
+      {
+        "slug": "ltv",
+        "score": 0.11061946902654868
+      },
+      {
+        "slug": "rate-card",
+        "score": 0.10743801652892562
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/run-rate.md",
+    "title": "Run Rate",
+    "url": "https://pricingnest.com/glossary/run-rate/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.12334801762114538
+      },
+      {
+        "slug": "billing-cycle",
+        "score": 0.10727969348659004
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.10612244897959183
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/tcv.md",
+    "title": "TCV (Total Contract Value)",
+    "url": "https://pricingnest.com/glossary/tcv/",
+    "words": 144,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.11538461538461539
+      },
+      {
+        "slug": "ltv",
+        "score": 0.1013215859030837
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.10087719298245613
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/throttling.md",
+    "title": "Throttling",
+    "url": "https://pricingnest.com/glossary/throttling/",
+    "words": 128,
+    "candidates": [
+      {
+        "slug": "storage-costs",
+        "score": 0.1004566210045662
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.09691629955947137
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.0954356846473029
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/tiers.md",
+    "title": "Tiers",
+    "url": "https://pricingnest.com/glossary/tiers/",
+    "words": 121,
+    "candidates": [
+      {
+        "slug": "feature-gating",
+        "score": 0.11153846153846154
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.11009174311926606
+      },
+      {
+        "slug": "cogs",
+        "score": 0.10945273631840796
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/token-pricing.md",
+    "title": "Token Pricing",
+    "url": "https://pricingnest.com/glossary/token-pricing/",
+    "words": 171,
+    "candidates": [
+      {
+        "slug": "bandwidth",
+        "score": 0.13025210084033614
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.12844036697247707
+      },
+      {
+        "slug": "usage-based-pricing",
+        "score": 0.11627906976744186
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/unit-economics.md",
+    "title": "Unit Economics",
+    "url": "https://pricingnest.com/glossary/unit-economics/",
+    "words": 121,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.15492957746478872
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.14883720930232558
+      },
+      {
+        "slug": "cac",
+        "score": 0.14563106796116504
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/unit-test-scenario.md",
+    "title": "Scenario Modeling",
+    "url": "https://pricingnest.com/glossary/unit-test-scenario/",
+    "words": 153,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.14423076923076922
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.12719298245614036
+      },
+      {
+        "slug": "rate-card",
+        "score": 0.11885245901639344
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/upsell.md",
+    "title": "Upsell",
+    "url": "https://pricingnest.com/glossary/upsell/",
+    "words": 149,
+    "candidates": [
+      {
+        "slug": "support-costs",
+        "score": 0.11842105263157894
+      },
+      {
+        "slug": "cogs",
+        "score": 0.11320754716981132
+      },
+      {
+        "slug": "ltv",
+        "score": 0.1091703056768559
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/usage-cap.md",
+    "title": "Usage Cap",
+    "url": "https://pricingnest.com/glossary/usage-cap/",
+    "words": 129,
+    "candidates": [
+      {
+        "slug": "support-costs",
+        "score": 0.10176991150442478
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.0954356846473029
+      },
+      {
+        "slug": "cogs",
+        "score": 0.09523809523809523
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/usage-forecast.md",
+    "title": "Usage Forecast",
+    "url": "https://pricingnest.com/glossary/usage-forecast/",
+    "words": 142,
+    "candidates": [
+      {
+        "slug": "ltv",
+        "score": 0.12612612612612611
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.1095890410958904
+      },
+      {
+        "slug": "bandwidth",
+        "score": 0.10833333333333334
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  },
+  {
+    "path": "E:/www/www.pricingnest.com/src/content/glossary/variable-cost.md",
+    "title": "Variable Cost",
+    "url": "https://pricingnest.com/glossary/variable-cost/",
+    "words": 143,
+    "candidates": [
+      {
+        "slug": "cogs",
+        "score": 0.16417910447761194
+      },
+      {
+        "slug": "storage-costs",
+        "score": 0.14485981308411214
+      },
+      {
+        "slug": "support-costs",
+        "score": 0.13963963963963963
+      }
+    ],
+    "status": "candidate-generation-only",
+    "warning": "Lexical overlap is not proof of equivalent user intent; manual review, backlinks and migration evidence are required."
+  }
+]

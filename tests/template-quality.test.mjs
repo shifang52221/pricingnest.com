@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertToolPageContract } from "./helpers/tool-page-contract.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -24,8 +25,8 @@ assertExcludes(toolPageText, "tool page", "Advertisement");
 assertExcludes(toolPageText, "tool page", "More to explore");
 assertExcludes(toolPageText, "tool page", "Auto-generated from your inputs.");
 assertExcludes(toolPageText, "tool page", "import AdSlot");
-assertIncludes(toolPageText, "tool page", "Updated from your current assumptions.");
-assertIncludes(toolPageText, "tool page", "Recommended next steps");
+assertToolPageContract("usage-based-pricing-calculator");
+assertIncludes(toolPageText, "tool page", "<ToolCalculator tool={tool}");
 assertIncludes(toolPageText, "tool page", "function dedupeLinks");
 assertIncludes(toolPageText, "tool page", "const recommendedLinks =");
 

@@ -4,7 +4,8 @@ description: "Set included usage levels that drive upgrades without causing bill
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "packaging"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator"]
-glossary: ["included-usage", "usage-cap", "tiers", "overage"]
+glossary: ["included-usage","usage-cap","overage"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -38,5 +39,5 @@ glossary: ["included-usage", "usage-cap", "tiers", "overage"]
 ## Related glossary terms
 - [Included Usage](/glossary/included-usage/)
 - [Usage Cap](/glossary/usage-cap/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Overage](/glossary/overage/)

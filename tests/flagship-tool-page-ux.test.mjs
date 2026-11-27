@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertToolPageContract } from "./helpers/tool-page-contract.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -23,11 +24,11 @@ assertIncludes("const isFlagshipToolPage = FLAGSHIP_TOOL_PAGE_SLUGS.has(tool.slu
 assertIncludes("const FLAGSHIP_FOLLOW_UP_LINKS: Readonly<Record<string, PageLink[]>> = {");
 assertIncludes("const flagshipFollowUpLinks = isFlagshipToolPage ? FLAGSHIP_FOLLOW_UP_LINKS[tool.slug] ?? [] : [];");
 assertIncludes("const recommendedLinks = isFlagshipToolPage");
-assertIncludes("Decision summary");
-assertIncludes("When the current floor is not enough");
-assertIncludes("When the monthly price is not enough");
-assertIncludes("When one storage price stops being honest");
-assertIncludes("What to do next");
+assertIncludes("<ToolCalculator tool={tool}");
+for (const slug of ["usage-based-pricing-calculator", "api-pricing-calculator", "storage-cost-calculator", "compute-cost-estimator"]) {
+  const html = assertToolPageContract(slug);
+  if (!(html.indexOf('id="compare"') < html.indexOf('id="example"'))) throw new Error(`${slug}: comparison must precede the long example`);
+}
 assertIncludes('href: "/guides/value-metric-selection/"');
 assertIncludes('href: "/guides/usage-based-pricing-examples/"');
 assertIncludes('href: "/guides/minimum-commitment-model/"');

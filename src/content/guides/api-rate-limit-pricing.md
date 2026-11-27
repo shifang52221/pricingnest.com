@@ -4,7 +4,7 @@ description: "Use rate limits to control costs without blocking paid upgrades."
 updated: "2026-01-31"
 tags: ["api", "pricing"]
 tools: ["api-pricing-calculator", "api-cost-estimator", "usage-based-pricing-calculator"]
-glossary: ["rate-limit", "api-call", "throttling", "fair-use"]
+glossary: ["rate-limit","api-call","throttling","fair-use"]
 ---
 
 ## Quick checklist

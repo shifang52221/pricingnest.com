@@ -4,7 +4,7 @@ description: "Set usage caps that prevent bill shock without blocking expansion.
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "billing"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator"]
-glossary: ["usage-cap", "overage", "fair-use", "bill-shock"]
+glossary: ["usage-cap","overage","fair-use","bill-shock"]
 ---
 
 ## Quick checklist

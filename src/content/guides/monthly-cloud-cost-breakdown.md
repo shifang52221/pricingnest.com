@@ -4,7 +4,7 @@ description: "Structure compute, storage, bandwidth, and fixed overhead into a c
 updated: "2026-01-31"
 tags: ["cloud-costs", "unit-economics"]
 tools: ["monthly-cloud-cost-estimator", "bandwidth-cost-calculator", "storage-cost-calculator", "compute-cost-estimator"]
-glossary: ["fixed-cost", "variable-cost", "cogs", "gross-margin"]
+glossary: ["unit-cost","cogs","gross-margin"]
 ---
 
 ## Quick checklist
@@ -45,7 +45,7 @@ glossary: ["fixed-cost", "variable-cost", "cogs", "gross-margin"]
 - [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/)
 
 ## Related glossary terms
-- [Fixed Cost](/glossary/fixed-cost/)
-- [Variable Cost](/glossary/variable-cost/)
+- [Fixed Cost](/glossary/unit-cost/)
+- [Variable Cost](/glossary/unit-cost/)
 - [COGS](/glossary/cogs/)
 - [Gross Margin](/glossary/gross-margin/)

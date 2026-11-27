@@ -3,7 +3,8 @@ title: "On-call"
 description: "Operational coverage for incidents; a key driver of support cost and SLA pricing."
 updated: "2026-01-30"
 category: "unit-economics"
-glossary: ["support-costs","platform-fee","add-on","variable-cost"]
+glossary: ["support-costs","add-on","unit-cost"]
+guides: ["platform-fee-strategy"]
 ---
 ## Definition
 On-call is the rotating coverage used to respond to incidents outside normal business hours.
@@ -26,6 +27,6 @@ Calculate cost per incident and total on-call hours by tier to avoid subsidizing
 - Offer downgrade paths when 24/7 coverage is no longer needed.
 ## Related glossary terms
 - [Support Costs](/glossary/support-costs/)
-- [Platform Fee](/glossary/platform-fee/)
+- [Platform Fee](/guides/platform-fee-strategy/)
 - [Add-on](/glossary/add-on/)
-- [Variable Cost](/glossary/variable-cost/)
+- [Variable Cost](/glossary/unit-cost/)

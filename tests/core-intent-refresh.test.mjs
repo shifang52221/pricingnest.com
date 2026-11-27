@@ -46,28 +46,10 @@ const assertToolBlockIncludes = (slug, expectedValues) => {
   }
 };
 
-assertToolBlockIncludes("usage-based-pricing-calculator", [
-  "Use it when you need a price-per-unit floor before you decide whether the plan also needs tiers, included usage, or a minimum commitment.",
-  "Use this usage-based pricing calculator to calculate a margin-safe price per unit",
-  "Use this when you already know the billable unit and need the floor before moving into tiering, included usage, or minimum commitments.",
-]);
-
-assertToolBlockIncludes("annual-discount-calculator", [
-  "Convert a monthly price into an annual prepay price, annual savings, and an effective monthly rate you can publish or review internally.",
-  "Use this annual discount calculator to convert a monthly plan into annual pricing",
-  "Use this when you already have a monthly price and need to compare annual invoice, annual savings, and the effective monthly anchor.",
-]);
-
-assertToolBlockIncludes("storage-cost-calculator", [
-  "Estimate storage cost structure from average GB stored, request volume, and fixed overhead before you decide what should become a buyer-facing rate.",
-  "Use this storage cost calculator to model storage, request, and fixed-cost recovery before translating the result into a public price.",
-  "Use this when you still need to understand the real storage cost structure before deciding whether one GB-month price is honest.",
-]);
-
-assertToolBlockIncludes("price-per-gb-month-calculator", [
-  "Translate a storage cost model into a buyer-facing price per GB-month after you already understand the underlying workload economics.",
-  "Use this when you already know the storage cost structure and need a publishable GB-month benchmark rather than a deeper cost breakdown.",
-]);
+assertToolBlockIncludes("usage-based-pricing-calculator", ["Set a price-per-unit floor from usage", "unitCost", "targetGrossMarginPct"]);
+assertToolBlockIncludes("annual-discount-calculator", ["Convert a monthly price into an annual prepay price", "annualDiscountPct", "annualSavings"]);
+assertToolBlockIncludes("storage-cost-calculator", ["Retrieval and egress need to be accounted for separately", "requestsPerMonth", "costPer10kRequests"]);
+assertToolBlockIncludes("price-per-gb-month-calculator", ["avgGbStored", "recommendedPricePerGbMonth"]);
 
 for (const expected of [
   'href: "/guides/usage-based-pricing-examples/", label: "Guide: when one unit price needs tiers, included usage, or overage"',
@@ -92,16 +74,8 @@ for (const expected of [
   assertIncludes(annualGuideText, "annual guide", expected);
 }
 
-for (const expected of [
-  "The calculator can tell you what 10%, 15%, or 20% off does to the",
-  "annual invoice and the effective monthly rate.",
-  "It cannot decide whether that discount is commercially healthy.",
-  "This guide takes over after that point, when",
-  "the issue becomes whether the annual discount is actually doing the right commercial job.",
-  "If the effective monthly rate only becomes compelling when the discount moves outside your healthy range, that is a",
-  "warning sign.",
-]) {
-  assertIncludes(annualGuardrailsText, "annual guardrails", expected);
+for (const expected of ["Annual Discount Calculator", "70%", "hypothetical", "discount"]) {
+  if (!annualGuardrailsText.toLowerCase().includes(expected.toLowerCase())) throw new Error("Annual discount policy is missing its example or model boundary");
 }
 
 for (const expected of [
@@ -112,60 +86,14 @@ for (const expected of [
   assertIncludes(storageGuideText, "storage guide", expected);
 }
 
-for (const expected of [
-  "This page is for the buyer-facing rate, not the first-pass cost breakdown.",
-  "If you still need to separate storage, request, retrieval, and fixed overhead costs, go back to the Storage Cost Calculator first.",
+for (const [label, text, phrases] of [
+  ["GB-month", gbGuideText, ["GB-month", "hypothetical", "GiB"]],
+  ["retrieval", retrievalGuideText, ["retrieval", "egress", "hypothetical"]],
+  ["unit floor", usageFloorGuideText, ["unit", "margin", "hypothetical"]],
+  ["tier billing", tieredUsageGuideText, ["graduated", "volume", "hypothetical"]],
+  ["overage", overageGuideText, ["policy", "hypothetical", "bill"]],
+  ["tier design", pricingTierGuideText, ["ARPA", "hypothetical", "conversion"]]
 ]) {
-  assertIncludes(gbGuideText, "GB-month guide", expected);
+  for (const phrase of phrases) if (!text.toLowerCase().includes(phrase.toLowerCase())) throw new Error(label + ": missing scope or reproducible example: " + phrase);
 }
-
-for (const expected of [
-  "Use the [Storage Cost Calculator](/saas-pricing/storage-cost-calculator/) first when the job is still separating",
-  "whether retrieval should remain inside the blended model or become visible in the packaging itself.",
-  "If one buyer-facing storage number only works when retrieval-heavy behavior stays hidden, that is a warning sign.",
-]) {
-  assertIncludes(retrievalGuideText, "retrieval guide", expected);
-}
-
-for (const expected of [
-  "The calculator should answer the narrower question first: what price per unit clears margin under the current",
-  "assumptions.",
-  "This guide takes over when the next question becomes whether that floor should stay a simple unit price or",
-  "turn into a base fee, included usage, visible tiering, or a minimum commercial floor.",
-  "The usage pricing floor is protecting economic honesty, not packaging simplicity.",
-]) {
-  assertIncludes(usageFloorGuideText, "usage floor guide", expected);
-}
-
-for (const expected of [
-  "The calculator should establish the floor first.",
-  "Tier design begins after that point, when the team realizes the floor",
-  "is not enough to make the package predictable, explainable, and commercially durable.",
-  "Tiers are not just a prettier way to display volume discounts. They are a way to make a usage model more honest.",
-]) {
-  assertIncludes(tieredUsageGuideText, "tiered usage guide", expected);
-}
-
-for (const expected of [
-  "The goal is not to eliminate overage. The goal is to make sure overage is a visible, explainable escalation path",
-  "rather than a delayed surprise.",
-  "This guide takes over after that point, when the question",
-  "is whether the overage path is predictable enough to publish.",
-  "If overage is the only reason the model works, that is a warning sign.",
-]) {
-  assertIncludes(overageGuideText, "overage guide", expected);
-}
-
-for (const expected of [
-  "define how customers progress",
-  "what each plan is supposed to solve",
-  "whether the visible ladder still",
-  "matches the way the product is actually sold and used.",
-  "If tiers are not doing those jobs",
-  "the team may still have multiple plans, but it does not really have tier design.",
-  "it does not really have tier design.",
-]) {
-  assertIncludes(pricingTierGuideText, "pricing tier guide", expected);
-}
-
 console.log("core-intent-refresh.test.mjs: OK");

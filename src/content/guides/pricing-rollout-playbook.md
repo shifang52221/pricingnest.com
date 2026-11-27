@@ -4,7 +4,7 @@ description: "Roll out pricing changes with clear sequencing and churn risk cont
 updated: "2026-01-31"
 tags: ["pricing", "experiments"]
 tools: ["pricing-increase-impact-calculator", "churn-impact-calculator", "mrr-calculator"]
-glossary: ["price-increase", "grandfathering", "churn", "downgrade"]
+glossary: ["price-increase","grandfathering","churn","downgrade"]
 ---
 
 ## Quick checklist

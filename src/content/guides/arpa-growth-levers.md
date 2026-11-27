@@ -4,7 +4,8 @@ description: "Identify which levers move ARPA most and how to quantify their imp
 updated: "2026-01-31"
 tags: ["pricing", "metrics"]
 tools: ["pricing-increase-impact-calculator", "mrr-calculator", "ltv-calculator"]
-glossary: ["arpa", "price-increase", "upsell", "expansion-revenue"]
+glossary: ["arpa","upsell","expansion-revenue"]
+guides: ["pricing-experiments-playbook"]
 ---
 
 ## Quick checklist
@@ -39,6 +40,6 @@ glossary: ["arpa", "price-increase", "upsell", "expansion-revenue"]
 
 ## Related glossary terms
 - [ARPA](/glossary/arpa/)
-- [Price Increase](/glossary/price-increase/)
+- [Price Increase](/guides/pricing-experiments-playbook/)
 - [Upsell](/glossary/upsell/)
 - [Expansion Revenue](/glossary/expansion-revenue/)

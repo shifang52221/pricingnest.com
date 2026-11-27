@@ -27,9 +27,9 @@ const assertExcludes = (text, label, unexpected) => {
 
 assertExcludes(indexPageText, "homepage", "SEO and tier-1 traffic");
 assertExcludes(indexPageText, "homepage", "SEO-friendly toolkit structure");
-assertIncludes(indexPageText, "homepage", "Transparent formulas");
-assertIncludes(indexPageText, "homepage", "Read the methodology");
-assertIncludes(indexPageText, "homepage", "Trust and methodology");
+assertIncludes(indexPageText, "homepage", "compute(");
+assertIncludes(indexPageText, "homepage", "Illustrative example");
+assertIncludes(indexPageText, "homepage", "Inspect the inputs, follow the formulas");
 assertIncludes(indexPageText, "homepage", "/methodology/");
 
 assertExcludes(baseLayoutText, "base layout", "SEO-friendly, high-intent queries");

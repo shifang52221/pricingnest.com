@@ -4,7 +4,7 @@ description: "Explain usage caps clearly to prevent bill shock and confusion."
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "communication"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator"]
-glossary: ["usage-cap", "bill-shock", "fair-use", "included-usage"]
+glossary: ["usage-cap","bill-shock","fair-use","included-usage"]
 ---
 
 ## Quick checklist

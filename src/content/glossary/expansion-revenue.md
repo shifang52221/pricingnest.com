@@ -3,8 +3,8 @@ title: "Expansion Revenue"
 description: "Revenue gained from existing customers via upsells, usage growth, or add-ons."
 updated: "2026-01-30"
 category: "metrics"
-guides: ["expansion-revenue-modeling", "net-new-mrr-bridge", "arpa-growth-levers", "seat-expansion-modeling", "mrr-expansion-tracking"]
-glossary: ["nrr","arpa"]
+guides: ["expansion-revenue-modeling","grr-vs-nrr","arpa-growth-levers","seat-expansion-modeling"]
+glossary: ["arpa"]
 ---
 
 ## Definition
@@ -32,5 +32,5 @@ Track expansion by cohort and plan to see which segments expand reliably.
 
 
 ## Related glossary terms
-- [Nrr](/glossary/nrr/)
+- [Nrr](/guides/grr-vs-nrr/)
 - [Arpa](/glossary/arpa/)

@@ -23,7 +23,7 @@ const assert = (condition, message) => {
 };
 
 const followUpSectionMatch = pageHtml.match(
-  /Curated follow-up resources<\/div>\s*<ul class="list">([\s\S]*?)<\/ul>\s*<p class="muted"/
+  /<aside class="reading-aside">([\s\S]*?)<\/aside>/
 );
 
 assert(

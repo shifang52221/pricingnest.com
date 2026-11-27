@@ -4,7 +4,7 @@ description: "Communicate price changes without spiking churn."
 updated: "2026-01-31"
 tags: ["pricing-experiments", "communication"]
 tools: ["pricing-increase-impact-calculator", "churn-impact-calculator"]
-glossary: ["price-increase", "churn", "grandfathering", "billing-cycle"]
+glossary: ["price-increase","churn","grandfathering","billing-cycle"]
 ---
 
 ## Quick checklist

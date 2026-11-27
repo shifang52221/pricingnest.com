@@ -4,7 +4,7 @@ description: "Design usage alerts that reduce bill shock and drive upgrades."
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "billing"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator"]
-glossary: ["usage-cap", "overage", "bill-shock", "included-usage"]
+glossary: ["usage-cap","overage","bill-shock","included-usage"]
 ---
 
 ## Quick checklist

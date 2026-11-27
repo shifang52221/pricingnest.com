@@ -1,46 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
-<BaseLayout title="Cookie Policy | SaaS Pricing Toolkit" description="Cookie policy and consent preferences for this website.">
-  <section class="hero">
-    <h1>Cookie Policy</h1>
-    <p>
-      This site uses cookies (and similar storage) for analytics and advertising. Calculator inputs are processed in your
-      browser and are not intentionally collected by this site.
-    </p>
-  </section>
-
-  <div class="grid">
-    <section class="card col8">
-      <h2>What we use cookies for</h2>
-      <ul class="list">
-        <li>Analytics: understand aggregated usage and improve the toolkit.</li>
-        <li>Advertising: serve ads and measure performance.</li>
-        <li>Consent state: remember whether you accepted or rejected cookies.</li>
-      </ul>
-
-      <h2 style="margin-top: 1.25rem;">Your choices</h2>
-      <p class="muted">
-        You can accept or reject cookies via the banner. To change your choice later, use the "Cookie settings" link in
-        the footer.
-      </p>
-      <p class="muted">
-        Your preference is stored locally in your browser (key: <code>cookie_consent</code>). If you reject cookies, we do
-        not grant analytics/ad storage (Google Consent Mode stays denied).
-      </p>
-
-      <h2 style="margin-top: 1.25rem;">Third parties</h2>
-      <p class="muted">
-        Google may set or read cookies or similar storage for advertising and analytics purposes when you allow it. We do
-        not use cookies to process calculator inputs or to create accounts.
-      </p>
-    </section>
-    <aside class="card col4">
-      <h2>Note</h2>
-      <p class="muted">
-        If you target jurisdictions that require a certified consent management platform (CMP), integrate one before
-        scaling traffic.
-      </p>
-    </aside>
-  </div>
+<BaseLayout title="Cookie and Browser Storage Policy | PricingNest" description="Choose optional analytics and understand cookie preferences, saved calculator baselines and shared scenario links.">
+  <div class="policy-page"><header class="page-intro compact-intro"><h1>Cookies and browser storage</h1><p>What is remembered in your browser, and how to change it.</p><p class="editorial-note">Updated November 21, 2026</p></header>
+  <article class="prose"><h2>Your choice</h2><p>Accept enables this site’s Google Analytics loader. Reject, or no choice, keeps that loader off. The choice does not grant advertising consent. You can keep using calculators with either choice.</p><p><a class="btn" href="/cookie-policy/" data-cookie-open>Open Cookie settings</a></p>
+    <h2>What is stored</h2><table><thead><tr><th>Purpose</th><th>Storage</th><th>How to remove it</th></tr></thead><tbody><tr><td>Remember your analytics choice</td><td>Local storage: cookie_consent</td><td>Change it in Cookie settings, or clear site data</td></tr><tr><td>Save a calculator comparison baseline</td><td>Local storage with a pn_compare_ prefix, containing that tool’s input values</td><td>Use Clear in the comparison panel, or clear site data</td></tr><tr><td>Optional Google Analytics</td><td>Google Analytics may set _ga and related first-party cookies after acceptance</td><td>Reject in Cookie settings and clear site data; provider-held records require separate handling</td></tr></tbody></table>
+    <p>Local storage is not sent as a cookie header. It still remembers information on your device. A saved baseline stays until replaced or cleared; it is not synchronized to an account.</p>
+    <h2>Changing or withdrawing your choice</h2><p>The footer contains a Cookie settings link on every page. Rejecting reloads the page without the GA4 loader and attempts to expire accessible analytics cookies. Browser settings can remove remaining site data. This does not reverse prior transfers or remove downloaded CSV files.</p>
+    <h2>Shared links and hosting</h2><p>Scenario links put inputs in URL parameters; they are not private storage. URLs may be recorded by browsers, hosting and recipients. Cloudflare delivery, security and any host-injected Web Analytics operate separately from this banner. See the <a href="/privacy-policy/">Privacy Policy</a> for the data flows.</p>
+    <h2>Advertising</h2><p>There are no active AdSense ad units in this version. An advertising rollout requires its own appropriate disclosures and consent integration; this analytics choice is not an advertising CMP.</p>
+    <h2>If browser storage is unavailable</h2><p>Calculations still work, but the site may be unable to remember your choice or a comparison baseline. You may see the banner again after reloading. Copy a non-confidential scenario link or download a CSV if you need to keep a result.</p>
+  </article></div>
 </BaseLayout>

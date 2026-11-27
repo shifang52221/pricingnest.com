@@ -4,7 +4,7 @@ description: "How to think about CAC payback targets by channel and growth stage
 updated: "2026-01-29"
 tags: ["saas-metrics"]
 tools: ["cac-payback-period-calculator","break-even-cac-calculator"]
-glossary: ["cac","cac-payback","gross-margin"]
+glossary: ["cac", "cac-payback", "gross-margin"]
 ---
 
 ## Quick checklist

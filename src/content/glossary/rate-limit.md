@@ -1,14 +1,14 @@
 ---
 title: "Rate Limit"
 description: "A throughput cap that becomes part of pricing packaging when buyer expectation, fairness, and the upgrade path depend on it."
-updated: "2026-04-23"
+updated: "2026-11-23"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-04-23"
+reviewed: "2026-11-23"
 category: "api"
-guides: ["api-cost-estimation", "api-pricing-model"]
+guides: ["api-cost-estimation","api-pricing-model"]
 tools: ["api-pricing-calculator"]
-glossary: ["api-call", "overage", "gross-margin"]
+glossary: ["api-call","overage","gross-margin"]
 sources:
   - kind: "internal-input"
     label: "Buyer-visible throughput and escalation-path review"
@@ -20,7 +20,7 @@ sources:
   - kind: "supporting-page"
     label: "API Pricing Calculator"
     href: "/saas-pricing/api-pricing-calculator/"
-    note: "Compare normal and burst traffic so the fairness rule and upgrade path remain commercially honest."
+    note: "Calculate target-margin prices from externally measured monthly call volumes and costs. It does not simulate burst throughput, throttling, fairness, or upgrades."
   - kind: "supporting-page"
     label: "API Pricing Model"
     href: "/guides/api-pricing-model/"
@@ -30,6 +30,10 @@ sources:
     href: "/glossary/api-call/"
     note: "Keep the throughput cap separate from the billable event so buyers understand both how usage is counted and how the plan behaves."
 ---
+
+## Boundary example
+
+This hypothetical API enforces a fixed-window limit of 100 accepted requests per API key per minute, with no queue or burst allowance. A key sends 120 requests in one window: 100 are accepted and 20 receive HTTP 429. Under an explicit policy, rejected requests are not billed. If all 20 retries succeed in the next window, total billable calls are 120. At $2 per 1,000 calls, charge is $0.24, not $0.28. Paying an overage fee does not override the limit. Two accounts can have the same monthly call count while producing different bursts; the API Pricing Calculator returns identical results at identical monthly volume and cost inputs because it has no rate-window model.
 
 ## Definition
 
@@ -87,12 +91,22 @@ setting. It is part of the commercial offer.
 
 ## How to use it with PricingNest tools
 
+### Burst traffic and throttling concern a different clock from monthly billing
+
+Burst traffic is demand concentrated within a short measured interval. State the sampling interval, key/account scope,
+algorithm, concurrency and queue policy; a monthly call total cannot reveal a peak. A percentile of per-second rates
+and a percentile of monthly account volumes have different populations and units. Throttling means delaying or
+rejecting work under a defined rule, not silently changing the billed tariff. Document rejection, retry and queue
+behavior, and test window boundaries and in-flight work with the actual service.
+
+Two hypothetical clients each send 6,000 requests monthly. One sends 100 in each of 60 fixed minute windows; another
+sends all 6,000 in one such window. Under a 100-accepted-requests/minute rule with no queue, the first can have all
+6,000 accepted while the second has 100 accepted and 5,900 rejected in that window. Costs of rejected attempts and
+later retries still need measurement. A higher plan or paid overage does not automatically waive the limit or establish
+capacity. Compare actual service metrics, costs and customer requirements before changing a limit or price.
+
 Use [API Cost Estimation](/guides/api-cost-estimation/) to see whether burst
-traffic and endpoint mix are exposing a packaging problem. Then run the
-[API Pricing Calculator](/saas-pricing/api-pricing-calculator/) with normal and
-burst-heavy scenarios. If economics or service posture shift sharply near the
-cap, the problem is not only whether the limit is high enough. The problem is
-whether the published package needs a clearer fairness rule.
+traffic and endpoint mix are exposing a packaging problem. Measure burst capacity, latency, and throttling outside the API Pricing Calculator. It only uses monthly call volume, cost per 1,000 calls, fixed cost, and target margin. Define the limit's window, scope, burst allowance, and rejected or queued behavior separately; use measured cost changes as new calculator inputs.
 
 Next, review [API Pricing Model](/guides/api-pricing-model/). The key question
 is whether one public API rate still works honestly once throughput posture is
@@ -124,7 +138,7 @@ to trust a boundary they cannot actually see.
 
 Suppose an API plan is priced per 1,000 calls and works well for normal
 application traffic. At first, the default cap is only a rare operational
-safeguard, so it can stay mostly internal. Later, customers begin running sync
+safeguard, but its enforced value and over-limit behavior still need integration documentation, even if they are not prominent on the pricing page. Later, customers begin running sync
 jobs that create predictable burst traffic during business hours. Now the cap
 changes buyer expectation, fairness, and who needs a larger package. At that
 point the rate limit is no longer just an engineering detail. It has become a

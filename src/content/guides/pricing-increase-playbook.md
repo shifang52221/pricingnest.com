@@ -4,7 +4,8 @@ description: "How to model a price increase, estimate break-even churn, and roll
 updated: "2026-01-29"
 tags: ["pricing-experiments"]
 tools: ["pricing-increase-impact-calculator","churn-impact-calculator"]
-glossary: ["churn","mrr"]
+glossary: ["churn"]
+guides: ["grr-vs-nrr"]
 ---
 
 ## Quick checklist
@@ -45,4 +46,4 @@ glossary: ["churn","mrr"]
 
 ## Related glossary terms
 - [Churn](/glossary/churn/)
-- [Mrr](/glossary/mrr/)
+- [Mrr](/guides/grr-vs-nrr/)

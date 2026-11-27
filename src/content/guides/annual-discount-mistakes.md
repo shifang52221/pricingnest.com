@@ -4,7 +4,7 @@ description: "Common mistakes with annual discounts and how to sanity-check them
 updated: "2026-01-29"
 tags: ["annual-pricing"]
 tools: ["annual-discount-calculator","churn-impact-calculator"]
-glossary: ["annual-prepay-discount","churn","mrr"]
+glossary: ["annual-prepay-discount", "churn", "mrr"]
 ---
 
 ## Quick checklist

@@ -4,7 +4,8 @@ description: "Choose plan names that anchor value and reduce plan confusion."
 updated: "2026-01-31"
 tags: ["tiers", "packaging"]
 tools: ["pricing-tier-optimizer"]
-glossary: ["tiers", "packaging", "value-metric"]
+glossary: ["packaging","value-metric"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -35,6 +36,6 @@ glossary: ["tiers", "packaging", "value-metric"]
 - [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/)
 
 ## Related glossary terms
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Packaging](/glossary/packaging/)
 - [Value Metric](/glossary/value-metric/)

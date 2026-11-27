@@ -4,7 +4,7 @@ description: "Model how seat growth affects revenue and pricing decisions in sea
 updated: "2026-01-31"
 tags: ["pricing", "metrics"]
 tools: ["seat-vs-usage-pricing-comparison", "mrr-calculator", "pricing-increase-impact-calculator"]
-glossary: ["per-seat", "arpa-per-seat", "expansion-revenue", "seat-based-pricing"]
+glossary: ["seat-based-pricing","arpa-per-seat","expansion-revenue"]
 ---
 
 ## Quick checklist
@@ -37,7 +37,7 @@ glossary: ["per-seat", "arpa-per-seat", "expansion-revenue", "seat-based-pricing
 - [Pricing Increase Impact Calculator](/saas-pricing/pricing-increase-impact-calculator/)
 
 ## Related glossary terms
-- [Per Seat](/glossary/per-seat/)
+- [Per Seat](/glossary/seat-based-pricing/)
 - [ARPA per Seat](/glossary/arpa-per-seat/)
 - [Expansion Revenue](/glossary/expansion-revenue/)
 - [Seat-Based Pricing](/glossary/seat-based-pricing/)

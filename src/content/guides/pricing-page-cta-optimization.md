@@ -4,7 +4,8 @@ description: "Structure primary and secondary CTAs without confusing buyers."
 updated: "2026-01-31"
 tags: ["pricing-page", "conversion"]
 tools: ["pricing-tier-optimizer"]
-glossary: ["pricing-page", "tiers", "value-metric"]
+glossary: ["pricing-page","value-metric"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -36,5 +37,5 @@ glossary: ["pricing-page", "tiers", "value-metric"]
 
 ## Related glossary terms
 - [Pricing Page](/glossary/pricing-page/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Value Metric](/glossary/value-metric/)

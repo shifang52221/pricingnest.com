@@ -4,7 +4,7 @@ description: "Bridge beginning MRR to ending MRR by isolating churn, downgrades,
 updated: "2026-01-31"
 tags: ["metrics", "retention"]
 tools: ["mrr-calculator", "churn-impact-calculator", "pricing-increase-impact-calculator"]
-glossary: ["net-new-mrr", "mrr", "expansion-revenue", "downgrade", "churn"]
+glossary: ["net-new-mrr","mrr","expansion-revenue","downgrade","churn"]
 ---
 
 ## Quick checklist

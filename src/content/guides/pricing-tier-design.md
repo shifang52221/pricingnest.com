@@ -1,13 +1,13 @@
 ---
 title: "Pricing Tier Design Guide"
 description: "Design pricing tiers that create a believable customer progression, protect margin, and avoid using too many plans to hide weak packaging decisions."
-updated: "2026-07-04"
+updated: "2026-11-23"
 author: "PricingNest Editorial Team"
 reviewedBy: "PricingNest Editorial Team"
-reviewed: "2026-07-04"
+reviewed: "2026-11-23"
 tags: ["pricing", "packaging"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator", "pricing-increase-impact-calculator"]
-glossary: ["pricing-metric", "packaging", "value-metric", "arpa"]
+glossary: ["pricing-metric","packaging","value-metric","arpa"]
 sources:
   - kind: "internal-input"
     label: "Tier progression and plan-mix review"
@@ -15,7 +15,7 @@ sources:
   - kind: "supporting-page"
     label: "Pricing Tier Optimizer"
     href: "/saas-pricing/pricing-tier-optimizer/"
-    note: "Use it to test how target mix, price spacing, and plan progression interact before changing the visible tier ladder."
+    note: "Back-solve prices from target ARPA, normalized assumed shares and price multipliers. It does not predict mix or evaluate costs, entitlements, upgrades or conversion."
   - kind: "supporting-page"
     label: "Usage-Based Pricing Calculator"
     href: "/saas-pricing/usage-based-pricing-calculator/"
@@ -40,23 +40,31 @@ The question is not only whether each price point supports ARPA. The question is
 real customer stages strongly enough that buyers can understand why one tier exists, why the next one costs more, and
 when they should move.
 
-## How this guide fits into the cluster
+## Choose the task before changing the plans
 
-This page is the hub for one specific retained topic cluster: tier structure. It should be the first page a reader uses
-when the problem is "our plans do not feel clean, believable, or easy to progress through." From here, the surrounding
-pages should answer narrower follow-up questions:
+Start with the unresolved decision. Tier design defines each plan's customer, entitlements, cost boundary and upgrade
+event. It depends on a usable billable unit and an explicit customer-value anchor.
 
-- use [Value Metric Selection](/guides/value-metric-selection/) when the tiers feel unstable because the underlying
-  customer-value anchor is still unclear
-- use [Pricing Metric Validation](/guides/pricing-metric-validation/) when the candidate billable unit sounds plausible
-  but may not be strong enough to publish operationally
-- use [Usage Tier Breakpoints](/guides/usage-tier-breakpoints/) when the structure is mostly right but the visible
-  thresholds, included usage, or overage transitions still feel weak
+- Use [Value Metric Selection](/guides/value-metric-selection/) to choose the customer outcome and value anchor.
+- Use [Pricing Metric Validation](/guides/pricing-metric-validation/) to verify that the candidate unit can be estimated,
+  metered and invoiced consistently.
+- Use [Usage Tier Breakpoints](/guides/usage-tier-breakpoints/) to set numerical limits and overage transitions for a
+  selected usage structure.
 
-That role split matters because many pricing sites become template-like by publishing several pages about tiers,
-metrics, and packaging without making it clear which page solves which exact problem.
+Once those inputs are clear, draft a plan matrix before setting prices. This gives reviewers something concrete to
+compare with account behavior and delivery costs.
 
 ## What pricing tiers are actually supposed to do
+
+### A plan tier is not a graduated rate band
+
+A plan tier bundles entitlements, limits or service terms for a customer task. A graduated usage band changes the
+marginal rate within an invoice. A plan can contain several bands; entering a later band does not necessarily upgrade
+the plan. Define each plan's role, feature gates, included usage and approved migration event before choosing labels.
+
+Use observed usage and buyer tasks when testing boundaries, not a rule that every P50 or P90 point needs its own plan.
+Review upgrades, downgrades and retention by plan with matching cost evidence. More plans, quarterly changes or a high
+assumed ARPA do not independently establish better packaging or conversion.
 
 Good pricing tiers do more than segment revenue. They organize the commercial story of the product.
 
@@ -80,12 +88,23 @@ Before you redesign a tier ladder, confirm:
 - **Support and cost differences.** A higher tier should correspond to a meaningful change in delivery burden, value, or both.
 - **Upgrade logic.** A buyer should be able to tell what event, need, or usage shape makes the next tier relevant.
 
-Use the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) first when the immediate question is price
-spacing and mix. Use this guide after that point, when the bigger issue is whether the plans themselves are describing
-the business honestly enough to stay understandable and defensible.
+Use the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) after specifying assumed shares, relative price
+multipliers and target ARPA. Review the customer stages and entitlement boundaries separately before adopting its prices.
 
-If those inputs still feel unresolved, that usually means the cluster problem sits one layer deeper than tier naming.
-Weak plan structure is often a symptom of weak metric choice or weak validation, not only weak ladder spacing.
+## Hypothetical plan responsibility matrix
+
+The following is a draft for review, not evidence of buyer demand. Costs are illustrative monthly delivery-cost ceilings
+at the stated included usage; they are separate assumptions outside the optimizer. Validate them with account records.
+
+| Plan | Target customer | Included entitlement | Excluded entitlement | Assumed delivery-cost ceiling | Explicit upgrade event |
+| --- | --- | --- | --- | --- | --- |
+| Basic | One small team | 1 workspace, 1,000 successful jobs/month, self-serve support | Shared governance, SSO, dedicated support | $15/account/month | A second workspace or shared approval workflow is needed |
+| Pro | Several collaborating teams | 5 workspaces, 5,000 jobs/month, shared approvals, standard support | SSO, contractual SLA | $35/account/month | More than 5 workspaces, SSO or a contractual SLA is needed |
+| Enterprise | Governed organization | 20 workspaces, 20,000 jobs/month, SSO and a specified SLA | Unlimited usage, custom services outside the agreement | $90/account/month | Scope exceeds the agreed allowance or service commitment; review a new agreement |
+
+For each boundary, state whether excess usage triggers overage, a block or an upgrade offer and when the change takes
+effect. Notify buyers before applying a change. Inspect accounts near each threshold and ask buyers to choose a plan
+from the matrix without coaching. Review any unexpected choices before adjusting prices or limits.
 
 ## Where pricing tier design usually fails
 
@@ -127,9 +146,9 @@ inconsistent sales motions. In those cases the page becomes more segmented, but 
 This is the key test: if the customer can only understand the real package after custom explanation, the tier ladder is
 still carrying too much unresolved structure.
 
-## What to check before you move to sub-pages
+## Resolve the remaining design blocker
 
-Before leaving this hub page, decide which of these is the real blocker:
+Review the draft matrix and choose the next action:
 
 - **The plans feel arbitrary.** Go to [Value Metric Selection](/guides/value-metric-selection/) because the customer
   outcome and billable anchor are probably still too weak.
@@ -138,26 +157,67 @@ Before leaving this hub page, decide which of these is the real blocker:
 - **The structure is directionally right, but the thresholds and upgrade path still feel off.** Go to
   [Usage Tier Breakpoints](/guides/usage-tier-breakpoints/).
 
-This is the internal-linking logic the cluster should teach: do not keep redesigning tiers when the deeper problem sits
-in metric choice, metric validity, or threshold design.
+Record the unresolved question, evidence needed and responsible owner. Finalize the affected matrix row only after the
+value anchor, meter definition or threshold has been checked.
 
 ## How to interpret the calculator outputs
 
-Treat the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) as a structure-checking tool, not just a
-pricing table generator.
+The [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) solves a price ladder algebraically. Let sB, sP
+and sE be the supplied plan shares normalized to sum to 1, and mP and mE be price multipliers relative to Basic:
 
-- Use it to test whether the planned mix still makes sense after plan spacing changes.
-- Check whether the entry tier is viable without becoming a decoy.
-- Review whether the middle tier has a real upgrade story or is simply absorbing every unresolved packaging compromise.
-- Return to the [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) if the tier ladder only
-  works because the underlying unit economics floor is still unstable.
+- Basic price = target ARPA / (sB + sP × mP + sE × mE).
+- Pro price = Basic price × mP; Enterprise price = Basic price × mE.
+- Implied ARPA = sB × Basic price + sP × Pro price + sE × Enterprise price.
 
-If the optimizer says the prices work but the plans still feel arbitrary, trust the packaging problem. A mathematically
-coherent ladder can still be a weak buyer-facing offer.
+Shares are assumptions, not predicted conversions. Outputs do not optimize market prices or test entry-plan viability,
+entitlements, costs or upgrade behavior. Review those using cost records, buyer interviews and observed plan choices.
+The [Usage-Based Pricing Calculator](/saas-pricing/usage-based-pricing-calculator/) can derive a separate cost-based unit
+floor from supplied costs and volume, but does not evaluate the complete package.
+
+## Hypothetical price ladder and fixed-price mix change
+
+Assume monthly target ARPA of $120, Basic/Pro/Enterprise shares of 60%/30%/10% and price multipliers of 1/2/4. The
+optimizer calculation has no delivery-cost or conversion assumptions.
+
+- Weighted denominator = 0.60 + 0.30 × 2 + 0.10 × 4 = 1.60.
+- Basic = $120 / 1.60 = $75; Pro = $75 × 2 = $150; Enterprise = $75 × 4 = $300.
+- Weighted ARPA = 0.60 × $75 + 0.30 × $150 + 0.10 × $300 = $120.
+
+Now hold those prices fixed and assume shares shift to 80%/15%/5%. Calculate outside the optimizer:
+ARPA = 0.80 × $75 + 0.15 × $150 + 0.05 × $300 = $97.50. Re-running the optimizer with the changed shares and a $120
+target would solve new prices to return to that target. It would not forecast revenue at the existing prices.
+
+This example establishes arithmetic consistency only. The plan matrix and cost ceilings above require their own
+validation; neither the target ARPA nor the solved ladder proves willingness to pay or a likely customer mix.
 
 ## Next steps
 
-- Re-run the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/) with the current plan mix and one cleaner alternative ladder.
+### Customer segments are evidence groups, not mandatory plan names
+
+Define segments using the task, usage, buying constraints, service obligations and measured cost that matter to the
+decision. A segment and a purchased plan are different fields; do not assume every small company belongs on one plan
+or every large company needs the same minimum. Compare eligible account populations, costs, uptake and contract scope
+before mapping segments into entitlements and quotes. There is no required two-to-three-segment scheme or rule that
+all growth must target a plan called Pro.
+
+Keep the billing metric consistent where it truly describes the same task, but investigate exceptions rather than
+forcing incompatible workloads under one unit. Record why a boundary differs and who maintains it. Price back-solving
+at assumed segment ARPA does not validate willingness to pay, conversion, service cost or the chosen segment labels.
+
+### Name and compare the entitlement matrix before changing prices
+
+For each candidate plan, record customer task, feature entitlement, included quantity, service obligation, cost driver
+and approved upgrade or downgrade event. Keep units and row meanings consistent, and show which limits really differ.
+There is no required three-to-five differentiator count or a rule that every customer should end up on Pro. Stalled
+upgrades do not alone establish a weak middle plan; inspect account fit, exposure, cost and customer evidence.
+
+Use a concise plan name with a one-line description that matches the entitlement, then test how buyers explain the
+difference. Internal jargon, competitor labels and implied promises need scrutiny, but no naming format guarantees
+understanding. Preserve stable plan IDs and publish an old-to-new name/entitlement mapping during a migration so a label
+change is not mistaken for changed contractual rights. The optimizer only back-solves prices from assumptions and
+does not validate names, matrix rows or the best number of plans.
+
+- Solve prices for explicit target ARPA, shares and multipliers in the [Pricing Tier Optimizer](/saas-pricing/pricing-tier-optimizer/); assess mix changes at existing prices separately.
 - Review [Value Metric Selection](/guides/value-metric-selection/) if the tiers still feel arbitrary because the underlying metric is weak.
 - Review [Pricing Metric Validation](/guides/pricing-metric-validation/) if the team already has a candidate unit but is still unsure it can survive buyer estimation, billing logic, and heavy-account behavior.
 - Review [Usage Tier Breakpoints](/guides/usage-tier-breakpoints/) if the main issue is where one plan should stop and the next commercial threshold should begin.

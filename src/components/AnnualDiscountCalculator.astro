@@ -1,0 +1,76 @@
+---
+import { compute } from "../scripts/calculators";
+const defaults = { monthlyPrice: "49", annualDiscountPct: "15", currency: "USD" };
+const example = compute("annual-discount-calculator", defaults);
+const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+const outputs = [
+  { name: "annualPrice", label: "Pay annually", value: example.annualPrice, note: "One payment for 12 months" },
+  { name: "effectiveMonthly", label: "Effective monthly price", value: example.effectiveMonthly, note: "Annual payment divided by 12" },
+  { name: "annualSavings", label: "You save per year", value: example.annualSavings, note: "Compared with 12 monthly payments" }
+];
+---
+<div class="annual-calculator" data-tool="annual-discount-calculator" data-annual-calculator>
+  <noscript><p class="form-error">JavaScript is needed to change the calculation. The default example and formulas below remain available.</p></noscript>
+  <header class="page-intro compact-intro">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/saas-pricing/">Calculators</a><span aria-hidden="true">/</span><span>Annual discount</span></nav>
+    <h1>Annual Discount Calculator</h1>
+    <p>Compare monthly payments with an annual plan. See the yearly total, effective monthly price, and savings.</p>
+  </header>
+
+  <section class="calculator-workspace" aria-label="Annual pricing comparison">
+    <div class="calculator-inputs">
+      <h2>Your plan</h2>
+      <form data-tool-form novalidate>
+        <div class="field"><label for="monthlyPrice">Monthly price</label><input id="monthlyPrice" name="monthlyPrice" type="number" min="0" step="any" value="49" required aria-describedby="monthly-help" /><p class="help" id="monthly-help">The regular price before an annual discount.</p></div>
+        <div class="field"><label for="annualDiscountPct">Annual discount (%)</label><input id="annualDiscountPct" name="annualDiscountPct" type="number" min="0" max="100" step="any" value="15" required aria-describedby="discount-help" /><p class="help" id="discount-help">A percentage off the total of 12 monthly payments.</p></div>
+        <div class="field annual-currency"><label for="currency">Currency</label><select id="currency" name="currency">{["USD", "GBP", "CAD", "AUD", "EUR"].map(currency => <option value={currency}>{currency}</option>)}</select></div>
+        <p class="form-error" data-annual-error role="alert" hidden></p>
+        <button type="reset" data-reset>Reset example</button>
+      </form>
+    </div>
+    <div class="calculator-results">
+      <p class="eyebrow">Your comparison</p>
+      <div class="monthly-total"><span>Pay monthly for a year</span><strong data-monthly-total>{money(588)}</strong></div>
+      <div class="annual-outputs" aria-live="polite" aria-atomic="true">
+        {outputs.map(output => <div class="annual-output" data-output={output.name}><span>{output.label}</span><strong data-output-value>{money(Number(output.value))}</strong><small>{output.note}</small></div>)}
+      </div>
+      <p class="result-context" data-annual-summary>Save 15% by paying once for the year.</p>
+      <div class="btn-row"><button type="button" class="primary" data-download-csv>Download CSV</button><button type="button" data-copy-link>Copy share link</button></div>
+      <label class="share-label" for="annual-share">Share this scenario</label>
+      <input id="annual-share" data-share-link readonly aria-describedby="share-note" />
+      <p class="help" id="share-note">The link includes your inputs. Only share figures you are comfortable making visible.</p>
+      <p class="help" data-action-status role="status"></p>
+    </div>
+  </section>
+
+  <section class="comparison-section" aria-labelledby="discount-comparison">
+    <div class="section-head"><div><p class="eyebrow">Compare options</p><h2 id="discount-comparison">What changes with a different discount?</h2></div></div>
+    <p>Each row uses your monthly price. Select a discount to use it in the calculator.</p>
+    <div class="data-table-wrap" tabindex="0" role="region" aria-label="Discount comparison table">
+      <table class="data-table"><thead><tr><th scope="col">Discount</th><th scope="col">Annual payment</th><th scope="col">Per month</th><th scope="col">Yearly savings</th></tr></thead><tbody data-annual-comparison>
+        {[10, 15, 20].map(discount => {const result = compute("annual-discount-calculator", {...defaults, annualDiscountPct: String(discount)}); return <tr><th scope="row"><button type="button" data-apply-discount={discount}>{discount}%</button></th><td>{money(Number(result.annualPrice))}</td><td>{money(Number(result.effectiveMonthly))}</td><td>{money(Number(result.annualSavings))}</td></tr>;})}
+      </tbody></table>
+    </div>
+  </section>
+
+  <div class="editorial-layout annual-explanation">
+    <article class="prose">
+      <h2>A worked example</h2>
+      <p>For a plan costing <strong>$49 per month</strong> with a <strong>15% annual discount</strong>, monthly billing costs $588 over a full year. The annual payment is $499.80, saving $88.20. Dividing that payment by 12 gives an effective monthly price of $41.65.</p>
+      <h2>How the calculation works</h2>
+      <ol><li>Monthly billing over a year = monthly price × 12.</li><li>Annual payment = monthly price × 12 × (1 − discount ÷ 100).</li><li>Effective monthly price = annual payment ÷ 12.</li><li>Yearly savings = monthly billing over a year − annual payment.</li></ol>
+      <h2>What does “two months free” mean?</h2>
+      <p>Paying for 10 months and receiving 12 is a discount of 2 ÷ 12, or approximately <strong>16.67%</strong>. It is not a 20% discount. At $49 per month, the annual payment would be $490.</p>
+      <h2>Before choosing an annual plan</h2>
+      <p>This comparison assumes the same plan and usage for 12 months. Check taxes, payment fees, usage charges, renewal prices, and cancellation terms separately. An annual payment can cost less over a full year while costing more than a few months of use.</p>
+      <p>The calculator does not predict churn, evaluate cash-flow returns, or decide what discount your business can afford. For those decisions, start with the <a href="/guides/annual-prepay-discount/">annual prepay guide</a> and your own cost and renewal data.</p>
+      <details class="faq-item"><summary>Can I use a 0% or 100% discount?</summary><p>Yes. At 0%, annual billing equals 12 monthly payments. At 100%, the annual payment is zero. Confirm that a free annual offer is intentional.</p></details>
+      <p class="editorial-note">Calculation and example updated November 21, 2026. Amounts are displayed with two decimal places; calculations retain their underlying precision. <a href="/methodology/">Methodology</a> · <a href="/contact/">Report a problem</a></p>
+    </article>
+    <aside class="reading-aside"><h2>Continue your pricing review</h2><a href="/guides/annual-prepay-discount/">When does annual prepay make sense?</a><a href="/guides/minimum-commitment-model/">How to set a minimum commitment</a><a href="/saas-pricing/pricing-increase-impact-calculator/">Model a price increase</a></aside>
+  </div>
+</div>
+<script>
+  import { setupAnnualCalculator } from "../scripts/annual-discount";
+  document.querySelectorAll<HTMLElement>("[data-annual-calculator]").forEach(setupAnnualCalculator);
+</script>

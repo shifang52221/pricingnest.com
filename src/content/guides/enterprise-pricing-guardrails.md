@@ -4,7 +4,8 @@ description: "Set enterprise pricing guardrails that protect margin and avoid cu
 updated: "2026-01-31"
 tags: ["pricing", "enterprise"]
 tools: ["pricing-tier-optimizer", "pricing-increase-impact-calculator", "cac-payback-period-calculator"]
-glossary: ["tiers", "platform-fee", "minimum-commitment", "contract-value"]
+glossary: ["minimum-commitment","contract-value"]
+guides: ["platform-fee-strategy","pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -37,7 +38,7 @@ glossary: ["tiers", "platform-fee", "minimum-commitment", "contract-value"]
 - [CAC Payback Period Calculator](/saas-pricing/cac-payback-period-calculator/)
 
 ## Related glossary terms
-- [Tiers](/glossary/tiers/)
-- [Platform Fee](/glossary/platform-fee/)
+- [Tiers](/guides/pricing-tier-design/)
+- [Platform Fee](/guides/platform-fee-strategy/)
 - [Minimum Commitment](/glossary/minimum-commitment/)
 - [Contract Value](/glossary/contract-value/)

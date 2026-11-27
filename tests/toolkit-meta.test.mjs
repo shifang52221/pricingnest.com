@@ -9,8 +9,8 @@ const pagePath = join(__dirname, "..", "src", "pages", "saas-pricing", "index.as
 const text = readFileSync(pagePath, "utf-8");
 
 const requiredSnippets = [
-  "title=\"SaaS Pricing Calculator Toolkit - Free Cost & Margin Calculators | PricingNest\"",
-  "description=\"Free SaaS pricing calculator toolkit with usage-based pricing, API pricing, storage and compute cost calculators, plus margin modeling.\""
+  "title=\"SaaS Pricing Calculators: Billing, Costs and Margins | PricingNest\"",
+  "description=\"Choose a calculator for annual discounts, usage pricing, infrastructure costs, revenue, retention, or acquisition economics. Use your own inputs and inspect the formulas.\""
 ];
 
 for (const snippet of requiredSnippets) {

@@ -4,7 +4,8 @@ description: "Align onboarding milestones with pricing prompts and upgrades."
 updated: "2026-01-31"
 tags: ["onboarding", "conversion"]
 tools: ["pricing-tier-optimizer", "usage-based-pricing-calculator"]
-glossary: ["activation", "time-to-value", "value-metric", "pricing-page"]
+glossary: ["activation","time-to-value","value-metric"]
+guides: ["pricing-page-trust-elements"]
 ---
 
 ## Quick checklist
@@ -39,4 +40,4 @@ glossary: ["activation", "time-to-value", "value-metric", "pricing-page"]
 - [Activation](/glossary/activation/)
 - [Time to Value](/glossary/time-to-value/)
 - [Value Metric](/glossary/value-metric/)
-- [Pricing Page](/glossary/pricing-page/)
+- [Pricing Page](/guides/pricing-page-trust-elements/)

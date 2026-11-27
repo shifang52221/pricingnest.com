@@ -4,7 +4,8 @@ description: "Definitions, formulas, and what to watch when you model pricing ch
 updated: "2026-01-29"
 tags: ["saas-metrics"]
 tools: ["mrr-calculator","arr-calculator","ltv-calculator","cac-payback-period-calculator","break-even-cac-calculator"]
-glossary: ["mrr","arr","ltv","cac","cac-payback","churn"]
+glossary: ["ltv","cac","cac-payback","churn"]
+guides: ["grr-vs-nrr"]
 ---
 
 ## Quick checklist
@@ -43,8 +44,8 @@ glossary: ["mrr","arr","ltv","cac","cac-payback","churn"]
 
 
 ## Related glossary terms
-- [Mrr](/glossary/mrr/)
-- [Arr](/glossary/arr/)
+- [Mrr](/guides/grr-vs-nrr/)
+- [Arr](/guides/grr-vs-nrr/)
 - [Ltv](/glossary/ltv/)
 - [Cac](/glossary/cac/)
 - [Cac Payback](/glossary/cac-payback/)

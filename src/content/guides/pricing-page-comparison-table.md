@@ -4,7 +4,8 @@ description: "Build comparison tables that highlight value while preventing plan
 updated: "2026-01-31"
 tags: ["pricing", "packaging"]
 tools: ["pricing-tier-optimizer", "pricing-increase-impact-calculator"]
-glossary: ["pricing-page", "packaging", "tiers", "value-metric"]
+glossary: ["pricing-page","packaging","value-metric"]
+guides: ["pricing-tier-design"]
 ---
 
 ## Quick checklist
@@ -38,5 +39,5 @@ glossary: ["pricing-page", "packaging", "tiers", "value-metric"]
 ## Related glossary terms
 - [Pricing Page](/glossary/pricing-page/)
 - [Packaging](/glossary/packaging/)
-- [Tiers](/glossary/tiers/)
+- [Tiers](/guides/pricing-tier-design/)
 - [Value Metric](/glossary/value-metric/)

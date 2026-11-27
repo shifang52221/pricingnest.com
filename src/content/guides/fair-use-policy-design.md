@@ -4,7 +4,8 @@ description: "Write fair use policies that protect costs without confusing custo
 updated: "2026-01-31"
 tags: ["usage-based-pricing", "billing"]
 tools: ["tiered-usage-pricing-calculator", "usage-based-pricing-calculator"]
-glossary: ["fair-use", "overage", "usage-cap", "bill-shock"]
+glossary: ["fair-use","overage"]
+guides: ["overage-policy-design"]
 ---
 
 ## Quick checklist
@@ -38,5 +39,5 @@ glossary: ["fair-use", "overage", "usage-cap", "bill-shock"]
 ## Related glossary terms
 - [Fair Use](/glossary/fair-use/)
 - [Overage](/glossary/overage/)
-- [Usage Cap](/glossary/usage-cap/)
-- [Bill Shock](/glossary/bill-shock/)
+- [Usage Cap](/guides/overage-policy-design/)
+- [Bill Shock](/guides/overage-policy-design/)

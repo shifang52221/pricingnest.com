@@ -3,8 +3,8 @@ title: "ARRR Funnel"
 description: "Acquisition, Activation, Retention, Revenue, Referral; a lifecycle view for growth and pricing."
 updated: "2026-01-30"
 category: "metrics"
-guides: ["arrr-funnel-pricing"]
-glossary: ["activation","retention-curve","arpa","nrr"]
+guides: ["arrr-funnel-pricing","retention-curve-analysis","grr-vs-nrr"]
+glossary: ["time-to-value","arpa"]
 ---
 ## Definition
 ARRR is a lifecycle framework that tracks users through acquisition, activation, retention, revenue, and referral.
@@ -24,7 +24,7 @@ Use consistent time windows and define one primary metric for each stage to avoi
 - Keep activation and retention metrics aligned.
 - Align ownership for each stage.
 ## Related glossary terms
-- [Activation](/glossary/activation/)
-- [Retention Curve](/glossary/retention-curve/)
+- [Activation](/glossary/time-to-value/)
+- [Retention Curve](/guides/retention-curve-analysis/)
 - [Arpa](/glossary/arpa/)
-- [Nrr](/glossary/nrr/)
+- [Nrr](/guides/grr-vs-nrr/)

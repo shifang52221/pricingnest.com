@@ -4,7 +4,7 @@ description: "A base fee charged regardless of usage; recovers fixed costs."
 updated: "2026-01-30"
 category: "pricing-models"
 guides: ["platform-fee-strategy", "enterprise-pricing-guardrails"]
-glossary: ["fixed-cost","included-usage"]
+glossary: ["fixed-cost", "included-usage"]
 ---
 ## Definition
 A platform fee is a base fee charged regardless of usage, often covering fixed overhead.

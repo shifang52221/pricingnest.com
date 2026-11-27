@@ -3,7 +3,8 @@ title: "Cohort"
 description: "Group of customers sharing a start date or trait; used to measure retention and churn."
 updated: "2026-01-30"
 category: "metrics"
-glossary: ["cohort-retention","churn-cohort","retention-curve"]
+glossary: ["churn-cohort"]
+guides: ["retention-curve-analysis"]
 ---
 ## Definition
 A cohort is a group of users or customers that share a common start date or attribute for analysis.
@@ -25,6 +26,6 @@ Keep definitions consistent and separate trial and paid cohorts to avoid mixing 
 - Automate cohort reporting.
 - Review cohort health before price increases.
 ## Related glossary terms
-- [Cohort Retention](/glossary/cohort-retention/)
+- [Cohort Retention](/guides/retention-curve-analysis/)
 - [Churn Cohort](/glossary/churn-cohort/)
-- [Retention Curve](/glossary/retention-curve/)
+- [Retention Curve](/guides/retention-curve-analysis/)

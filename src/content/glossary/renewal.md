@@ -4,8 +4,8 @@ description: "A customer continuing their subscription at the end of a billing t
 updated: "2026-01-31"
 category: "metrics"
 tools: ["mrr-calculator", "nrr-calculator", "churn-impact-calculator"]
-guides: ["annual-renewal-strategy", "onboarding-to-retention", "retention-cohort-benchmarks"]
-glossary: ["churn", "nrr", "grr", "annual-plan", "billing-cycle"]
+guides: ["annual-renewal-strategy","onboarding-to-retention","retention-curve-analysis","grr-vs-nrr"]
+glossary: ["churn","annual-plan","billing-cycle"]
 ---
 
 ## Definition
@@ -30,7 +30,7 @@ Separate renewal rate by plan and billing cycle, then review churn and expansion
 
 ## Related glossary terms
 - [Churn](/glossary/churn/)
-- [NRR](/glossary/nrr/)
-- [GRR](/glossary/grr/)
+- [NRR](/guides/grr-vs-nrr/)
+- [GRR](/guides/grr-vs-nrr/)
 - [Annual Plan](/glossary/annual-plan/)
 - [Billing Cycle](/glossary/billing-cycle/)

@@ -4,7 +4,7 @@ description: "Increase attach rates without hurting core plan conversion."
 updated: "2026-01-31"
 tags: ["add-ons", "growth"]
 tools: ["pricing-tier-optimizer", "nrr-calculator"]
-glossary: ["add-on", "arpa", "expansion-revenue", "packaging"]
+glossary: ["add-on","arpa","expansion-revenue","packaging"]
 ---
 
 ## Quick checklist

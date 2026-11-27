@@ -79,13 +79,15 @@ async function auditBuildLogic() {
 
   const toolSlugs = extractToolSlugsFromToolsTs(toolsTs);
   const calcCases = extractSwitchCases(calculatorsTs);
-  const toolPageCases = extractSwitchCases(toolPageJs);
+  const usesSharedCompute = /import\s*\{\s*compute\s*\}\s*from\s*["']\.\/calculators["']/.test(toolPageJs);
+  const toolPageCases = usesSharedCompute ? calcCases : extractSwitchCases(toolPageJs);
 
   const missingInCalculators = toolSlugs.filter((s) => !calcCases.includes(s));
   const missingInToolPage = toolSlugs.filter((s) => !toolPageCases.includes(s));
 
   return {
     toolCount: toolSlugs.length,
+    usesSharedCompute,
     missingInCalculators,
     missingInToolPage,
   };

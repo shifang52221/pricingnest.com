@@ -4,7 +4,7 @@ description: "When request pricing is material, how to model it, and how to refl
 updated: "2026-01-29"
 tags: ["storage"]
 tools: ["storage-cost-calculator"]
-glossary: ["request-pricing","cogs"]
+glossary: ["request-pricing", "cogs"]
 ---
 
 ## Quick checklist
